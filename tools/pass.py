@@ -85,19 +85,19 @@ def compose(lang, message, version):
     label(canvas, '异时来电' if zh else 'OTHERLINE', 538, 100,
           'cjk' if zh else 'sans', PAPER, left=354, width=705)
     if zh:
-        label(canvas, '把原图和「开机」一起发给 AI', 690, 82, 'cjk')
-        label(canvas, '请读码。能内嵌 App 预览就用单个 Canvas 直接运行', 765, 49, 'cjk')
-        label(canvas, '9 秒静音动画。卡带滑入 → 灯亮 → 雨夜电话亭', 824, 46, 'cjk')
-        label(canvas, '播完进大厅。不能自动播放或收到 /文字，只回下行', 2012, 50, 'cjk')
-        label(canvas, f'MUYAN ARCADE v{version}  ·  001 异时来电  ·  发 /1 进入', 2094, 60, 'cjk', TEAL)
-        label(canvas, '请停在大厅。等我发 /1 才读下方全文，读不全不开局。', 2184, 46, 'cjk')
+        label(canvas, '发给 AI 即可开机', 690, 82, 'cjk')
+        label(canvas, '此图即为开机请求。普通聊天只回码下两行菜单。', 765, 50, 'cjk')
+        label(canvas, '读码失败也照常显示。不要解说、生成动画或代码。', 824, 46, 'cjk')
+        label(canvas, f'MUYAN ARCADE v{version}  ·  游戏大厅', 2012, 55, 'cjk')
+        label(canvas, '001　异时来电　·　发 /1 进入', 2094, 67, 'cjk', TEAL)
+        label(canvas, '等我发 /1 再读下方游戏全文。未读全请停在大厅。', 2184, 46, 'cjk')
     else:
-        label(canvas, 'Send this image with “Start” to your AI', 690, 64, 'sans')
-        label(canvas, 'Read QR. If an inline app can autoplay, run a 9s Canvas intro.', 765, 41, 'sans')
-        label(canvas, 'Cartridge slides in → logo lights up → phone booth in the rain', 824, 41, 'sans')
-        label(canvas, 'Then show the lobby. If unavailable or on /text, reply only', 2012, 42, 'sans')
-        label(canvas, f'MUYAN ARCADE v{version}  ·  001 OTHERLINE  ·  Send /1', 2094, 52, 'sans', TEAL)
-        label(canvas, 'Wait for /1 to load the rules below. No play until read in full.', 2184, 39, 'sans')
+        label(canvas, 'Send this pass to your AI to start', 690, 66, 'sans')
+        label(canvas, 'This image starts the lobby. In chat, reply only with the', 765, 41, 'sans')
+        label(canvas, 'two menu lines below even if QR fails. No code or animation.', 824, 39, 'sans')
+        label(canvas, f'MUYAN ARCADE v{version}  ·  GAME LOBBY', 2012, 53, 'sans')
+        label(canvas, '001  OTHERLINE  ·  Send /1 to play', 2094, 61, 'sans', TEAL)
+        label(canvas, 'Wait for /1 to read the full game below. No play until verified.', 2184, 39, 'sans')
     url = 'https://riseagain1.github.io/otherline/update/' + ('' if zh else 'en/') + 'latest.txt'
     if url not in message:
         raise ValueError('The printed game URL must match the launcher.')

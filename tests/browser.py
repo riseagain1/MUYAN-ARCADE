@@ -173,16 +173,23 @@ def run(page, origin, fixture, output):
         expect(ui('upgrade')).not_to_be_visible()
         ui('help').click()
         expect(ui('guide')).to_be_visible()
+        recovery = '/文字' if language == 'zh' else '/text'
+        expect(ui('guide')).to_contain_text(recovery)
+        expect(ui('guide')).to_contain_text('文字大厅' if language == 'zh' else 'text lobby')
         page.keyboard.press('Escape')
         expect(ui('guide')).not_to_be_visible()
         ui('pass').click()
         expect(ui('getPass')).to_be_visible()
-        expect(ui('how')).to_contain_text('/文字' if language == 'zh' else '/text')
+        expect(ui('how')).to_contain_text(recovery)
+        expect(ui('how')).to_contain_text('/1')
+        assert ui('ticket').get_attribute('src') == f'assets/pass-{language}.png?v={ARC_RELEASE}'
+        assert ui('getPass').get_attribute('href') == ui('ticket').get_attribute('src')
         assert parse_qs(urlsplit(ui('chat').get_attribute('href')).query)['q'] == [(SITE/'launcher'/(language+'.txt')).read_text()]
         widths('pass-' + language)
         image = download('getPass')
         assert image == (SITE / 'assets' / f'pass-{language}.png').read_bytes()
         assert download('text') == (SITE / 'launcher' / f'{language}.txt').read_bytes()
+        assert not any(path.endswith('.mp4') for path in seen), 'Chat intro fetched by web lobby'
         page.keyboard.press('Escape')
         expect(ui('getPass')).not_to_be_visible()
         launch(language)

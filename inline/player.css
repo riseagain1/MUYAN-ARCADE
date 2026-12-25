@@ -1,0 +1,25 @@
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {
+  margin:0; min-height:100vh; min-height:100dvh; display:grid; place-items:center;
+  background:radial-gradient(ellipse at top,#173546,#09171e 80%); color:#fff3d8;
+  font-family:Arial,"PingFang SC","Noto Sans CJK SC",sans-serif;
+}
+main {width:min(30rem,100%); padding:clamp(12px,5vw,28px)}
+header,footer,.number {display:flex;align-items:center;gap:.65em;font:bold clamp(12px,3.7vw,18px) monospace}
+header {flex-wrap:wrap;padding-bottom:1em;border-bottom:1px solid #385160}
+small {margin-left:auto;font-weight:normal;color:#b7c9c8}
+section {margin:clamp(22px,8vh,68px) 0}
+.number {color:#ffa171;letter-spacing:.16em}
+.number::before {content:"";width:1.6em;height:.9em;transform:skew(-18deg);background:linear-gradient(90deg,#ff6029 30%,transparent 30% 35%,#ffb33c 35% 65%,transparent 65% 70%,#4dc2b6 70%)}
+h1 {font-size:clamp(28px,9.6vw,48px);line-height:1.1;margin:.55em 0 .45em;letter-spacing:-.035em;overflow-wrap:anywhere}
+p {font-size:clamp(15px,4.1vw,18px);margin:0;line-height:1.6}
+.command {margin-top:1.75em;font-weight:bold;color:#82e2d7}
+kbd {font:bold 1.15em monospace;color:#fff3d8;margin-left:.25em}
+footer {font-size:12px;letter-spacing:.18em;color:#afc4c6;border-top:1px solid #385160;padding-top:1.35em}
+#film {position:fixed;inset:0;background:#07141c;opacity:0;pointer-events:none}
+#film.playing {opacity:1;pointer-events:auto}
+video {width:100%;height:100%;object-fit:contain}
+button {position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;min-height:44px;padding:0 16px;background:#07151df0;color:#fff3d8;border:1px solid #c9bda6;border-radius:6px;cursor:pointer;font:bold 15px monospace}
+button:focus-visible {outline:3px solid #ffa171}
+@media (prefers-reduced-motion:reduce) {#film {display:none!important}}

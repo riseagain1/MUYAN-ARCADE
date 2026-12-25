@@ -10,11 +10,13 @@
 
 明年的你发来一条消息。你会回什么？
 
-1. 在新对话中，把[中文卡带原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.2.0)和「开机」一起发给 AI。也可以直接发[大厅全文](https://riseagain1.github.io/MUYAN-ARCADE/launcher/zh.txt)。
-2. 支持内嵌自动播放的 AI 可以先画一段 9 秒的静音开机动画，再显示大厅。其他环境直接显示文字菜单。画面卡住就发 `/文字`。如果 AI 只描述图片，改发大厅全文。
+1. 在新对话里发[中文卡带原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.2.1)，建议附上「开机」。也可以发[大厅全文](https://riseagain1.github.io/MUYAN-ARCADE/launcher/zh.txt)。
+2. 普通聊天直接显示文字大厅。卡面也印了两行菜单，读不了码时仍可照着显示。没看到菜单就发 `/文字`，仍无效可补发大厅全文。
 3. 看到 **001 异时来电** 后，在聊天框单独发 `/1`。看到游戏版本和「明年的我」后，直接聊天。
 
-读图、播放和联网是三种独立能力。不同 AI 生成的开机画面会有差异。若它拿不到完整游戏，去[网页大厅](https://riseagain1.github.io/MUYAN-ARCADE/)选择游戏，把核对过的完整文件发回原对话即可。网页可跳过动画，开启「减少动态效果」后直接显示文字大厅。
+只有能直接运行[官方播放器](https://riseagain1.github.io/MUYAN-ARCADE/inline/)的已验证宿主才启用聊天内动画。播放器收到真实首帧后显示 9 秒静音原片，播放结束或失败时显示大厅。卡带不要求 AI 画动画、输出程序或跳转。
+
+读图、播放和联网是三种独立能力。若它拿不到完整游戏，去[网页大厅](https://riseagain1.github.io/MUYAN-ARCADE/)选择游戏，把核对过的完整文件发回原对话即可。网页可跳过动画，开启「减少动态效果」后直接显示文字大厅。
 
 | 操作 | 中文 | English |
 | --- | --- | --- |
@@ -34,7 +36,9 @@
 
 You just got a text from yourself a year from now. What will you say?
 
-Send the [English cartridge](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.2.0) with “Start” in a new chat. An AI with inline autoplay can draw a nine-second silent intro. Other clients should open the text lobby immediately. Send `/text` if the preview stalls. If the QR cannot be read, send the [lobby text file](https://riseagain1.github.io/MUYAN-ARCADE/launcher/en.txt).
+Send the [English cartridge](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.2.1) in a new chat, ideally with “Start”. Ordinary chat goes straight to the text lobby. The printed menu works as a fallback if the QR is unreadable. Send `/text` to recover the menu or attach the [lobby text file](https://riseagain1.github.io/MUYAN-ARCADE/launcher/en.txt).
+
+Only a verified host that can run the [official inline player](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) directly should show the silent nine-second film. It waits for a real video frame and restores the lobby on failure or completion. No AI-generated substitutes.
 
 In either lobby send `/1` in chat. If the AI cannot fetch the game, select it in the [web lobby](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en) and attach the full download to the same chat.
 

@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.2.1　2026-12-25
+
+**普通聊天直接进文字大厅。** 中英文卡面都印有菜单和 `/1`，二维码无法读取时仍可显示入口。只有经过验证、能在对话内直接运行官方播放器的环境才显示原片。播放器确认首帧后再显示动画。播放受阻、中断或超时就显示大厅。可以跳过。大厅更新与《异时来电》的游戏版本、私人存档保持独立。
+
+**Text first in ordinary chat.** Both cartridges include the menu and `/1` in print. A verified inline host may run the official silent film. The player waits for real frames and returns to the lobby on completion or failure. No generated replicas, code or downloads.
+
+[官方播放器](https://riseagain1.github.io/MUYAN-ARCADE/inline/) · [中文厅规](releases/0.2.1/zh.txt) · [English lobby](releases/0.2.1/en.txt) · [Release manifest](releases/0.2.1/manifest.json)
+
 ## v0.2.0　2026-12-25
 
 **一个入口，两种大厅。** 把卡带和「开机」或 “Start” 一起发给 AI。能在回复内自动播放时，卡带入槽、亮标、雨夜电话亭依次出现。能力不足或无法确定时直接显示文字大厅。在聊天框发 `/1` 选游戏，预览卡住可发 `/文字` 或 `/text`。返回大厅不重播。

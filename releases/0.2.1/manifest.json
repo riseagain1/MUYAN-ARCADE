@@ -1,0 +1,13 @@
+{
+  "protocol": 1,
+  "version": "0.2.1",
+  "catalog": "bce2b27e94d7c095a31a5ec7a67bd57fe953a77ab6d62aeb1de8bf462348af5d",
+  "prompts": {
+    "zh": "55c5da167f511266ea2450ee58007861b2f72d1099e7c18cb922321328178954",
+    "en": "8eb8ee7f912f9b982ffd9b2361bea89214704272c0f49beeca4847a4e4ee7b4d"
+  },
+  "cards": {
+    "zh": "6ee61cd06031aed4be061dc6cc7c300e53592f7f9d7e1bd67d0330f42d73f5c6",
+    "en": "e523ea8f3cf04bf521225b42ed0f0abd9f573bd7d5a9e08886d05fb22753eb77"
+  }
+}
