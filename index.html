@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c23">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://riseagain1.github.io/otherline/update/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Muyan Arcade · Your AI is the console.</title>
+<meta name="description" content="Muyan Labs 的 AI 游戏厅。带上启动卡，在你的 AI 里玩《异时来电》。Play OTHERLINE with your own AI.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="arcade.css?v=0.1.0">
+<script type="module" src="app.mjs?v=0.1.0"></script>
+</head>
+<body>
+<header>
+ <div class="shell nav">
+  <a class="brand" href="./" aria-label="Muyan Arcade"><img src="assets/mark.svg" alt=""><img src="assets/type.svg" alt="MUYAN ARCADE"></a>
+  <div class="links"><button id="help"></button><button id="lang" lang="en">EN</button></div>
+ </div>
+ <div class="stripe"></div>
+</header>
+<main class="shell">
+ <noscript>请启用 JavaScript，或将 <a href="launcher/zh.txt">中文大厅全文</a> 发给 AI。Send the <a href="launcher/en.txt">English lobby file</a> to your AI.</noscript>
+ <div class="heading">
+  <div><div class="kicker"><b></b> MUYAN LABS　/　ARCADE</div><h1 id="heading">游戏大厅</h1></div>
+  <span class="slogan">Your AI is<br>the console<span>.</span></span>
+ </div>
+ <div class="announcement" hidden id="notice"><span id="noticeText"></span><button id="upgrade" hidden></button></div>
+ <section class="cabinet" aria-labelledby="name" id="panel">
+  <div class="screen">
+   <img id="art" src="assets/otherline.svg" alt="">
+   <div class="overlay"></div>
+   <div class="badge"><i></i> <span id="number">Nº 001</span></div>
+  </div>
+  <div class="side">
+   <div class="caption"><span id="caption"></span><span class="bars"><i></i><i></i><i></i></span></div>
+   <div class="title"><h2 id="name">异时来电</h2><span id="latin"></span></div>
+   <div id="browse">
+    <p id="pitch"></p>
+    <button id="choose" class="primary"><span class="play"></span><span id="chooseLabel"></span></button>
+   </div>
+   <div id="selected" hidden>
+    <p id="msg" role="status"></p>
+    <div id="success" hidden>
+     <button class="primary" id="copyGame"></button>
+     <div class="downloads"><a id="download"></a><a id="gameChat" target="_blank" rel="noopener noreferrer"></a></div>
+     <p class="hint" id="instructions"></p>
+    </div>
+    <button class="primary" id="retry" hidden></button>
+    <button class="back" id="back"></button>
+   </div>
+  </div>
+ </section>
+ <div id="more" hidden></div>
+ <div id="transfer">
+  <div class="slot"><img src="assets/mark.svg" alt=""></div>
+  <div class="transfer-text"><strong id="question"></strong><p id="tip"></p></div>
+  <button id="pass" class="outline"></button>
+ </div>
+ <div class="manual" id="access"><span id="record"></span><a id="saves" target="_blank" rel="noopener noreferrer"></a></div>
+</main>
+<footer class="shell">
+ <div class="bottom"><div><b>MUYAN ARCADE</b>　<span id="version"></span></div>
+  <div class="actions"><button id="check"></button><a id="notes" href="https://github.com/riseagain1/MUYAN-ARCADE/blob/main/CHANGELOG.md" rel="noreferrer" target="_blank"></a></div>
+ </div>
+ <div id="status" role="status"></div>
+</footer>
+<dialog id="modal" aria-labelledby="dialogTitle">
+ <div class="dialogTop"><h2 id="dialogTitle"></h2><button id="close">×</button></div>
+ <div id="passes" hidden>
+  <p id="how"></p>
+  <img id="ticket" alt="">
+  <a class="primary" id="getPass"></a>
+  <div class="downloads"><button id="copy"></button><a id="text"></a><a id="chat" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a></div>
+ </div>
+ <div id="guide" hidden></div>
+</dialog>
+<dialog id="manualCopy" aria-labelledby="copyTitle"><div class="dialogTop"><h2 id="copyTitle"></h2><button id="closeText">×</button></div><textarea id="field" readonly></textarea></dialog>
+</body>
+</html>

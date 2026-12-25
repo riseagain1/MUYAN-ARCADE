@@ -1,0 +1,30 @@
+[
+  {
+    "id": "otherline",
+    "number": "001",
+    "art": "assets/otherline.svg",
+    "base": "https://riseagain1.github.io/otherline/update/",
+    "product": "OTHERLINE",
+    "known": "19.4",
+    "zh": {
+      "name": "异时来电",
+      "pitch": "明年的你发来一条消息。你会回什么？",
+      "alt": "月光下，红色电话亭在雨后的街角亮着灯",
+      "folder": "",
+      "start": "异时来电",
+      "end": "【正文完】",
+      "sections": ["文字操作", "联系人", "分岔", "私档", "制图"],
+      "sha256": "480ae91206ca74fdc521f1826e062ba5168cf28468cb960289f46f915459b14c"
+    },
+    "en": {
+      "name": "OTHERLINE",
+      "pitch": "You just got a text from yourself a year from now. What will you say?",
+      "alt": "A red telephone booth glowing in the rain under a full moon",
+      "folder": "en/",
+      "start": "OTHERLINE ",
+      "end": "【END】",
+      "sections": ["TEXT", "CONTACTS", "CHOICES", "PRIVATE SAVES", "CARDS"],
+      "sha256": "4332fb1084f5aac9234f05e36460df72f012057ac72ec53162093e1534617bdd"
+    }
+  }
+]
