@@ -1,5 +1,5 @@
-import edition from './edition.mjs?v=0.2.7'
-import {readVersion, compare, fetchText, readGame, gameFile, returnMenu, verifiedUpdate, validateCatalog} from './core.mjs?v=0.2.7'
+import edition from './edition.mjs?v=0.2.8'
+import {readVersion, compare, fetchText, readGame, gameFile, returnMenu, verifiedUpdate, validateCatalog} from './core.mjs?v=0.2.8'
 
 const $ = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
@@ -174,7 +174,7 @@ document.body.classList.remove('no-app')
 // Opening the lobby and choosing a game never depend on the animation.
 const onUnavailable = () => document.body.classList.add('text-lobby')
 if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) onUnavailable()
-else import('./boot.mjs?v=0.2.7').then(({startBoot})=>startBoot({en,onUnavailable})).catch(onUnavailable)
+else import('./boot.mjs?v=0.2.8').then(({startBoot})=>startBoot({en,onUnavailable})).catch(onUnavailable)
 function busy(state) {
   $('check').disabled=state
   $('upgrade').disabled=state

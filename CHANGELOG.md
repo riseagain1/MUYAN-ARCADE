@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.2.8　2026-12-25
+
+**长对话里也能接着玩**　拆信先加载《异时来电》v19.11。若对话太长，AI 已看不到某项功能的完整规则，读信时会先从同一版本找回对应章节，再执行你的指令。
+
+**Keep playing in long chats** The reader loads OTHERLINE v19.11. If the full rules fall out of context, the reader retrieves the relevant chapter from the same edition before carrying out your next command.
+
+[中文厅规](releases/0.2.8/zh.txt) · [English lobby](releases/0.2.8/en.txt) · [Release manifest](releases/0.2.8/manifest.json)
+
 ## v0.2.7　2026-12-25
 
 **看不了短片也能玩完整版**　拆信先加载《异时来电》v19.10。若已加载完整版，即使 `/4 看短片` 暂不可用，发 `/5` 也会进入完整版开场。只有拆信时无法取得完整游戏才使用轻量版。
