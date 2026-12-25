@@ -10,9 +10,11 @@
 
 明年的你发来一条消息。你会回什么？
 
+**[收到分享卡？拆信 ↗](https://riseagain1.github.io/otherline/update/#receive)**　把新版分享卡原图和「拆信」一起发到 AI 新对话，直接进入来信。发 `/1` 读朋友的故事，或直接发 `/5` 开自己的新局。想逛游戏厅就发 `/大厅`，发 `/继续游戏` 回到信里。读不了码时，点上方「拆信」或在大厅发 `/拆信` 查看入口。也可以直接发配套的完整 TXT，它内含游戏、署名和故事。
+
 **[选哪个模型？](https://riseagain1.github.io/otherline/update/models.html)**　首选 ChatGPT 的 **GPT-6.2**（Sol，如有档位选 High）。免费入门可试 **GPT-6 Luna**（可选 Think），纯文字也可试 **Claude Sonnet 5.5**。这些是选型建议，未经逐项实测认证。以账号中实际可用的模型和工具为准。在大厅单发 `/配置` 可离线查看简版，也可以直接玩。
 
-1. 在新对话里发[中文卡带原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.2.3)，同时附上「开机」。若只发了图，AI 开始介绍海报，补发「开机」。也可以发[大厅全文](https://riseagain1.github.io/MUYAN-ARCADE/launcher/zh.txt)。
+1. 在新对话里发[中文卡带原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.2.4)，同时附上「开机」。若只发了图，AI 开始介绍海报，补发「开机」。也可以发[大厅全文](https://riseagain1.github.io/MUYAN-ARCADE/launcher/zh.txt)。
 2. 普通聊天直接显示文字大厅。卡面也印了两行菜单，读不了码时仍可照着显示。没看到菜单就发 `/文字`，仍无效可补发大厅全文。
 3. 看到 **001 异时来电** 后，在聊天框单独发 `/1`。看到游戏版本和「明年的我」后，直接聊天。
 
@@ -27,6 +29,9 @@
 | 恢复文字大厅 | `/文字` | `/text` |
 | 在大厅看模型建议 | `/配置` | `/models` |
 | 大厅选游戏 | `/1` | `/1` |
+| 在大厅找拆信页 | `/拆信` | `/letter` |
+| 来信中读原稿 | `/1` | `/1` |
+| 来信中开启自己的故事 | `/5` | `/5` |
 | 暂停并回大厅 | `/大厅` | `/lobby` |
 | 在同一对话继续 | `/继续游戏` | `/return` |
 | 检查大厅版本 | `/检查大厅更新` | `/arcade-check` |
@@ -41,9 +46,11 @@
 
 You just got a text from yourself a year from now. What will you say?
 
+**[Got a card? Open letter ↗](https://riseagain1.github.io/otherline/update/en/#receive)** Send the original story card with “Open letter” in a fresh AI chat to enter the reader directly. Use `/1` to read or `/5` to start your own game. Send `/lobby` to pause and `/return` to resume. If the QR is unreadable, open the link above or send `/letter` in the lobby for the link. You can also send the matching full TXT. It contains the game, byline and story.
+
 **[Which model?](https://riseagain1.github.io/otherline/update/en/models.html)** Try **GPT-6.2** in ChatGPT (Sol, with High if available). For a free start, try **GPT-6 Luna** with optional Think. **Claude Sonnet 5.5** is another option for text. These are suggestions. Compatibility is unverified and available tools vary by account. Send `/models` in the lobby for offline tips, or jump straight in.
 
-Send the [English cartridge](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.2.3) with “Start” in a new chat. If your AI describes the card, reply “Start”. Ordinary chat goes straight to the text lobby. The printed menu works as a fallback if the QR is unreadable. Send `/text` to recover the menu or attach the [lobby text file](https://riseagain1.github.io/MUYAN-ARCADE/launcher/en.txt).
+Send the [English cartridge](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.2.4) with “Start” in a new chat. If your AI describes the card, reply “Start”. Ordinary chat goes straight to the text lobby. The printed menu works as a fallback if the QR is unreadable. Send `/text` to recover the menu or attach the [lobby text file](https://riseagain1.github.io/MUYAN-ARCADE/launcher/en.txt).
 
 Only a verified host that can run the [official inline player](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) directly should show the silent nine-second film. It waits for a real video frame and restores the lobby on failure or completion. No AI-generated substitutes.
 

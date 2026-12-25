@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.2.4　2026-12-25
+
+**来信直达**　新版《异时来电》分享卡通过启动器直达来信。发 `/1` 读信，发 `/5` 开新局。发 `/大厅` 暂停，`/继续游戏` 回来。网页大厅可[拆信](https://riseagain1.github.io/otherline/update/#receive)，文字大厅可发 `/拆信` 获取入口。网页核对中英文 v19.7。完整 TXT 适合无法读码或无法在线取得游戏的对话。
+
+**Open a letter** New OTHERLINE story cards open in the reader. Choose `/1` to read or `/5` to begin your own story. Pause with `/lobby` and resume with `/return`. The [letter reader](https://riseagain1.github.io/otherline/update/en/#receive) is linked from the web lobby and via `/letter` in chat. The site verifies OTHERLINE v19.7 in both languages. Use the matching full TXT if your AI cannot decode the card or fetch the game.
+
+[中文厅规](releases/0.2.4/zh.txt) · [English lobby](releases/0.2.4/en.txt) · [Release manifest](releases/0.2.4/manifest.json)
+
 ## v0.2.3　2026-12-25
 
 **选哪个模型？** 网页大厅新增中英文指南入口。卡带大厅发 `/配置` 即可离线看建议，直接发 `/1` 仍能选游戏。访客可粘贴完整游戏，出不了 PNG 可保留 TXT 私档，用公开故事在网页制卡。网页版核对《异时来电》v19.6 的完整文件。大厅和游戏仍各自确认升级。

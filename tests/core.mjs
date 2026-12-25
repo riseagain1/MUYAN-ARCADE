@@ -51,6 +51,21 @@ for (const lang of ['zh','en']) {
   assert(file('index.html').includes('href="'+shelf+'models.html"'))
   assert(file('README.md').includes(shelf+'models.html'))
  })
+ test(lang+' letters go straight to the reader, retaining an independent lobby and a static fallback',()=>{
+  const zh=lang==='zh', cmd=zh?'/拆信':'/letter'
+  const marker='【Muyan Arcade · 001 · '+(zh?'来信':'LETTER')+'】'
+  const [menu,commands]=pass.split('\n---\n')
+  assert(menu.includes(cmd))
+  assert(!menu.includes('MA1:') && !menu.includes('#receive'))
+  const rule=commands.split('\n').find(line=>line.includes(marker))
+  for(const token of ['MA1:','Base32','zlib','UTF-8',cmd,shelf+'#receive','TXT','/1','/5',zh?'跳过大厅':'straight to the reader']) assert(rule.includes(token),token)
+  const resume=commands.split('\n').find(line=>line.includes(zh?'/继续游戏':'/return'))
+  assert(resume.includes(zh?'/大厅':'/lobby') && resume.includes(zh?'读信':'letter'))
+  assert(gameFile(edition,lang,game,sample).includes(rule))
+  assert(Buffer.byteLength(pass)<=2953)
+  assert(file('index.html').includes('id="receive-'+lang+'" href="'+shelf+'#receive"'))
+  assert(file('README.md').includes(shelf+'#receive'))
+ })
  test(lang+' pass and release agree, no bundled game or private appendix', async()=>{
   assert.equal(pass,validateLauncher(pass,lang,version))
   assert.equal(pass,file('releases/'+version+'/'+lang+'.txt'))
@@ -120,6 +135,6 @@ for(const lang of ['zh','en']) {
     assert(!complete.includes('Canvas') && !complete.includes('/inline/'))
     assert(!complete.includes(zh?'自动播放':'autoplay'))
 
-    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2']) assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
+    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3']) assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
   })
 }

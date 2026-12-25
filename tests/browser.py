@@ -139,6 +139,9 @@ def run(page, origin, fixture, output):
         expect(ui('models')).to_contain_text('选哪个模型' if lang == 'zh' else 'Which model')
         folder = '' if lang == 'zh' else 'en/'
         expect(ui('models')).to_have_attribute('href', GAME_ROOT + folder + 'models.html')
+        expect(ui('receive')).to_be_visible()
+        expect(ui('receive')).to_contain_text('拆信' if lang == 'zh' else 'Open letter')
+        expect(ui('receive')).to_have_attribute('href', GAME_ROOT + folder + '#receive')
         expect(ui('modelTip')).to_contain_text('GPT-6.2')
         expect(ui('modelTip')).to_contain_text('GPT-6 Luna')
         assert '/version.txt' in seen, 'No automatic arcade version check'
@@ -148,6 +151,7 @@ def run(page, origin, fixture, output):
         assert not any(path.startswith('/otherline/') for path in seen), seen
         ui('choose').click()
         expect(ui('download')).to_be_visible()
+        expect(ui('receive')).not_to_be_visible()
         assert any(path.startswith('/otherline/') and not path.endswith('/version.txt')
                    for path in seen), 'Game not requested on selection'
         widths('selected-' + lang)
@@ -181,6 +185,8 @@ def run(page, origin, fixture, output):
         expect(ui('guide')).to_be_visible()
         recovery = '/文字' if language == 'zh' else '/text'
         expect(ui('guide')).to_contain_text(recovery)
+        expect(ui('guide')).to_contain_text('/拆信' if language == 'zh' else '/letter')
+        expect(ui('guide')).to_contain_text('/5')
         expect(ui('guide')).to_contain_text('/配置' if language == 'zh' else '/models')
         expect(ui('guide')).to_contain_text('文字大厅' if language == 'zh' else 'text lobby')
         page.keyboard.press('Escape')
@@ -212,6 +218,7 @@ def run(page, origin, fixture, output):
         game_mode = 'ok'
         ui('retry').click()
         expect(ui('download')).to_be_visible()
+        expect(ui('receive')).not_to_be_visible()
         assert download('download').endswith(copies['zh'])
     print('PASS incomplete, wrong-language and offline responses, recovery via retry')
 
@@ -294,7 +301,7 @@ def check_modes(browser, origin, output):
             expect(page.locator('#plain')).to_be_visible()
             for lang, folder in [('zh', ''), ('en', 'en/')]:
                 expect(page.locator(f'#plain a[href="launcher/{lang}.txt"]')).to_be_visible()
-                for resource in ['models.html', 'latest.txt']:
+                for resource in ['models.html', 'latest.txt', '#receive']:
                     expect(page.locator(f'#plain a[href="{GAME_ROOT}{folder}{resource}"]')).to_be_visible()
             expect(page.locator('#choose')).to_be_hidden()
         else:

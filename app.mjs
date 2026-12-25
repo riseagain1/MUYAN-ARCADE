@@ -1,5 +1,5 @@
-import edition from './edition.mjs?v=0.2.3'
-import {readVersion, compare, fetchText, readGame, gameFile, returnMenu, verifiedUpdate, validateCatalog} from './core.mjs?v=0.2.3'
+import edition from './edition.mjs?v=0.2.4'
+import {readVersion, compare, fetchText, readGame, gameFile, returnMenu, verifiedUpdate, validateCatalog} from './core.mjs?v=0.2.4'
 
 const $ = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
@@ -27,6 +27,9 @@ const labels={
   copyTitle:['请选中并复制全文','Select and copy all text']
 }
 for(const [id,values] of Object.entries(labels)) set(id,tr(...values))
+const letterLink=$('receive-'+lang)
+$('receive').href=letterLink.href
+set('receiveLabel',letterLink.textContent)
 const modelLink=$('models-'+lang)
 $('models').href=modelLink.href
 set('models',modelLink.textContent)
@@ -63,13 +66,15 @@ const help = en ? [
   ['02   Choose a game','Type /1 in chat. If your AI cannot load the full game, select it here and attach the complete download to the same chat.'],
   ['03   Stay in the same chat','Reply normally. Send /lobby on its own to pause, then /return to resume. The website does not read your chat or hold your progress.'],
   ['04   Save privately','In OTHERLINE use /save for a private PNG. If that fails, use /export for a TXT save. You can turn it into a card under Manage saves. Keep unencrypted saves private. Use /share for a public story.'],
-  ['05   Two separate updates','Use /arcade-check then /arcade-upgrade for the lobby. In OTHERLINE use /check then /upgrade for the game. If a check fails you can keep playing.']
+  ['05   Open a letter','Send the original story card with “Open letter” to your AI. Use /1 to read or /5 to start fresh. Send /lobby to pause and /return to resume. If the QR fails, use “Got a card? Open letter” here, send /letter in the lobby or ask your friend for the matching full TXT.'],
+  ['06   Two separate updates','Use /arcade-check then /arcade-upgrade for the lobby. In OTHERLINE use /check then /upgrade for the game. If a check fails you can keep playing.']
 ] : [
   ['01　开机','把卡带原图和「开机」一起发到新对话。默认直接显示文字大厅。只有确认能在对话里自动播放官方 9 秒短片时，才会先播片。发 /文字 可恢复菜单，想看模型建议可发 /配置。'],
   ['02　选游戏','在聊天框发 /1。若 AI 读不到完整版，回到本页选游戏，把下载的完整文件发回原对话。'],
   ['03　在同一对话里玩','像平常一样回复。单独发 /大厅 暂停，发 /继续游戏 返回原局。网页读不到你的对话，也不保存游戏进度。'],
   ['04　把进度留给自己','在《异时来电》里发 /存档 保存私人 PNG。出不了图就发 /导出 获取 TXT，再到「存档管理」制卡。存档未加密，请勿转发。公开故事用 /分享。'],
-  ['05　两套更新分开确认','发 /检查大厅更新 后用 /升级大厅 更新启动器。游戏内发 /检查更新 后用 /确认升级 更新游戏。检查失败也能继续玩。']
+  ['05　收到分享卡','把原图和「拆信」一起发给 AI，发 /1 读朋友的故事，或直接发 /5 开自己的新局。发 /大厅 暂停，/继续游戏 返回。读不出图，点本页「收到分享卡？拆信」或在大厅发 /拆信，也可请朋友补发配套的完整 TXT。'],
+  ['06　两套更新分开确认','发 /检查大厅更新 后用 /升级大厅 更新启动器。游戏内发 /检查更新 后用 /确认升级 更新游戏。检查失败也能继续玩。']
 ]
 for (const [title,body] of help) {
   const h=document.createElement('h3'), p=document.createElement('p')
@@ -113,6 +118,7 @@ function lobby(g) {
   visible('latin',!en)
   set('caption',tr('Muyan Labs 出品','MUYAN LABS ORIGINAL'))
   set('pitch',t.pitch)
+  visible('receive',g.id==='otherline')
   $('saves').href=g.base+t.folder
   visible('browse',true)
   visible('selected',false)
@@ -168,7 +174,7 @@ document.body.classList.remove('no-app')
 // Opening the lobby and choosing a game never depend on the animation.
 const onUnavailable = () => document.body.classList.add('text-lobby')
 if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) onUnavailable()
-else import('./boot.mjs?v=0.2.3').then(({startBoot})=>startBoot({en,onUnavailable})).catch(onUnavailable)
+else import('./boot.mjs?v=0.2.4').then(({startBoot})=>startBoot({en,onUnavailable})).catch(onUnavailable)
 function busy(state) {
   $('check').disabled=state
   $('upgrade').disabled=state

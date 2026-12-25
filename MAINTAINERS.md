@@ -27,6 +27,8 @@ Game selection reads the game's version, fetches the matching numbered edition a
 
 In fresh chats send the original PNG alone and then with 开机 or Start. Check both languages. Count a usable lobby only if 001 and /1 appear before play. Test /文字 and /text. Record explanations, omissions, or simulated playback separately. Launching the game also requires reading the complete rules. Test /1 separately, then pause and resume. Offline, a request for the full rules must replace any guessed start.
 
+Use the two public `#receive` links with no card contents in any URL. Confirm the lobby never tries to read a letter as a save. With a fictional story card, check direct reader entry, `/1` to read, pause in the lobby, resume the letter, then `/5` to start fresh. Check the matching full TXT separately and test the reader link on an unreadable card.
+
 Ordinary chat defaults to text. There is no assumption that a chatbot can embed a remote web player. Only a verified native integration with direct inline autoplay may mount the official /inline/ document. No generation, code output, download or alternate video. Browsing a URL and self-reported success never establish playback. Count success only if actual frames appear and the selectable lobby returns in that reply.
 
 Run `python3 tests/inline.py` with Chromium and H.264 support. The static player uses only `assets/boot-v1.mp4` (9 s, silent, 9:16). Require frame callbacks before exposing the video, a first-frame timeout, a midstream watchdog, an absolute deadline and an always-available text menu. To change the clip use a new filename. The main web cabinet has its own shipped landscape animation and does not fetch the portrait film.
