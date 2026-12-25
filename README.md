@@ -10,7 +10,7 @@
 
 明年的你发来一条消息。你会回什么？
 
-1. 在新对话里发[中文卡带原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.2.1)，建议附上「开机」。也可以发[大厅全文](https://riseagain1.github.io/MUYAN-ARCADE/launcher/zh.txt)。
+1. 在新对话里发[中文卡带原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.2.2)，同时附上「开机」。若只发了图，AI 开始介绍海报，补发「开机」。也可以发[大厅全文](https://riseagain1.github.io/MUYAN-ARCADE/launcher/zh.txt)。
 2. 普通聊天直接显示文字大厅。卡面也印了两行菜单，读不了码时仍可照着显示。没看到菜单就发 `/文字`，仍无效可补发大厅全文。
 3. 看到 **001 异时来电** 后，在聊天框单独发 `/1`。看到游戏版本和「明年的我」后，直接聊天。
 
@@ -36,7 +36,7 @@
 
 You just got a text from yourself a year from now. What will you say?
 
-Send the [English cartridge](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.2.1) in a new chat, ideally with “Start”. Ordinary chat goes straight to the text lobby. The printed menu works as a fallback if the QR is unreadable. Send `/text` to recover the menu or attach the [lobby text file](https://riseagain1.github.io/MUYAN-ARCADE/launcher/en.txt).
+Send the [English cartridge](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.2.2) with “Start” in a new chat. If your AI describes the card, reply “Start”. Ordinary chat goes straight to the text lobby. The printed menu works as a fallback if the QR is unreadable. Send `/text` to recover the menu or attach the [lobby text file](https://riseagain1.github.io/MUYAN-ARCADE/launcher/en.txt).
 
 Only a verified host that can run the [official inline player](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) directly should show the silent nine-second film. It waits for a real video frame and restores the lobby on failure or completion. No AI-generated substitutes.
 

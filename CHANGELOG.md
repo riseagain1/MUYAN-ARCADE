@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.2.2　2026-12-25
+
+**卡带和「开机」一起发。** 普通 ChatGPT 有时会把单独的图片当成海报。中英文卡面现在写明启动口令。若已发图，补发「开机」即可请求大厅。保留官方播放器和 `/文字`，不改动游戏或进度。
+
+**Include “Start” with the cartridge.** An image alone may get an explanation. The printed instructions now include the cue for both launch and recovery. The official player, text fallback and game stay the same.
+
+[中文厅规](releases/0.2.2/zh.txt) · [English lobby](releases/0.2.2/en.txt) · [Release manifest](releases/0.2.2/manifest.json)
+
 ## v0.2.1　2026-12-25
 
 **普通聊天直接进文字大厅。** 中英文卡面都印有菜单和 `/1`，二维码无法读取时仍可显示入口。只有经过验证、能在对话内直接运行官方播放器的环境才显示原片。播放器确认首帧后再显示动画。播放受阻、中断或超时就显示大厅。可以跳过。大厅更新与《异时来电》的游戏版本、私人存档保持独立。

@@ -107,6 +107,6 @@ for(const lang of ['zh','en']) {
     assert(!complete.includes('Canvas') && !complete.includes('/inline/'))
     assert(!complete.includes(zh?'自动播放':'autoplay'))
 
-    for (const previous of ['0.1.0','0.2.0']) assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
+    for (const previous of ['0.1.0','0.2.0','0.2.1']) assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
   })
 }

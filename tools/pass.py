@@ -85,16 +85,16 @@ def compose(lang, message, version):
     label(canvas, '异时来电' if zh else 'OTHERLINE', 538, 100,
           'cjk' if zh else 'sans', PAPER, left=354, width=705)
     if zh:
-        label(canvas, '发给 AI 即可开机', 690, 82, 'cjk')
-        label(canvas, '此图即为开机请求。普通聊天只回码下两行菜单。', 765, 50, 'cjk')
+        label(canvas, '把原图和「开机」一起发给 AI', 690, 82, 'cjk')
+        label(canvas, '收到「开机」或 /文字，普通聊天只回码下两行菜单。', 765, 50, 'cjk')
         label(canvas, '读码失败也照常显示。不要解说、生成动画或代码。', 824, 46, 'cjk')
         label(canvas, f'MUYAN ARCADE v{version}  ·  游戏大厅', 2012, 55, 'cjk')
         label(canvas, '001　异时来电　·　发 /1 进入', 2094, 67, 'cjk', TEAL)
         label(canvas, '等我发 /1 再读下方游戏全文。未读全请停在大厅。', 2184, 46, 'cjk')
     else:
-        label(canvas, 'Send this pass to your AI to start', 690, 66, 'sans')
-        label(canvas, 'This image starts the lobby. In chat, reply only with the', 765, 41, 'sans')
-        label(canvas, 'two menu lines below even if QR fails. No code or animation.', 824, 39, 'sans')
+        label(canvas, 'Send this pass with “Start” to your AI', 690, 66, 'sans')
+        label(canvas, 'On “Start” or /text, reply in chat with just the two menu', 765, 41, 'sans')
+        label(canvas, 'lines below even if the QR fails. No code or animation.', 824, 39, 'sans')
         label(canvas, f'MUYAN ARCADE v{version}  ·  GAME LOBBY', 2012, 53, 'sans')
         label(canvas, '001  OTHERLINE  ·  Send /1 to play', 2094, 61, 'sans', TEAL)
         label(canvas, 'Wait for /1 to read the full game below. No play until verified.', 2184, 39, 'sans')
