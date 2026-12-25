@@ -1,5 +1,5 @@
-import edition from './edition.mjs?v=0.2.9'
-import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog} from './core.mjs?v=0.2.9'
+import edition from './edition.mjs?v=0.2.10'
+import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog} from './core.mjs?v=0.2.10'
 
 const $ = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
@@ -18,7 +18,7 @@ const labels={
   intro:['播放竖屏开机动画 · 9 秒','Watch the portrait intro · 9s'], replayLabel:['重播动画','Replay intro'],
   pass:['获取启动卡 ↗','Get arcade pass ↗'], record:['已经有存档？把私人存档原图发给 AI 续玩。','Already playing? Send your private save image to resume.'],
   saves:['存档管理 ↗','Manage saves ↗'], check:['检查大厅更新','Check for updates'], notes:['版本记录','Release notes'],
-  how:['把下载的 PNG 原文件和「开机」一起发到新对话。截屏或压缩可能丢失内附的动画。看到 001 后发 /1。发 /文字 找回菜单，发 /动画 点播原片。','Send the downloaded PNG file with “Start” in a new chat. Screenshots and compression can lose the film. Reply /1 when you see 001. Send /text for the menu or /intro for the film.'],
+  how:['把 PNG 原图和「开机」一起发到新对话。看到 001 就发 /1。想看 9 秒开机片，发 /动画 在线看。','Send the original PNG with “Start” in a new chat. When you see 001, reply /1. For the optional nine-second intro, send /intro.'],
   getPass:['保存启动卡原图','Download pass image'], upgrade:['确认升级','Update lobby']
 }
 for(const [id,values] of Object.entries(labels)) set(id,tr(...values))
@@ -52,14 +52,14 @@ function openDialog(pass) {
 $('pass').onclick=()=>openDialog(true)
 $('help').onclick=()=>openDialog(false)
 const help = en ? [
-  ['01   Start the arcade','Send the pass with “Start” in a new chat. Use the original PNG. An AI that can extract, verify and attach video can return the film with the menu. If you see only the text lobby, send /intro to watch. Send /text to restore the menu or /models for optional setup tips.'],
+  ['01   Start the arcade','Send the original PNG with “Start”. The text lobby opens offline. Use /1 to play, /intro for a link to the web player, /text for the menu or /models for tips. You can ignore any video retry prompt on an old pass.'],
   ['02   Choose a game','Type /1 in chat. If your AI cannot load the full game, select Get game ticket here and send the original ticket image in the same chat.'],
   ['03   Stay in the same chat','Reply normally. Send /lobby on its own to pause, then /return to resume. The website does not read your chat or hold your progress.'],
   ['04   Save privately','In OTHERLINE use /save for a private PNG. If that fails, use /export for a personal backup. Turn it into an image under Manage saves. Keep unencrypted saves private. Use /share for a public story.'],
   ['05   Open a letter','Send the original card, then “Open letter” if needed. The launcher opens the full game first and shows its station name. If loading fails, you get Lite. /1 reads, /5 starts fresh. /4 stays visible but requires the full game and MP4 tools. The game stays in Full even if the film is unavailable. /lobby pauses, /return resumes. If the code fails, use /letter in the lobby or ask your friend to resend the original image.'],
   ['06   Two separate updates','Use /arcade-check then /arcade-upgrade for the lobby. In OTHERLINE use /check then /upgrade for the game. If a check fails you can keep playing.']
 ] : [
-  ['01　开机','把卡带原图和「开机」一起发到新对话。支持读取、核验和发送视频的 AI 可把原片和菜单一起发回。若只出现文字大厅，发 /动画 即可点播。发 /文字 可恢复菜单，想看模型建议可发 /配置。'],
+  ['01　开机','把卡带原图和「开机」一起发到新对话。文字大厅离线打开，发 /1 进入游戏。发 /动画 可在网页看开机片，发 /文字 恢复菜单，发 /配置 查看模型建议。旧卡遇到视频重试框，直接发 /1 即可。'],
   ['02　选游戏','在聊天框发 /1。若 AI 读不到完整版，回到本页点「获取游戏主票」，把主票原图发回原对话。'],
   ['03　在同一对话里玩','像平常一样回复。单独发 /大厅 暂停，发 /继续游戏 返回原局。网页读不到你的对话，也不保存游戏进度。'],
   ['04　把进度留给自己','在《异时来电》里发 /存档 保存私人 PNG。出不了图就发 /导出 备份进度，再到「存档管理」制卡。存档未加密，请勿转发。公开故事用 /分享。'],
@@ -106,7 +106,7 @@ const onUnavailable = () => {
 }
 const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)')
 if(!motion || motion.matches) onUnavailable()
-else import('./boot.mjs?v=0.2.9').then(({startBoot})=>{
+else import('./boot.mjs?v=0.2.10').then(({startBoot})=>{
   const showReplay=()=>visible('replay',true)
   function play(manual) {
     visible('replay',false)

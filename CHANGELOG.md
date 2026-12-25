@@ -1,12 +1,20 @@
 # MUYAN ARCADE · Release notes
 
+## v0.2.10　2026-12-26
+
+**开机先到大厅**　卡带不再携带视频。聊天首屏只显示文字菜单，发 `/1` 就能选游戏。单独发 `/动画` 可在线点播官方开机片，无需下载。旧版遇到视频重试框也能直接选游戏。大厅自动查版移到首次选游戏时，手动查版和确认升级照常。
+
+**Open straight to the lobby** The PNG carries only the menu and launcher. Type `/1` to play or `/intro` for the web player. No waiting for a video preview. The automatic update check moves to game selection. Letters keep their separate film command.
+
+[中文卡带](assets/pass-zh.png?v=0.2.10) · [English pass](assets/pass-en.png?v=0.2.10) · [Manifest](releases/0.2.10/manifest.json)
+
 ## v0.2.9　2026-12-26
 
 **带着原片开机**　启动卡 PNG 携带 9 秒官方短片，读到文件并能交付视频的对话可核验后附上原片。无法播放时继续显示大厅，发 `/动画` 可打开[官方播放器](https://riseagain1.github.io/MUYAN-ARCADE/inline/)。启动卡和《异时来电》v19.12 主票都用原图开局。
 
 **Play from the PNG** The pass carries the original nine-second film. The lobby stays available when playback is unsupported. Use `/intro` for the player or `/1` to play. The web lobby now leads to the official game ticket.
 
-[中文卡带](assets/pass-zh.png) · [English pass](assets/pass-en.png) · [Manifest](releases/0.2.9/manifest.json)
+[Manifest](releases/0.2.9/manifest.json)
 
 ## v0.2.8　2026-12-25
 
