@@ -69,11 +69,11 @@ for (const lang of ['zh','en']) {
  test(lang+' checks full game before showing letters, keeps /4 visible and marks unavailable video',()=>{
   const zh=lang==='zh'
   const start=pass.split('\n')[1]
-  assert(start.includes(zh?'新来信先走':'For letters use reader first'))
+  assert(start.includes(zh?'新来信先拆':'For letters use reader first'))
   const route=pass.split('\n').find(line=>line.startsWith('MA1:'))
   const ordered=zh
-    ? ['【来信】附录','拆信即用所附同版全文','缺或不全则取',shelf+'v'+game.known+'.txt','核全文版号','首屏须照抄游戏正文独立【来信台标】下一行才报完整版','禁编','失败才用轻量版','保留署名原稿','菜单必列','/1 读信','/5 按已载版开局','/4 看短片','选后仍列','轻量版或','MP4','暂不可用','禁伪造']
-    : ['【LETTER】 data','Use matching attached full rules now or fetch',shelf+'v'+game.known+'.txt','Verify as below','Full must quote the line under standalone 【READER ID】 from game rules alone','Never guess','Lite only on failure','Keep credit and story','straight to the reader','List /1 to /5','/4 Watch a short film','even after selection','Mark unavailable in Lite','MP4','Never fake','/5 starts fresh in loaded edition']
+    ? ['【来信】附录','拆信即用所附同版全文','缺或不全则取',shelf+'v'+game.known+'.txt','核全文版号','首屏须照抄游戏正文独立【来信台标】下一行才报完整版','禁编','失败才用轻量版','保留署名原稿','菜单必列','/1 读信','/5 按已载版开局','/4 看短片','选后仍列','轻量版或','MP4','暂不可用','禁降级或伪造']
+    : ['【LETTER】 data','Use matching attached full rules now or fetch',shelf+'v'+game.known+'.txt','Verify as below','Full must quote the line under standalone 【READER ID】 from game rules alone','Never guess','Lite only on failure','Keep credit and story','straight to the reader','List /1 to /5','/4 Watch a short film','even after selection','Mark unavailable in Lite','MP4','Never fake or downgrade','/5 starts fresh in loaded edition']
   let last=-1
   for (const word of ordered) {
     const pos=route.indexOf(word,last+1)
@@ -107,6 +107,22 @@ for (const lang of ['zh','en']) {
   for(const broken of [sample.slice(0,-8),sample+'\nAPPENDIX',sample.replace(l.sections[0],'broken'),sample.replace('\n','\nadded\n')]) {
    await assert.rejects(readGame(mockGame,lang,async url=>url.endsWith('/version.txt')?versionLine:broken))
   }
+ })
+ test(lang+' accepts 19.10 after 19.9 and rejects a stale 19.9 version without fetching',async()=>{
+  const oldGame={...mockGame,known:'19.9'}
+  const current={...mockGame,known:'19.10'}
+  const full=sample.replace(game.known,current.known)
+  const received=[]
+  const loaded=await readGame(oldGame,lang,path=>{
+    received.push(path)
+    return path.endsWith('/version.txt')?'OTHERLINE 19.10':full
+  })
+  assert.equal(loaded.version,'19.10')
+  assert(received.includes(shelf+'v19.10.txt'))
+  assert(received.includes(shelf+'latest.txt'))
+  const stale=[]
+  await assert.rejects(readGame(current,lang,path=>{stale.push(path);return 'OTHERLINE 19.9'}))
+  assert.deepEqual(stale,[game.base+'version.txt'])
  })
  test(lang+' newer game alone works when both full editions agree, rejects version races',async()=>{
   const next='99.1', v=game.product+' '+next, f=sample.replace(game.known,next)
@@ -155,6 +171,6 @@ for(const lang of ['zh','en']) {
     assert(!complete.includes('Canvas') && !complete.includes('/inline/'))
     assert(!complete.includes(zh?'自动播放':'autoplay'))
 
-    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5']) assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
+    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5','0.2.6']) assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
   })
 }

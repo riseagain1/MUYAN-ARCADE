@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.2.7　2026-12-25
+
+**看不了短片也能玩完整版**　拆信先加载《异时来电》v19.10。若已加载完整版，即使 `/4 看短片` 暂不可用，发 `/5` 也会进入完整版开场。只有拆信时无法取得完整游戏才使用轻量版。
+
+**Keep the full opening** The reader loads OTHERLINE v19.10 first. If the full game is loaded, `/5` opens its first scene even if `/4 Watch a short film` is unavailable. Lite is only used when the full game fails to load on opening the letter.
+
+[中文厅规](releases/0.2.7/zh.txt) · [English lobby](releases/0.2.7/en.txt) · [Release manifest](releases/0.2.7/manifest.json)
+
 ## v0.2.6　2026-12-25
 
 **用电台名识别完整版**　拆信先加载《异时来电》v19.9。完整版首屏显示从正文逐字读取的电台名。只有卡片、版本号或摘要，未取得完整规则时，显示轻量版。选择 `/4 看短片` 后再打开菜单，第四项仍然保留。
