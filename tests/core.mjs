@@ -66,6 +66,23 @@ for (const lang of ['zh','en']) {
   assert(file('index.html').includes('id="receive-'+lang+'" href="'+shelf+'#receive"'))
   assert(file('README.md').includes(shelf+'#receive'))
  })
+ test(lang+' checks full game before showing letters, keeps /4 visible and marks unavailable video',()=>{
+  const zh=lang==='zh'
+  const start=pass.split('\n')[1]
+  assert(start.includes(zh?'新来信先走':'For new letters use the reader rule below first'))
+  const route=pass.split('\n').find(line=>line.startsWith('MA1:'))
+  const ordered=zh
+    ? ['【来信】附录','拆信即核对并使用所附同版完整游戏','缺或不全则取',shelf+'v'+game.known+'.txt','核全文和版号','进入读信','加载失败才用轻量版','/5 沿用已加载版','菜单必列','/4 看短片','轻量版或','MP4','当前暂不可用']
+    : ['【LETTER】 data','Verify and use attached matching full rules now','missing or incomplete fetch',shelf+'v'+game.known+'.txt','Verify version and rules','straight to the reader','Lite only on failure','Always list','/4 Watch a short film','Mark unavailable in Lite','MP4','/5 starts fresh in loaded edition']
+  let last=-1
+  for (const word of ordered) {
+    const pos=route.indexOf(word,last+1)
+    assert(pos>last,word)
+    last=pos
+  }
+  assert(pass.includes(zh?'禁上传数据':'Never upload data'))
+  assert(file('app.mjs').includes(zh?'/4 看短片':'/4 stays visible'))
+ })
  test(lang+' pass and release agree, no bundled game or private appendix', async()=>{
   assert.equal(pass,validateLauncher(pass,lang,version))
   assert.equal(pass,file('releases/'+version+'/'+lang+'.txt'))
@@ -135,6 +152,6 @@ for(const lang of ['zh','en']) {
     assert(!complete.includes('Canvas') && !complete.includes('/inline/'))
     assert(!complete.includes(zh?'自动播放':'autoplay'))
 
-    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3']) assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
+    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4']) assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
   })
 }

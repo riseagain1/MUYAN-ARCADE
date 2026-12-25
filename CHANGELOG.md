@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.2.5　2026-12-25
+
+**拆信先加载完整游戏**　新版启动器拆信时直接使用已附的完整规则，否则读取并核对《异时来电》v19.8，失败才用轻量版。来信始终显示 `/4 看短片`，轻量版或无法核验和交付 MP4 时标注不可用。`/5` 沿用拆信时载入的版本。旧卡独立发送时仍带着原有规则，可在[拆信页](https://riseagain1.github.io/otherline/update/#receive)取得新版来信 TXT。
+
+**The full game loads when you open a letter** The launcher uses the attached full rules or fetches and checks OTHERLINE v19.8 before showing the reader. Only failed loads fall back to lightweight play. The menu keeps `/4 Watch a short film` visible and marks it unavailable in Lite or without verified MP4 delivery. `/5` uses the loaded edition. Existing cards keep their original instructions when sent alone. Use the [letter reader](https://riseagain1.github.io/otherline/update/en/#receive) to get a new full TXT.
+
+[中文厅规](releases/0.2.5/zh.txt) · [English lobby](releases/0.2.5/en.txt) · [Release manifest](releases/0.2.5/manifest.json)
+
 ## v0.2.4　2026-12-25
 
 **来信直达**　新版《异时来电》分享卡通过启动器直达来信。发 `/1` 读信，发 `/5` 开新局。发 `/大厅` 暂停，`/继续游戏` 回来。网页大厅可[拆信](https://riseagain1.github.io/otherline/update/#receive)，文字大厅可发 `/拆信` 获取入口。网页核对中英文 v19.7。完整 TXT 适合无法读码或无法在线取得游戏的对话。

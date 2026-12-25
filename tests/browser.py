@@ -186,6 +186,7 @@ def run(page, origin, fixture, output):
         recovery = '/文字' if language == 'zh' else '/text'
         expect(ui('guide')).to_contain_text(recovery)
         expect(ui('guide')).to_contain_text('/拆信' if language == 'zh' else '/letter')
+        expect(ui('guide')).to_contain_text('/4 看短片' if language == 'zh' else '/4 stays visible')
         expect(ui('guide')).to_contain_text('/5')
         expect(ui('guide')).to_contain_text('/配置' if language == 'zh' else '/models')
         expect(ui('guide')).to_contain_text('文字大厅' if language == 'zh' else 'text lobby')
