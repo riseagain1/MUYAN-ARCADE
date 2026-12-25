@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="2000" height="2500" viewBox="0 0 2000 2500">
+ <title>Muyan Arcade cartridge</title>
+ <defs>
+  <radialGradient id="back" cx=".15" cy="0" r="1">
+   <stop stop-color="#7a837e"/><stop offset="1" stop-color="#232e30"/>
+  </radialGradient>
+  <linearGradient id="resin" x2="1" y2="1">
+   <stop stop-color="#f7f6ed"/><stop offset=".58" stop-color="#e1dfd1"/>
+   <stop offset="1" stop-color="#c4c4ba"/>
+  </linearGradient>
+  <linearGradient id="bevel" x2=".2" y2="1">
+   <stop stop-color="#fffef4"/><stop offset=".4" stop-color="#d2d2ca"/>
+   <stop offset=".73" stop-color="#7e8079"/><stop offset="1" stop-color="#575851"/>
+  </linearGradient>
+  <linearGradient id="rim" x2=".45" y2="1">
+   <stop stop-color="#53554e"/><stop offset=".2" stop-color="#767872"/>
+   <stop offset=".55" stop-color="#a6a89f"/><stop offset="1" stop-color="#d0d1c5"/>
+  </linearGradient>
+  <linearGradient id="edge">
+   <stop stop-color="#55554e"/><stop offset=".04" stop-color="#bebdb1"/>
+   <stop offset=".15" stop-color="#78776f"/><stop offset=".22" stop-color="#4e4f48"/>
+   <stop offset=".73" stop-color="#62645c"/><stop offset=".86" stop-color="#8c8e86"/>
+   <stop offset=".97" stop-color="#acafa3"/><stop offset="1" stop-color="#4f5149"/>
+  </linearGradient>
+  <linearGradient id="steel" x2="1" y2="1">
+   <stop stop-color="#797567"/><stop offset=".13" stop-color="#dedfd9"/>
+   <stop offset=".32" stop-color="#fefefc"/><stop offset=".52" stop-color="#dfdfd6"/>
+   <stop offset=".66" stop-color="#98958c"/><stop offset=".84" stop-color="#7b796e"/>
+   <stop offset="1" stop-color="#494b44"/>
+  </linearGradient>
+  <linearGradient id="brass">
+   <stop stop-color="#875421"/><stop offset=".15" stop-color="#f4d789"/>
+   <stop offset=".37" stop-color="#c99743"/><stop offset=".57" stop-color="#fabe46"/>
+   <stop offset=".85" stop-color="#ebbc70"/><stop offset="1" stop-color="#9b641e"/>
+  </linearGradient>
+  <linearGradient id="orange">
+   <stop stop-color="#dc4506"/><stop offset=".18" stop-color="#ff8e23"/>
+   <stop offset=".44" stop-color="#ff6000"/><stop offset=".85" stop-color="#e24d08"/>
+   <stop offset="1" stop-color="#ab3704"/>
+  </linearGradient>
+  <linearGradient id="button" x2=".65" y2="1">
+   <stop stop-color="#ffc052"/><stop offset=".42" stop-color="#ff701b"/>
+   <stop offset=".77" stop-color="#f54c02"/><stop offset="1" stop-color="#d13d00"/>
+  </linearGradient>
+  <linearGradient id="foil" x2="1" y2="1">
+   <stop stop-color="#8cb1ad"/><stop offset=".18" stop-color="#d7f5f6"/>
+   <stop offset=".36" stop-color="#febeb7"/><stop offset=".48" stop-color="#fcebba"/>
+   <stop offset=".58" stop-color="#cdfbf5"/><stop offset=".7" stop-color="#8cd1e5"/>
+   <stop offset=".9" stop-color="#fcd3e1"/><stop offset="1" stop-color="#fbd881"/>
+  </linearGradient>
+  <linearGradient id="fade">
+   <stop stop-color="#0b171b"/><stop offset=".32" stop-color="#0a1a21"/>
+   <stop offset=".5" stop-color="#0a1a21" stop-opacity=".88"/>
+   <stop offset=".65" stop-color="#0a1a21" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="shadow" x="-.2" width="1.4" y="-.2" height="1.4">
+   <feGaussianBlur stdDeviation="25"/>
+  </filter>
+  <path id="body" d="M122 45H1663Q1685 45 1701 61L1921 281Q1938 298 1938 319V2190Q1938 2202 1924 2202H1894V2347Q1894 2386 1852 2386H1717L1652 2321H348L283 2386H148Q106 2386 106 2347V2202H76Q62 2202 62 2190V105Q62 45 122 45Z"/>
+  <g id="brassPin">
+   <rect width="34" height="119" rx="2" fill="#473616"/>
+   <rect x="1" y="2" width="32" height="114" fill="url(#brass)" rx="2"/>
+   <path d="M3 3v111" stroke="#fffac5" stroke-width="1.5" opacity=".8"/>
+   <path d="M21 3v111" stroke="#4f2c0a" opacity=".55"/>
+  </g>
+  <g id="bank">
+   <use xlink:href="#brassPin"/><use xlink:href="#brassPin" x="48"/>
+   <use xlink:href="#brassPin" x="96"/><use xlink:href="#brassPin" x="144"/>
+   <use xlink:href="#brassPin" x="192"/><use xlink:href="#brassPin" x="240"/>
+   <use xlink:href="#brassPin" x="288"/>
+  </g>
+  <g id="screw">
+   <circle cy="3" r="47" fill="#fffef3"/>
+   <circle r="45" fill="url(#rim)"/><circle r="42" fill="#353634"/>
+   <circle r="38" fill="url(#rim)"/><circle r="34" fill="url(#steel)"/>
+   <circle r="30" stroke="#99958b" stroke-width="1.5" fill="none"/>
+   <path d="M-6-20H6V-6H20V6H6V20H-6V6H-20V-6H-6Z" stroke="#ededeb" stroke-width="1.8" fill="#252624"/>
+  </g>
+  <g id="rib">
+   <rect y="4" width="88" height="20" rx="10" fill="#f9f8ed"/>
+   <rect width="88" height="20" rx="10" fill="url(#rim)"/>
+   <rect x="4" y="3" width="80" height="13" rx="6.5" fill="#242a29"/>
+  </g>
+  <g id="row"><use xlink:href="#rib"/><use xlink:href="#rib" y="40"/><use xlink:href="#rib" y="80"/><use xlink:href="#rib" y="120"/></g>
+  <g id="grip">
+   <rect x="122" y="4" width="104" height="25" rx="5" fill="#6e2a09" opacity=".46"/>
+   <rect x="122" width="104" height="21" rx="5" fill="url(#button)" stroke="#ffb475" opacity=".86"/>
+  </g>
+  <g id="grips"><use xlink:href="#grip"/><use xlink:href="#grip" y="53"/><use xlink:href="#grip" y="106"/></g>
+  <clipPath id="cover"><path d="M300 606V416Q300 390 326 390H1674Q1700 390 1700 416V606Z"/></clipPath>
+  <!-- Insert the official pixel paths and cover at build time. -->
+  <path id="icon" fill-rule="evenodd" d="$emblem"/>
+  <path id="word" d="$wordmark"/>
+ </defs>
+
+ <!-- Moulding, edge and contacts -->
+ <rect width="2000" height="2500" fill="url(#back)"/>
+ <g fill="#0b1412" filter="url(#shadow)" opacity=".83">
+  <use xlink:href="#body" x="6" y="65"/>
+  <rect x="263" y="2260" width="1470" height="160" rx="24"/>
+ </g>
+ <rect x="288" y="2207" width="1424" height="217" rx="12" fill="#202420"/>
+ <rect x="307" y="2215" width="1386" height="196" fill="#343931"/>
+ <g transform="translate(328 2284)">
+  <use xlink:href="#bank"/><use xlink:href="#bank" x="336"/>
+  <use xlink:href="#bank" x="672"/><use xlink:href="#bank" x="1008"/>
+ </g>
+ <g fill="url(#edge)" stroke="#52554e" stroke-width="3">
+  <use xlink:href="#body" y="38"/><use xlink:href="#body" y="29"/><use xlink:href="#body" y="21"/>
+ </g>
+ <use xlink:href="#body" fill="url(#resin)" stroke="#696c65" stroke-width="6"/>
+ <use xlink:href="#body" fill="none" stroke="url(#bevel)" stroke-width="15" transform="translate(1000 1210) scale(.991 .993) translate(-1000 -1210)"/>
+ <use xlink:href="#body" fill="none" stroke="#fffef3" opacity=".75" stroke-width="2" transform="translate(1000 1210) scale(.992 .994) translate(-1000 -1210)"/>
+ <path d="M88 335H1912" stroke="#fffef7" stroke-width="4"/>
+ <path d="M88 330H1912" stroke="#bdbdb6" stroke-width="5"/>
+ <rect x="237" y="92" width="1380" height="198" rx="55" fill="#f7f6ee"/>
+ <rect x="237" y="89" width="1380" height="198" rx="55" fill="url(#rim)"/>
+ <rect x="241" y="95" width="1372" height="192" rx="51" fill="url(#bevel)"/>
+ <rect x="247" y="101" width="1360" height="180" rx="47" fill="url(#resin)"/>
+ <use xlink:href="#icon" fill="#e64a18" transform="translate(296 137) scale(9.2)"/>
+ <use xlink:href="#word" fill="#fffef3" transform="translate(486 147) scale(11.85)"/>
+ <use xlink:href="#word" fill="#252b2b" transform="translate(486 143) scale(11.85)"/>
+ <path d="M1691 108L1864 281H1708Q1676 281 1676 250V108Z" fill="url(#orange)" stroke="#97451b" stroke-width="3"/>
+ <path d="M1687 120L1838 272H1709Q1687 272 1687 247Z" fill="url(#button)" stroke="#ffae72" stroke-width="4"/>
+ <path d="M1702 227l28 28m-28-49l49 49m-49-70l70 70m-70-91l91 91" stroke="#793518" stroke-width="6" opacity=".4"/>
+
+ <!-- Side rails -->
+ <rect x="111" y="401" width="126" height="680" rx="32" fill="#fdfbf8"/>
+ <rect x="111" y="393" width="126" height="684" rx="32" fill="url(#rim)"/>
+ <rect x="121" y="405" width="106" height="657" rx="24" fill="url(#orange)"/>
+ <use xlink:href="#grips" y="432"/><use xlink:href="#grips" y="591"/>
+ <use xlink:href="#grips" y="750"/><use xlink:href="#grips" y="909"/>
+ <rect x="132" y="415" width="8" height="630" rx="4" fill="#ffbd76" opacity=".5"/>
+ <g transform="translate(130 1139)">
+  <use xlink:href="#row"/><use xlink:href="#row" y="160"/>
+  <use xlink:href="#rib" y="320"/><use xlink:href="#row" y="390"/>
+ </g>
+ <g transform="translate(1782 479)">
+  <use xlink:href="#row"/><use xlink:href="#row" y="160"/><use xlink:href="#row" y="320"/>
+  <use xlink:href="#row" y="480"/><use xlink:href="#row" y="640"/><use xlink:href="#row" y="800"/>
+ </g>
+ <g font-family="DejaVu Sans Mono" font-weight="bold" fill="#686e65">
+  <text transform="translate(195 2110) rotate(-90)" font-size="54" letter-spacing="8">MUYAN LABS</text>
+  <text transform="translate(1850 1480) rotate(90)" font-size="51" letter-spacing="4">MA / V$version</text>
+ </g>
+ <path d="M1781 1986h95l-19 33h-95Z" fill="#107466"/>
+ <path d="M1781 2034h95l-19 33h-95Z" fill="#ffad2a"/>
+ <path d="M1781 2082h95l-19 33h-95Z" fill="#f45115"/>
+ <use xlink:href="#screw" transform="translate(152 175) rotate(24)"/>
+ <use xlink:href="#screw" transform="translate(1828 357) rotate(62) scale(.89)"/>
+ <use xlink:href="#screw" transform="translate(181 2283) rotate(14)"/>
+ <use xlink:href="#screw" transform="translate(1819 2283) rotate(47)"/>
+
+ <!-- Printed label, stamped foil and URL rail -->
+ <rect x="260" y="347" width="1480" height="1932" rx="53" fill="#fffef7"/>
+ <rect x="260" y="345" width="1480" height="1928" rx="53" fill="url(#rim)"/>
+ <rect x="271" y="354" width="1458" height="1911" rx="43" fill="url(#bevel)"/>
+ <rect x="281" y="365" width="1438" height="1895" rx="39" fill="#142220"/>
+ <rect x="300" y="390" width="1400" height="1848" rx="26" fill="#fffcf2"/>
+ <g clip-path="url(#cover)">
+  <rect x="300" y="390" width="1400" height="216" fill="#0b1725"/>
+  <image xlink:href="data:image/svg+xml;base64,$art" x="835" y="346" width="826" height="413"/>
+  <rect x="300" y="390" width="1400" height="216" fill="url(#fade)"/>
+ </g>
+ <g transform="translate(1575 493) rotate(17)">
+  <circle cy="3" r="78" fill="#1c2b31"/>
+  <circle r="78" fill="url(#foil)"/>
+  <circle r="70" fill="none" stroke="#456c71" stroke-width="2"/>
+  <circle r="67" fill="none" stroke="#456c71" stroke-width="6" stroke-dasharray="1 9.5"/>
+  <use xlink:href="#icon" transform="translate(-43 -32) scale(5.4)" fill="#284e4d" opacity=".88"/>
+ </g>
+ <rect x="300" y="606" width="1400" height="13" fill="#f44b0a"/>
+ <rect x="300" y="619" width="1400" height="8" fill="#ffb632"/>
+ <rect x="339" y="2250" width="1322" height="89" rx="16" fill="url(#rim)"/>
+ <rect x="346" y="2255" width="1308" height="76" rx="12" fill="#1c2727"/>
+</svg>

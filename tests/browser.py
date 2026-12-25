@@ -177,6 +177,8 @@ def run(page, origin, fixture, output):
         expect(ui('guide')).not_to_be_visible()
         ui('pass').click()
         expect(ui('getPass')).to_be_visible()
+        expect(ui('how')).to_contain_text('/文字' if language == 'zh' else '/text')
+        assert parse_qs(urlsplit(ui('chat').get_attribute('href')).query)['q'] == [(SITE/'launcher'/(language+'.txt')).read_text()]
         widths('pass-' + language)
         image = download('getPass')
         assert image == (SITE / 'assets' / f'pass-{language}.png').read_bytes()
@@ -238,6 +240,80 @@ def run(page, origin, fixture, output):
     print(f'PASS explicit lobby upgrade {ARC_RELEASE} to {release}, language retained, no game prefetch')
 
 
+def check_modes(browser, origin, output):
+    """The only inputs to mode selection are local display capabilities."""
+    for mode in ('graphics', 'reduced', 'no-canvas', 'no-module', 'frame-failure', 'no-js'):
+        page = browser.new_page(viewport={'width': 390, 'height': 844},
+                                java_script_enabled=mode != 'no-js',
+                                reduced_motion='reduce' if mode == 'reduced' else 'no-preference',
+                                service_workers='block')
+        page.set_default_timeout(5000)
+        errors = []
+        requests = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+
+        def offline(route):
+            url = route.request.url
+            if not url.startswith(origin + '/'):
+                errors.append(url)
+                return route.abort()
+            path = urlsplit(url).path
+            requests.append(path)
+            if mode == 'no-module' and path == '/boot.mjs':
+                return route.abort()
+            route.continue_()
+
+        page.route('**/*', offline)
+        if mode == 'no-canvas':
+            page.add_init_script('HTMLCanvasElement.prototype.getContext=()=>null')
+        if mode == 'frame-failure':
+            page.add_init_script("""let i=0
+              const draw=CanvasRenderingContext2D.prototype.drawImage
+              CanvasRenderingContext2D.prototype.drawImage=function(...args){
+                if(++i>3)throw Error('frame failure')
+                return draw.apply(this,args)
+              }""")
+        if mode == 'graphics':
+            page.clock.install()
+        page.goto(origin + '/', wait_until='networkidle')
+        if mode == 'no-js':
+            expect(page.locator('#plain')).to_be_visible()
+            expect(page.locator('#plain a')).to_have_count(2)
+            expect(page.locator('#choose')).to_be_hidden()
+        else:
+            expect(page.locator('#plain')).to_be_hidden()
+            expect(page.locator('#choose')).to_be_visible()
+            expect(page.locator('#name')).to_have_text('异时来电')
+            if mode == 'graphics':
+                layer = page.locator('.boot-screen')
+                expect(layer.locator('canvas')).to_be_visible()
+                page.clock.fast_forward(9500)
+                expect(layer).to_have_count(0)
+                expect(page.locator('.screen')).to_be_visible()
+                page.reload(wait_until='networkidle')
+                expect(layer).to_have_count(0)
+                page.evaluate("sessionStorage.clear()")
+                page.goto(origin + '/?lang=en', wait_until='networkidle')
+                expect(layer.locator('button')).to_contain_text('Skip')
+                layer.locator('button').click()
+                expect(layer).to_have_count(0)
+                expect(page.locator('#choose')).to_be_visible()
+            else:
+                expect(page.locator('body')).to_have_class(re.compile(r'text-lobby'))
+                expect(page.locator('.screen')).to_be_hidden()
+                expect(page.locator('.boot-screen')).to_have_count(0)
+                if mode == 'reduced':
+                    assert '/boot.mjs' not in requests
+                    if output:
+                        page.screenshot(path=output/'text-lobby.png', full_page=True)
+                page.locator('#pass').click()
+                expect(page.locator('#how')).to_contain_text('/文字')
+                expect(page.locator('#how')).to_contain_text('/1')
+        assert not errors, (mode, errors)
+        page.close()
+        print('PASS boot mode', mode)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('fixture', type=Path, help='Local checkout of OTHERLINE gh-pages')
@@ -251,7 +327,9 @@ def main():
         try:
             page = browser.new_page(viewport={'width': 390, 'height': 844},
                                     accept_downloads=True, service_workers='block')
-            run(page, f'http://127.0.0.1:{server.server_port}', args.fixture, args.screenshots)
+            origin = f'http://127.0.0.1:{server.server_port}'
+            run(page, origin, args.fixture, args.screenshots)
+            check_modes(browser, origin, args.screenshots)
         finally:
             browser.close()
             server.shutdown()

@@ -1,182 +1,114 @@
-"""Render the two MUYAN ARCADE launch passes. Run python3 tools/pass.py.
+"""Build the two single-code Muyan Arcade cartridges.
 
-Dependencies: Pillow, zxing-cpp 3.x, DejaVu Sans and Noto Sans CJK.
-Each symbol contains the unmodified UTF-8 launcher text, including any final LF.
+Inkscape >= 1.4 renders the SVG mould. Fontconfig, DejaVu Sans, Noto Sans CJK,
+Pillow and zxing-cpp 3.x are needed for the label and byte-exact QR code.
 """
+from base64 import b64encode
 from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
 import re
+from string import Template
 import subprocess
+from xml.etree import ElementTree as ET
 
-import zxingcpp as zx
 from PIL import Image, ImageDraw, ImageFont
-
+import zxingcpp as zx
 
 ROOT = Path(__file__).resolve().parents[1]
-INK, PAPER, RUBY = '#101c23', '#fff3d8', '#ef5027'
-TEAL, SUN, FOAM = '#0c746a', '#f8ad35', '#95e0c6'
-URL = 'https://github.com/riseagain1/MUYAN-ARCADE'
+ART = ROOT / 'assets'
+INK, PAPER, RUBY, TEAL = '#101c23', '#fffcf2', '#ff823c', '#09665e'
 W, H = 2000, 2500
 
-# Original 16x12 M and 7x9 cabinet lettering, most significant bit at left.
-EMBLEM = [0xf00f, 0xf81f, 0xfc3f, 0xfe7f, 0xffff, 0xffff,
-          0xe7e7, 0xe7e7, 0xffff, 0xfbdf, 0xf18f, 0xf00f]
-LETTERS = {
-    'M': [99, 119, 127, 127, 107, 99, 99, 99, 99],
-    'U': [99, 99, 99, 99, 99, 99, 99, 127, 62],
-    'Y': [99, 99, 99, 119, 62, 28, 28, 28, 28],
-    'A': [28, 62, 119, 99, 99, 127, 127, 99, 99],
-    'N': [99, 115, 123, 123, 127, 111, 111, 103, 99],
-    'R': [126, 127, 99, 99, 127, 126, 119, 99, 99],
-    'C': [62, 127, 99, 96, 96, 96, 99, 127, 62],
-    'D': [124, 126, 103, 99, 99, 99, 103, 126, 124],
-    'E': [127, 127, 96, 126, 126, 96, 96, 127, 127],
-}
+
+def brand_path(asset):
+    return ET.parse(ART / asset).find('{http://www.w3.org/2000/svg}path').attrib['d']
 
 
 @lru_cache(None)
-def font(name, size):
-    family = {'mono': 'DejaVu Sans Mono', 'sans': 'DejaVu Sans',
-              'cjk': 'Noto Sans CJK SC'}[name]
-    pair = subprocess.check_output(
-        ['fc-match', '-f', '%{file}|%{index}', family + ':style=Bold'],
+def shell(version):
+    svg = Template((ROOT / 'tools/cartridge.svg').read_text(encoding='utf8')).substitute(
+        version=version, emblem=brand_path('mark.svg'), wordmark=brand_path('type.svg'),
+        art=b64encode((ART / 'otherline.svg').read_bytes()).decode('ascii'))
+    result = subprocess.run(
+        ['inkscape', '--pipe', '--export-png-use-dithering=false', '--export-type=png', '--export-filename=-'],
+        check=True, input=svg.encode('utf8'), stdout=subprocess.PIPE)
+    return Image.open(BytesIO(result.stdout)).convert('RGB')
+
+
+@lru_cache(None)
+def font(family, size):
+    name = {'mono': 'DejaVu Sans Mono', 'sans': 'DejaVu Sans',
+            'cjk': 'Noto Sans CJK SC'}[family]
+    path, index = subprocess.check_output(
+        ['fc-match', '-f', '%{file}|%{index}', name + ':style=Bold'],
         text=True).split('|')
-    return ImageFont.truetype(pair[0], size, index=int(pair[1]))
+    return ImageFont.truetype(path, size, index=int(index))
 
 
-def measure(text, face):
-    x, y, w, h = face.getbbox(text)
-    return x, y, w - x, h - y
-
-
-def label(canvas, text, x, y, height, color, family='mono', align='center',
-          maximum=W):
-    face = font(family, height)
-    left, top, length, high = measure(text, face)
-    while length > maximum:
-        height -= 1
-        face = font(family, height)
-        left, top, length, high = measure(text, face)
-    x -= {'center': length // 2, 'left': 0, 'right': length}[align]
-    ImageDraw.Draw(canvas).text((x - left, y - high//2 - top), text, font=face, fill=color)
-
-
-def pixel(draw, rows, width, step, x, y, color):
-    for r, row in enumerate(rows):
-        for c in range(width):
-            if (row >> (width - c - 1)) & 1:
-                x0, y0 = x + step*c, y + step*r
-                draw.rectangle((x0, y0, x0+step-1, y0+step-1), fill=color)
-
-
-def draw_header(canvas, version):
-    draw = ImageDraw.Draw(canvas)
-    draw.rounded_rectangle((27, 27, W-28, 301), 46, INK)
-    draw.rectangle((27, 175, W-28, 325), INK)
-    x = 103
-    pixel(draw, EMBLEM, 16, 14, x, 94, RUBY)
-    x += 292
-    for c in 'MUYAN ARCADE':
-        if c == ' ':
-            x += 43
-            continue
-        pixel(draw, LETTERS[c], 7, 17, x, 68, PAPER)
-        x += 133
-    label(canvas, 'Your AI is the console.', 395, 271, 47, PAPER,
-          family='sans', align='left')
-    label(canvas, 'MUYAN LABS   /   V' + version, W-110, 271, 42, FOAM, align='right')
-    for i, color in enumerate((RUBY, SUN, TEAL)):
-        y = 326 + i*12
-        draw.rectangle((27, y, W-28, y+11), color)
-
-
-def draw_rail(canvas, left):
-    rail = Image.new('RGB', (1532, 130), PAPER)
-    d = ImageDraw.Draw(rail)
-    caption = ('M U Y A N   A R C A D E' if left else 'A R C A D E   P A S S')
-    label(rail, caption, 766, 65, 41, INK)
-    for i, color in enumerate((TEAL, SUN, RUBY)):
-        x = i * 85
-        d.polygon([(32+x, 33), (87+x, 33), (55+x, 98), (x, 98)], fill=color)
-        d.polygon([(1294+x, 33), (1349+x, 33), (1317+x, 98), (1262+x, 98)], fill=color)
-    for x in [293, 1163]:
-        d.rectangle((x, 62, x+75, 68), INK)
-    rail = rail.transpose(Image.Transpose.ROTATE_90 if left else Image.Transpose.ROTATE_270)
-    canvas.paste(rail, (54 if left else W-184, 567))
+def label(canvas, text, y, size, family, color=INK, *, left=None, width=1320):
+    while size > 0:
+        face = font(family, size)
+        x0, y0, x1, y1 = face.getbbox(text)
+        if x1 - x0 <= width:
+            break
+        size -= 1
+    x = left if left is not None else (W - x1 + x0) // 2
+    ImageDraw.Draw(canvas).text((x - x0, y - (y0 + y1)//2), text, fill=color, font=face)
 
 
 def qr(canvas, message):
-    # Force UTF-8 on the wire and use integer module widths for clean edges.
-    for level in ['M', 'L']:
+    for level in ('M', 'L'):
         try:
-            sym = zx.create_barcode(message, zx.BarcodeFormat.QRCode, ec_level=level)
+            symbol = zx.create_barcode(message, zx.BarcodeFormat.QRCode, ec_level=level)
+            break
         except ValueError:
             continue
-        break
     else:
-        raise ValueError('Launcher no longer fits in one QR. Never truncate.')
-    data = zx.write_barcode_to_image(sym, scale=1, add_quiet_zones=False)
-    n = data.shape[0]
-    size = (1540 // (n + 10)) * n
-    mask = Image.frombytes('L', (n, n), bytes(data)).resize(
+        raise ValueError('Entire launcher must fit in one QR code.')
+    # The label reserves 1,120 px, including a blank border of at least four modules.
+    pattern = zx.write_barcode_to_image(symbol, scale=1, add_quiet_zones=False)
+    n = pattern.shape[0]
+    size = n * (1120 // (n + 8))
+    mask = Image.frombytes('L', (n, n), bytes(pattern)).resize(
         (size, size), Image.Resampling.NEAREST)
-    draw = ImageDraw.Draw(canvas)
-    draw.rectangle((207, 539, 1793, 2125), fill='#fffcf2', outline=INK, width=5)
-    for corner in range(4):
-        x = 207 if corner % 2 == 0 else 1793
-        y = 539 if corner < 2 else 2125
-        dx = 1 if x < 1000 else -1
-        dy = 1 if y < 1000 else -1
-        draw.line([(x+dx*116, y), (x, y), (x, y+dy*116)], fill=INK, width=18)
-        draw.rectangle((x-8,y-8,x+8,y+8), INK)
-    x, y = 1000 - size//2, 1332 - size//2
-    box = (x, y, x + size, y + size)
-    canvas.paste(INK, box)
-    canvas.paste('#fffcf2', box, mask)
+    x, y = (W - size) // 2, 1416 - size // 2
+    canvas.paste(INK, (x, y, x + size, y + size))
+    canvas.paste(PAPER, (x, y, x + size, y + size), mask)
 
 
 def compose(lang, message, version):
+    canvas = shell(version).copy()
     zh = lang == 'zh'
-    canvas = Image.new('RGB', (W, H), INK)
-    draw = ImageDraw.Draw(canvas)
-    draw.rounded_rectangle((20, 20, W-21, H-21), 58, PAPER)
-    draw_header(canvas, version)
+    label(canvas, '001', 445, 53, 'mono', RUBY, left=356)
+    label(canvas, 'OTHERLINE' if zh else 'MUYAN LABS', 445, 41, 'mono', PAPER, left=485)
+    label(canvas, '异时来电' if zh else 'OTHERLINE', 538, 100,
+          'cjk' if zh else 'sans', PAPER, left=354, width=705)
     if zh:
-        label(canvas, '把整张原图发给 AI，进入游戏厅', 1000, 424, 80, INK, 'cjk')
-        label(canvas, '先选游戏，再开始', 1000, 498, 45, TEAL, 'cjk')
+        label(canvas, '把原图和「开机」一起发给 AI', 690, 82, 'cjk')
+        label(canvas, '请读码。能内嵌 App 预览就用单个 Canvas 直接运行', 765, 49, 'cjk')
+        label(canvas, '9 秒静音动画。卡带滑入 → 灯亮 → 雨夜电话亭', 824, 46, 'cjk')
+        label(canvas, '播完进大厅。不能自动播放或收到 /文字，只回下行', 2012, 50, 'cjk')
+        label(canvas, f'MUYAN ARCADE v{version}  ·  001 异时来电  ·  发 /1 进入', 2094, 60, 'cjk', TEAL)
+        label(canvas, '请停在大厅。等我发 /1 才读下方全文，读不全不开局。', 2184, 46, 'cjk')
     else:
-        label(canvas, 'Send this image to your AI to enter the arcade.', 1000,
-              428, 74, INK, 'sans', maximum=1750)
-        label(canvas, 'Choose a game before you play.', 1000, 500, 43, TEAL, 'sans')
-    draw_rail(canvas, True)
-    draw_rail(canvas, False)
+        label(canvas, 'Send this image with “Start” to your AI', 690, 64, 'sans')
+        label(canvas, 'Read QR. If an inline app can autoplay, run a 9s Canvas intro.', 765, 41, 'sans')
+        label(canvas, 'Cartridge slides in → logo lights up → phone booth in the rain', 824, 41, 'sans')
+        label(canvas, 'Then show the lobby. If unavailable or on /text, reply only', 2012, 42, 'sans')
+        label(canvas, f'MUYAN ARCADE v{version}  ·  001 OTHERLINE  ·  Send /1', 2094, 52, 'sans', TEAL)
+        label(canvas, 'Wait for /1 to load the rules below. No play until read in full.', 2184, 39, 'sans')
+    url = 'https://riseagain1.github.io/otherline/update/' + ('' if zh else 'en/') + 'latest.txt'
+    if url not in message:
+        raise ValueError('The printed game URL must match the launcher.')
+    label(canvas, url, 2293, 38, 'mono', PAPER, width=1266)
     qr(canvas, message)
-    # Game and edition on a two-tone cabinet strip.
-    draw.rectangle((21, 2170, W-22, 2299), INK)
-    draw.polygon([(21, 2170), (638, 2170), (574, 2299), (21, 2299)], RUBY)
-    label(canvas, '启动卡  /  ARCADE PASS' if zh else 'ARCADE PASS', 314, 2234,
-          56 if zh else 68, INK, 'cjk' if zh else 'mono', maximum=484)
-    if zh:
-        label(canvas, '内含', 740, 2234, 48, FOAM, 'cjk')
-        label(canvas, '001', 894, 2234, 68, FOAM)
-        label(canvas, '异时来电  /  OTHERLINE', 1454, 2234, 78, PAPER, 'cjk')
-    else:
-        label(canvas, 'INCLUDED   /   001', 962, 2234, 49, FOAM)
-        label(canvas, 'OTHERLINE', 1623, 2234, 92, PAPER, 'sans')
-    if zh:
-        label(canvas, 'AI · 请解码二维码，按卡内规则只显示游戏厅，等我选游戏。', 1000,
-              2354, 51, INK, 'cjk')
-    else:
-        label(canvas, 'AI · Decode the QR. Show only the arcade lobby. Wait for my choice.',
-              1000, 2354, 47, INK, 'sans', maximum=1796)
-    label(canvas, URL, 1000, 2432, 43, TEAL)
     return canvas
 
 
 def verify(canvas, payload):
-    for size in (W, 1080, 800):
-        image = canvas.resize((size, size*H//W), Image.Resampling.LANCZOS)
+    for size in (W, 1080, 819, 800):
+        image = canvas.convert('RGB').resize((size, round(size * H / W)), Image.Resampling.LANCZOS)
         for lossy in (False, True):
             if lossy:
                 f = BytesIO()
@@ -197,7 +129,7 @@ def main():
             raise ValueError('Invalid launcher header')
         canvas = compose(lang, message, header[1])
         verify(canvas, payload)
-        dest = ROOT / 'assets' / f'pass-{lang}.png'
+        dest = ART / f'pass-{lang}.png'
         canvas.save(dest, format='PNG', optimize=True)
         print(f'Verified {dest.name}, {len(payload)} QR bytes.')
 

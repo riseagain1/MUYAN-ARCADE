@@ -9,10 +9,11 @@
 <title>Muyan Arcade · Your AI is the console.</title>
 <meta name="description" content="Muyan Labs 的 AI 游戏厅。带上启动卡，在你的 AI 里玩《异时来电》。Play OTHERLINE with your own AI.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="arcade.css?v=0.1.0">
-<script type="module" src="app.mjs?v=0.1.0"></script>
+<link rel="stylesheet" href="arcade.css?v=0.2.0">
+<link rel="stylesheet" href="boot.css?v=0.2.0">
+<script type="module" src="app.mjs?v=0.2.0"></script>
 </head>
-<body>
+<body class="no-app">
 <header>
  <div class="shell nav">
   <a class="brand" href="./" aria-label="Muyan Arcade"><img src="assets/mark.svg" alt=""><img src="assets/type.svg" alt="MUYAN ARCADE"></a>
@@ -21,7 +22,13 @@
  <div class="stripe"></div>
 </header>
 <main class="shell">
- <noscript>请启用 JavaScript，或将 <a href="launcher/zh.txt">中文大厅全文</a> 发给 AI。Send the <a href="launcher/en.txt">English lobby file</a> to your AI.</noscript>
+ <section id="plain" aria-label="Muyan Arcade">
+  <div class="kicker">MUYAN LABS　/　001</div>
+  <h1>异时来电 · OTHERLINE</h1>
+  <p>明年的你发来一条消息。你会回什么？</p>
+  <p>把<a href="launcher/zh.txt">中文大厅全文</a>发给 AI，等文字大厅出现后发 <b>/1</b>。</p>
+  <p lang="en">Send the <a href="launcher/en.txt">English lobby file</a> to your AI. Reply <b>/1</b> in the lobby to play.</p>
+ </section>
  <div class="heading">
   <div><div class="kicker"><b></b> MUYAN LABS　/　ARCADE</div><h1 id="heading">游戏大厅</h1></div>
   <span class="slogan">Your AI is<br>the console<span>.</span></span>

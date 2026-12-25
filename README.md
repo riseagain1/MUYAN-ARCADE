@@ -10,12 +10,15 @@
 
 明年的你发来一条消息。你会回什么？
 
-1. 保存[中文启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png)，单独发给能读二维码的 AI。读图不方便时，用[文字启动文件](https://riseagain1.github.io/MUYAN-ARCADE/launcher/zh.txt)。
-2. 等 **MUYAN ARCADE** 大厅出现，单独发 `/1` 选择《异时来电》。看到「明年的我」后直接聊天。
-3. AI 无法联网时，去[网页大厅](https://riseagain1.github.io/MUYAN-ARCADE/)选游戏，下载完整文件发到对话里。网页需要联网获取游戏。
+1. 在新对话中，把[中文卡带原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.2.0)和「开机」一起发给 AI。也可以直接发[大厅全文](https://riseagain1.github.io/MUYAN-ARCADE/launcher/zh.txt)。
+2. 支持内嵌自动播放的 AI 可以先画一段 9 秒的静音开机动画，再显示大厅。其他环境直接显示文字菜单。画面卡住就发 `/文字`。如果 AI 只描述图片，改发大厅全文。
+3. 看到 **001 异时来电** 后，在聊天框单独发 `/1`。看到游戏版本和「明年的我」后，直接聊天。
+
+读图、播放和联网是三种独立能力。不同 AI 生成的开机画面会有差异。若它拿不到完整游戏，去[网页大厅](https://riseagain1.github.io/MUYAN-ARCADE/)选择游戏，把核对过的完整文件发回原对话即可。网页可跳过动画，开启「减少动态效果」后直接显示文字大厅。
 
 | 操作 | 中文 | English |
 | --- | --- | --- |
+| 恢复文字大厅 | `/文字` | `/text` |
 | 大厅选游戏 | `/1` | `/1` |
 | 暂停并回大厅 | `/大厅` | `/lobby` |
 | 在同一对话继续 | `/继续游戏` | `/return` |
@@ -31,7 +34,9 @@
 
 You just got a text from yourself a year from now. What will you say?
 
-Send the original [English pass](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png) or [lobby text file](https://riseagain1.github.io/MUYAN-ARCADE/launcher/en.txt) to your AI. Wait for the lobby, then send `/1`. If the AI cannot fetch the game, select it in the [web lobby](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en) and attach the full download to your chat.
+Send the [English cartridge](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.2.0) with “Start” in a new chat. An AI with inline autoplay can draw a nine-second silent intro. Other clients should open the text lobby immediately. Send `/text` if the preview stalls. If the QR cannot be read, send the [lobby text file](https://riseagain1.github.io/MUYAN-ARCADE/launcher/en.txt).
+
+In either lobby send `/1` in chat. If the AI cannot fetch the game, select it in the [web lobby](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en) and attach the full download to the same chat.
 
 The pass includes the lobby and entry 001. Game rules load only after selection. The AI needs access to the complete rules, either online or by attachment. Resume in a new chat with the original private save. Saves are unencrypted. Check the preview before using `/share` to share a story.
 

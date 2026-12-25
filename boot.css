@@ -1,0 +1,34 @@
+/* The permanent cover and the game controls stay mounted throughout. */
+.boot-screen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.boot-screen canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.boot-skip {
+  pointer-events: auto;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 4px;
+  min-height: 44px;
+  font: bold 13px/1.3 var(--mono);
+  color: var(--paper);
+}
+.boot-skip span {
+  display: block;
+  border-radius: 4px;
+  background: #07151def;
+  border: 1px solid #f3dfb890;
+  padding: 6px 9px;
+}
+.boot-skip:hover span, .boot-skip:focus-visible span {color: var(--sun)}
+.boot-skip:focus-visible {outline-offset: 0}
+@media (prefers-reduced-motion: reduce) {
+  .boot-screen {display: none}
+}

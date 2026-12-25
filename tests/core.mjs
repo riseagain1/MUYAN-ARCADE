@@ -85,3 +85,26 @@ for (const lang of ['zh','en']) {
   await assert.rejects(verifiedUpdate(old,version,lang,p=>p==='manifest.json'?'{}':file(p)))
  })
 }
+
+for(const lang of ['zh','en']) {
+  test(lang+' both display paths share one menu, one full game and an animation-free return', async()=>{
+    const zh = lang==='zh'
+    const textCommand=zh?'/文字':'/text'
+    const pass=edition.prompts[lang]
+    const [startup,menu,extra]=pass.split('**MUYAN ARCADE**')
+    assert.equal(extra,undefined)
+    for(const marker of ['Canvas','MUYAN ARCADE',zh?'不确定':'unsure',zh?'文字大厅':'text lobby',zh?'需点击':'click required',zh?'减少动态':'reduced motion'])
+      assert(startup.includes(marker),marker)
+    assert(!startup.includes('http'))
+    const [games,commands]=menu.split('\n---\n')
+    for(const marker of ['001','/1',game[lang].name,game[lang].pitch,'v'+edition.version]) assert(games.includes(marker),marker)
+    assert(commands.includes(textCommand))
+    assert(commands.includes('https://raw.githubusercontent.com/riseagain1/otherline/gh-pages/update/'+game[lang].folder+'latest.txt'))
+    const complete=gameFile(edition,lang,game,'verified rules')
+    assert(complete.includes(textCommand))
+    assert(!complete.includes('Canvas'))
+    assert(!complete.includes(zh?'自动播放':'autoplay'))
+
+    assert.equal((await verifiedUpdate('0.1.0',version,lang,file)).version,pub.version)
+  })
+}

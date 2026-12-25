@@ -1,5 +1,15 @@
 # MUYAN ARCADE · Release notes
 
+## v0.2.0　2026-12-25
+
+**一个入口，两种大厅。** 把卡带和「开机」或 “Start” 一起发给 AI。能在回复内自动播放时，卡带入槽、亮标、雨夜电话亭依次出现。能力不足或无法确定时直接显示文字大厅。在聊天框发 `/1` 选游戏，预览卡住可发 `/文字` 或 `/text`。返回大厅不重播。
+
+网页动画可以跳过。开启减少动态效果或动画加载失败时使用文字布局。只有选游戏后才读取完整版。聊天端新增同一游戏仓库的备用读取地址。大厅的更新和游戏的更新仍各自确认。
+
+**One pass, two displays.** The lobby requests inline animation only when autoplay is available. Otherwise it opens in text. Both paths wait for `/1`. The website uses a skippable local intro, respects reduced motion and keeps the game controls available if rendering fails. An AI may still need the full game file if it cannot access the public rules.
+
+[中文厅规](releases/0.2.0/zh.txt) · [English lobby](releases/0.2.0/en.txt) · [Release manifest](releases/0.2.0/manifest.json)
+
 ## v0.1.0　2026-12-25
 
 **首发游戏 001《异时来电》**　所有中英文启动卡内置大厅和首款游戏入口。玩家选中后才获取完整游戏。大厅与游戏各自检查版本、分别确认升级。网页选中后可以下载含有返回大厅指令的完整文件。
