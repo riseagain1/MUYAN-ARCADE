@@ -22,7 +22,8 @@ from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 SITE = Path(__file__).resolve().parents[1]
-GAME_ROOT = 'https://riseagain1.github.io/otherline/update/'
+GAME_SITE = 'https://riseagain1.github.io/otherline/'
+GAME_ROOT = GAME_SITE + 'update/'
 GAME_RELEASE = json.loads((SITE / 'catalog.json').read_bytes())[0]['known']
 ARCADE_VERSION = (SITE / 'version.txt').read_text(encoding='utf8').strip()
 ARC_RELEASE = ARCADE_VERSION.split()[-1]
@@ -43,7 +44,6 @@ def run(page, origin, fixture, output):
         assert station and station not in (SITE / 'edition.mjs').read_text(encoding='utf8')
     seen = []
     errors = []
-    game_mode = 'ok'
     offer = ARCADE_VERSION
     # Exercise numeric comparisons across a digit boundary (0.1.0 → 0.10.0).
     major, minor, _patch = map(int, ARC_RELEASE.split('.'))
@@ -86,21 +86,6 @@ def run(page, origin, fixture, output):
                 if valid and path == '/edition.mjs':
                     return route.fulfill(body=revised('edition.mjs'), content_type='application/javascript')
                 return route.continue_()
-            if request.url.startswith(GAME_ROOT):
-                if game_mode == 'offline':
-                    return route.abort()
-                if path == '/otherline/update/version.txt':
-                    return text_response('OTHERLINE ' + GAME_RELEASE + '\n')
-                if re.fullmatch(rf'/otherline/update/(en/)?(v{re.escape(GAME_RELEASE)}|latest)\.txt', path):
-                    language = 'en' if '/en/' in path else 'zh'
-                    if game_mode == 'wrong':
-                        language = 'en' if language == 'zh' else 'zh'
-                    body = copies[language]
-                    if game_mode == 'truncated':
-                        body = body[:300]
-                    if game_mode == 'modified':
-                        body = body.replace(b'OTHERLINE', b'OTHERL1NE')
-                    return text_response(body)
         errors.append(f'Unexpected request {request.method} {request.url}')
         return route.abort()
 
@@ -138,7 +123,9 @@ def run(page, origin, fixture, output):
         page.goto(origin + '/' + ('' if default else '?lang=' + lang), wait_until='networkidle')
         expect(page.locator('html')).to_have_attribute('lang', re.compile('^' + lang))
         expect(ui('choose')).to_be_visible()
-        expect(ui('download')).not_to_be_visible()
+        expect(page.locator('#download, #copy, #text, #copyGame, #manualCopy, #gameChat, textarea')).to_have_count(0)
+        expect(page.locator('a[href*=".txt"], a[href*="?q="]')).to_have_count(0)
+        expect(ui('intro')).to_have_attribute('href', 'inline/' + ('?lang=en' if lang == 'en' else ''))
         expect(ui('version')).to_contain_text(ARC_RELEASE)
         expect(ui('models')).to_be_visible()
         expect(ui('models')).to_contain_text('选哪个模型' if lang == 'zh' else 'Which model')
@@ -153,20 +140,12 @@ def run(page, origin, fixture, output):
         assert not any(path.startswith('/otherline/') for path in seen), seen
 
     def launch(lang):
+        # The game site owns the edition and ticket check. The link must land
+        # on its image dialog, without a hidden download or a prompt in a URL.
         assert not any(path.startswith('/otherline/') for path in seen), seen
-        ui('choose').click()
-        expect(ui('download')).to_be_visible()
-        expect(ui('receive')).not_to_be_visible()
-        assert any(path.startswith('/otherline/') and not path.endswith('/version.txt')
-                   for path in seen), 'Game not requested on selection'
-        widths('selected-' + lang)
-        body = download('download')
-        assert body.endswith(copies[lang]), 'Full game changed in transit'
-        intro = body[:-len(copies[lang])].decode('utf8')
-        assert ('/大厅' if lang == 'zh' else '/lobby') in intro
-        ui('back').click()
-        expect(ui('choose')).to_be_visible()
-        expect(ui('download')).not_to_be_visible()
+        expect(ui('choose')).to_have_attribute('href', GAME_SITE + ('#play' if lang == 'zh' else '#play-en'))
+        expect(ui('choose')).to_have_text('获取游戏主票' if lang == 'zh' else 'Get game ticket')
+        expect(ui('receive')).to_be_visible()
 
     def check():
         start = len(seen)
@@ -205,30 +184,16 @@ def run(page, origin, fixture, output):
         expect(ui('how')).to_contain_text('/1')
         assert ui('ticket').get_attribute('src') == f'assets/pass-{language}.png?v={ARC_RELEASE}'
         assert ui('getPass').get_attribute('href') == ui('ticket').get_attribute('src')
-        assert parse_qs(urlsplit(ui('chat').get_attribute('href')).query)['q'] == [(SITE/'launcher'/(language+'.txt')).read_text()]
+        expect(ui('chat')).to_have_attribute('href','https://chatgpt.com/')
+        expect(ui('how')).to_contain_text('/动画' if language == 'zh' else '/intro')
         widths('pass-' + language)
         image = download('getPass')
         assert image == (SITE / 'assets' / f'pass-{language}.png').read_bytes()
-        assert download('text') == (SITE / 'launcher' / f'{language}.txt').read_bytes()
         assert not any(path.endswith('.mp4') for path in seen), 'Chat intro fetched by web lobby'
         page.keyboard.press('Escape')
         expect(ui('getPass')).not_to_be_visible()
         launch(language)
-    print('PASS lobby, language, layout, manual and automatic checks, passes and full game downloads')
-
-    for game_mode in ('truncated', 'modified', 'wrong', 'offline'):
-        lobby('zh')
-        ui('choose').click()
-        expect(ui('retry')).to_be_visible()
-        expect(ui('download')).not_to_be_visible()
-        if game_mode == 'offline':
-            screenshot('offline')
-        game_mode = 'ok'
-        ui('retry').click()
-        expect(ui('download')).to_be_visible()
-        expect(ui('receive')).not_to_be_visible()
-        assert download('download').endswith(copies['zh'])
-    print('PASS incomplete, wrong-language and offline responses, recovery via retry')
+    print('PASS lobby, language, layout, checks, original PNG downloads and localized ticket links')
 
     offer = None
     lobby('en')
@@ -271,7 +236,7 @@ def run(page, origin, fixture, output):
 
 def check_modes(browser, origin, output):
     """The only inputs to mode selection are local display capabilities."""
-    for mode in ('graphics', 'reduced', 'no-canvas', 'no-module', 'frame-failure', 'no-js'):
+    for mode in ('graphics', 'blocked-storage', 'back', 'reduced', 'no-canvas', 'no-module', 'frame-failure', 'no-js'):
         page = browser.new_page(viewport={'width': 390, 'height': 844},
                                 java_script_enabled=mode != 'no-js',
                                 reduced_motion='reduce' if mode == 'reduced' else 'no-preference',
@@ -304,26 +269,46 @@ def check_modes(browser, origin, output):
               }""")
         if mode == 'graphics':
             page.clock.install()
-        page.goto(origin + '/', wait_until='networkidle')
+        if mode == 'blocked-storage':
+            page.add_init_script("Object.defineProperty(window,'sessionStorage',{get(){throw Error('storage unavailable')}})")
+        page.goto(origin + ('/?from=intro' if mode == 'back' else '/'), wait_until='networkidle')
         if mode == 'no-js':
             expect(page.locator('#plain')).to_be_visible()
             for lang, folder in [('zh', ''), ('en', 'en/')]:
-                expect(page.locator(f'#plain a[href="launcher/{lang}.txt"]')).to_be_visible()
-                for resource in ['models.html', 'latest.txt', '#receive']:
+                expect(page.locator(f'#plain a[href="assets/pass-{lang}.png?v={ARC_RELEASE}"]')).to_be_visible()
+                expect(page.locator('#plain a[href*=".txt"]')).to_have_count(0)
+                for resource in ['models.html', '#receive']:
                     expect(page.locator(f'#plain a[href="{GAME_ROOT}{folder}{resource}"]')).to_be_visible()
             expect(page.locator('#choose')).to_be_hidden()
         else:
             expect(page.locator('#plain')).to_be_hidden()
             expect(page.locator('#choose')).to_be_visible()
             expect(page.locator('#name')).to_have_text('异时来电')
-            if mode == 'graphics':
-                layer = page.locator('.boot-screen')
+            layer = page.locator('.boot-screen')
+            replay = page.locator('#replay')
+            expect(page.locator('#intro')).to_be_visible()
+            if mode in ('back', 'blocked-storage'):
+                expect(layer).to_have_count(0)
+                expect(replay).to_be_visible()
+                replay.click()
+                expect(layer.locator('canvas')).to_be_visible()
+                page.keyboard.press('Escape')
+                expect(replay).to_be_visible()
+                expect(layer).to_have_count(0)
+            elif mode == 'graphics':
                 expect(layer.locator('canvas')).to_be_visible()
                 page.clock.fast_forward(9500)
                 expect(layer).to_have_count(0)
                 expect(page.locator('.screen')).to_be_visible()
                 page.reload(wait_until='networkidle')
                 expect(layer).to_have_count(0)
+                expect(replay).to_be_visible()
+                replay.click()
+                expect(replay).to_be_hidden()
+                expect(layer.locator('canvas')).to_be_visible()
+                layer.locator('button').click()
+                expect(layer).to_have_count(0)
+                expect(replay).to_be_visible()
                 page.evaluate("sessionStorage.clear()")
                 page.goto(origin + '/?lang=en', wait_until='networkidle')
                 expect(layer.locator('button')).to_contain_text('Skip')

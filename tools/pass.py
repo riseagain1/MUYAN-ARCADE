@@ -13,6 +13,8 @@ import subprocess
 from xml.etree import ElementTree as ET
 
 from PIL import Image, ImageDraw, ImageFont
+from PIL.PngImagePlugin import PngInfo
+from hashlib import sha256
 import zxingcpp as zx
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,22 +87,22 @@ def compose(lang, message, version):
     label(canvas, '异时来电' if zh else 'OTHERLINE', 538, 100,
           'cjk' if zh else 'sans', PAPER, left=354, width=705)
     if zh:
-        label(canvas, '把原图和「开机」一起发给 AI', 690, 82, 'cjk')
-        label(canvas, '收到「开机」或 /文字，普通聊天只回码下两行菜单。', 765, 50, 'cjk')
-        label(canvas, '读码失败也照常显示。不要解说、生成动画或代码。', 824, 46, 'cjk')
+        label(canvas, '原图发给 AI · 说「开机」', 690, 82, 'cjk')
+        label(canvas, '内含 9 秒开机原片 · AI 读取二维码或 PNG 的 MA_LOBBY', 765, 50, 'cjk')
+        label(canvas, '核验 MA_BOOT 原片后附视频和大厅，无视频则显示下方菜单。', 824, 46, 'cjk')
         label(canvas, f'MUYAN ARCADE v{version}  ·  /配置 看模型建议', 2012, 55, 'cjk')
         label(canvas, '001　异时来电　·　发 /1 进入', 2094, 67, 'cjk', TEAL)
-        label(canvas, '等我发 /1 再读下方游戏全文。未读全请停在大厅。', 2184, 46, 'cjk')
+        label(canvas, '/动画 · 点播原片　　/文字 · 回大厅　　选 /1 后才加载游戏', 2184, 46, 'cjk')
     else:
         label(canvas, 'Send this pass with “Start” to your AI', 690, 66, 'sans')
-        label(canvas, 'On “Start” or /text, reply in chat with just the two menu', 765, 41, 'sans')
-        label(canvas, 'lines below even if the QR fails. No code or animation.', 824, 39, 'sans')
+        label(canvas, '9s film inside · AI: read QR or PNG text MA_LOBBY.', 765, 41, 'sans')
+        label(canvas, 'Attach verified MA_BOOT and show lobby, else show menu below.', 824, 39, 'sans')
         label(canvas, f'MUYAN ARCADE v{version}  ·  /models for tips', 2012, 53, 'sans')
         label(canvas, '001  OTHERLINE  ·  Send /1 to play', 2094, 61, 'sans', TEAL)
-        label(canvas, 'Wait for /1 to read the full game below. No play until verified.', 2184, 39, 'sans')
-    url = 'https://riseagain1.github.io/otherline/update/' + ('' if zh else 'en/') + 'latest.txt'
+        label(canvas, '/intro · Watch   /text · Lobby   Load game only after /1.', 2184, 39, 'sans')
+    url = 'https://riseagain1.github.io/MUYAN-ARCADE/inline/' + ('' if zh else '?lang=en')
     if url not in message:
-        raise ValueError('The printed game URL must match the launcher.')
+        raise ValueError('Player URL must match the launcher.')
     label(canvas, url, 2293, 38, 'mono', PAPER, width=1266)
     qr(canvas, message)
     return canvas
@@ -130,7 +132,15 @@ def main():
         canvas = compose(lang, message, header[1])
         verify(canvas, payload)
         dest = ART / f'pass-{lang}.png'
-        canvas.save(dest, format='PNG', optimize=True)
+        # Disclosed on the label. Preserve the official movie, with no transcoding
+        # or network dependency. Do not compress the text chunks a second time.
+        film = (ART / 'boot-v1.mp4').read_bytes()
+        if 'SHA256=' + sha256(film).hexdigest() not in message:
+            raise ValueError('Different video than the one verified by this launcher.')
+        chunks = PngInfo()
+        chunks.add_itxt('MA_LOBBY', message)
+        chunks.add_text('MA_BOOT', b64encode(film).decode('ascii'))
+        canvas.save(dest, format='PNG', pnginfo=chunks, optimize=True)
         print(f'Verified {dest.name}, {len(payload)} QR bytes.')
 
 

@@ -82,21 +82,6 @@ export async function readGame(game, lang, get=fetchText) {
   requireThat(readVersion(await get(game.base+'version.txt'), game.product)===version, 'Game changed during load')
   return {version, url, rules}
 }
-// The player already made a choice on the website. Omit the instruction
-// to show the lobby first so an attached game and a pass never compete.
-export function returnMenu(edition,lang) {
-  const full=edition.prompts[lang]
-  const offset=full.indexOf('**MUYAN ARCADE**')
-  requireThat(offset>0)
-  return full.slice(offset).replace(/\n【(?:厅规完|LOBBY END)】$/, '')
-}
-export function gameFile(edition, lang, game, rules) {
-  const intro = lang==='zh'
-    ? '我已在 Muyan Arcade 网页大厅选择 '+game.number+'。请直接按下方游戏全文开局，不重复选单。仅当我单发 /大厅 时暂停并显示大厅，/继续游戏 原地恢复。保留独立大厅更新指令。以下大厅说明只用于返回和更新。'
-    : 'I already selected '+game.number+' in the web lobby. Start with the full game below. Use the lobby text only for updates and returning. Pause on /lobby and resume in place on /return. Do not repeat the selection.'
-  const start = lang==='zh'?'【已选游戏 · 以下为完整正文，直接开局】':'【GAME SELECTED · START WITH THE FULL RULES BELOW】'
-  return [intro, returnMenu(edition,lang), start, rules].join('\n\n')
-}
 export async function verifiedUpdate(current, offered, lang, get=fetchText) {
   requireThat(locales.includes(lang) && compare(offered,current)>0)
   const check = async () => requireThat(readVersion(await get('version.txt'))===offered, 'Changed offer')

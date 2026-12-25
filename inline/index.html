@@ -4,26 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#07141c">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Muyan Arcade · OTHERLINE</title>
 <link rel="icon" href="../assets/mark.svg">
-<link rel="stylesheet" href="player.css">
-<script src="player.js" defer></script>
+<link rel="stylesheet" href="player.css?v=0.2.9">
+<script src="player.js?v=0.2.9" defer></script>
 </head>
 <body>
 <main>
-  <header><img src="../assets/mark.svg" alt="" width="32" height="24"> MUYAN ARCADE <small>v0.2.8</small></header>
+  <header><img src="../assets/mark.svg" alt="" width="32" height="24"> MUYAN ARCADE <small>v0.2.9</small></header>
   <section>
     <div class="number">001</div>
     <h1 id="game">异时来电<noscript> · OTHERLINE</noscript></h1>
     <p id="pitch">明年的你发来一条消息。你会回什么？</p>
-    <p class="command"><span id="send">在聊天框发送</span> <kbd>/1</kbd><noscript lang="en"> · Send in chat</noscript></p>
+    <p class="command"><span id="send">回到原对话，发送</span> <kbd>/1</kbd><noscript lang="en"> · Send in chat</noscript></p>
   </section>
-  <footer>MUYAN LABS</footer>
+  <footer>
+    <button id="replay" hidden type="button">播放开机动画</button>
+    <a id="lobby" href="../?from=intro">返回网页大厅</a>
+  </footer>
+  <p id="status" role="status"></p>
 </main>
 <div id="film" aria-hidden="true" hidden>
+  <button hidden type="button" id="skip">跳过 ›</button>
   <video playsinline muted disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
-  <button hidden type="button">跳过 ›</button>
 </div>
 </body>
 </html>

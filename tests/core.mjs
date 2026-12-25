@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {compare, readVersion, validateCatalog, validateLauncher, readGame, gameFile, verifiedUpdate, sha256} from '../core.mjs'
+import {compare, readVersion, validateCatalog, validateLauncher, readGame, verifiedUpdate, sha256} from '../core.mjs'
 import edition from '../edition.mjs'
 
 const file = name => fs.readFileSync(new URL('../'+name,import.meta.url),'utf8')
@@ -47,7 +47,7 @@ for (const lang of ['zh','en']) {
   const [rule,tip]=commands.split('\n').slice(-3,-1)
   assert(rule.includes(zh?'开机不展示':'never on boot'))
   for(const token of [cmd,zh?'不联网':'without browsing',zh?'不推进':'advancing']) assert(rule.includes(token),token)
-  for(const token of ['GPT-6.2','High','GPT-6 Luna','Claude Sonnet 5.5',shelf+'models.html',shelf+'#share','PNG','TXT',zh?'访客':'Guest',zh?'/导出':'/export',zh?'确认才升级':'require confirmation']) assert(tip.includes(token),token)
+  for(const token of ['GPT-6.2','High','GPT-6 Luna','Claude Sonnet 5.5',shelf+'models.html',shelf+'#share','PNG','JSON',zh?'/导出':'/export',zh?'确认才升级':'require confirmation']) assert(tip.includes(token),token)
   assert(file('index.html').includes('href="'+shelf+'models.html"'))
   assert(file('README.md').includes(shelf+'models.html'))
  })
@@ -58,10 +58,10 @@ for (const lang of ['zh','en']) {
   assert(menu.includes(cmd))
   assert(!menu.includes('MA1:') && !menu.includes('#receive'))
   const rule=commands.split('\n').find(line=>line.includes(marker))
-  for(const token of ['MA1:','Base32','zlib','UTF-8',cmd,shelf+'#receive','TXT','/1','/5',zh?'跳过大厅':'straight to the reader']) assert(rule.includes(token),token)
+  for(const token of ['MA1:','Base32','zlib','UTF-8',cmd,shelf+'#receive','/1','/5',zh?'跳过大厅':'straight to the reader']) assert(rule.includes(token),token)
   const resume=commands.split('\n').find(line=>line.includes(zh?'/继续游戏':'/return'))
   assert(resume.includes(zh?'/大厅':'/lobby') && resume.includes(zh?'读信':'letter'))
-  assert(gameFile(edition,lang,game,sample).includes(rule))
+  assert(!/TXT|索全文|link full rules/.test(pass))
   assert(Buffer.byteLength(pass)<=2953)
   assert(file('index.html').includes('id="receive-'+lang+'" href="'+shelf+'#receive"'))
   assert(file('README.md').includes(shelf+'#receive'))
@@ -95,13 +95,12 @@ for (const lang of ['zh','en']) {
   assert(!pass.includes('【SAVE】') && !pass.includes('【私档】'))
   assert.throws(()=>validateLauncher(pass.slice(0,-4),lang,version))
  })
- test(lang+' selected game is byte-exact and does not re-run the menu',async()=>{
+ test(lang+' selected game is byte-exact, player UI offers only images',async()=>{
   const r=await readGame(mockGame, lang, async url=>url.endsWith('/version.txt')?versionLine:sample)
   assert.equal(r.rules,sample)
-  const attached=gameFile(edition,lang,game,sample)
-  assert(attached.endsWith(sample))
-  assert(!attached.includes(pass.split('\n')[1]))
-  assert(attached.includes(lang==='en'?'/return':'/继续游戏'))
+  const player=file('app.mjs')+file('index.html')
+  assert(!/gameFile|clipboard|chatgpt\.com\/\?q=|\.txt["'].*download|copy full|复制完整/i.test(player))
+  assert(player.includes('https://riseagain1.github.io/otherline/#play'+(lang==='en'?'-en':'')))
  })
  test(lang+' wrong, truncated and altered editions never reach play',async()=>{
   for(const broken of [sample.slice(0,-8),sample+'\nAPPENDIX',sample.replace(l.sections[0],'broken'),sample.replace('\n','\nadded\n')]) {
@@ -157,20 +156,22 @@ for(const lang of ['zh','en']) {
     const pass=edition.prompts[lang]
     const [startup,menu,extra]=pass.split('**MUYAN ARCADE**')
     assert.equal(extra,undefined)
-    for(const marker of ['Muyan Arcade',zh?'普通聊天立即':'Ordinary chat: immediately',zh?'确认首帧':'verifies the first frame',zh?'禁止生成':'Never generate',zh?'不得凭自评':'self-assessment never qualifies',zh?'不确定':'unsure',zh?'文字大厅':'text lobby',zh?'需点击':'click required',zh?'减少动态':'reduced motion'])
+    const movie=fs.readFileSync(new URL('../assets/boot-v1.mp4',import.meta.url))
+    const url='https://riseagain1.github.io/MUYAN-ARCADE/assets/boot-v1.mp4'
+    for(const marker of ['Muyan Arcade','MA_BOOT','Base64',url,'SHA256='+await sha256(movie),zh?'减少动态':'reduced motion',zh?'禁止生成':'Never generate',zh?'只给下列大厅':'show text lobby'])
       assert(startup.includes(marker),marker)
     const player='https://riseagain1.github.io/MUYAN-ARCADE/inline/'+(zh?'':'?lang=en')
-    assert.deepEqual(startup.match(/https?:\/\/\S+/g),[player])
-    assert(!/Canvas|<video|<iframe|\.mp4|<script/i.test(startup))
+    assert.deepEqual(startup.match(/https?:\/\/\S+/g),[url])
+    assert(!/Canvas|<video|<iframe|<script/i.test(startup))
+    assert(menu.includes(player))
     const [games,commands]=menu.split('\n---\n')
     for(const marker of ['001','/1',game[lang].name,game[lang].pitch,'v'+edition.version]) assert(games.includes(marker),marker)
     assert(commands.includes(textCommand))
     assert(commands.includes('https://raw.githubusercontent.com/riseagain1/otherline/gh-pages/update/'+game[lang].folder+'latest.txt'))
-    const complete=gameFile(edition,lang,game,'verified rules')
-    assert(complete.includes(textCommand))
-    assert(!complete.includes('Canvas') && !complete.includes('/inline/'))
-    assert(!complete.includes(zh?'自动播放':'autoplay'))
-
-    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5','0.2.6','0.2.7']) assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
+    assert(commands.includes(zh?'/动画':'/intro'))
+    assert(commands.includes(zh?'/大厅、/文字、读信不播':'Skip on /lobby, /text or letters'))
+    assert(!commands.includes('MA_BOOT'))
+    assert(!/MA_BOOT|boot-v1.mp4/.test(games))
+    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5','0.2.6','0.2.7','0.2.8']) assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
   })
 }

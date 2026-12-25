@@ -12,7 +12,7 @@ body:not(.no-app) #plain,.no-app main>:not(#plain),.no-app .links,.no-app footer
 body{margin:0;background:#f7edd7;color:var(--ink);font-family:Inter,Arial,'PingFang SC','Noto Sans CJK SC',sans-serif;-webkit-font-smoothing:antialiased}
 .shell{width:min(1060px,90%);margin:auto}
 header{background:var(--ink);color:var(--paper)}
-.nav,.bottom,.heading,.caption,.brand,.links,.actions,.dialogTop,.downloads,.announcement,.manual{display:flex;align-items:center;justify-content:space-between}
+.nav,.bottom,.heading,.caption,.brand,.links,.actions,.dialogTop,.announcement,.manual{display:flex;align-items:center;justify-content:space-between}
 .nav{height:80px}
 .brand{gap:15px;width:clamp(220px,32%,320px)}
 .brand img:first-child{width:14%}
@@ -52,7 +52,7 @@ h2{font-weight:900;line-height:1.16}
 :lang(en) #name{font-size:clamp(30px,3.8vw,52px);letter-spacing:-.055em}
 #latin{display:block;margin-top:6px;font-size:15px;letter-spacing:4px}
 p{line-height:1.6}
-#pitch,#msg{font-size:18px;margin:18px 0 24px;line-height:1.6}
+#pitch{font-size:18px;margin:18px 0 24px;line-height:1.6}
 .primary,.outline{display:flex;justify-content:center;align-items:center;gap:11px;font-weight:800;border:2px solid var(--ink);text-decoration:none;border-radius:7px;transition:transform .12s,box-shadow .12s;line-height:1.3}
 .primary{background:var(--coral);color:#10191e;box-shadow:0 4px var(--ink);width:100%;padding:16px 12px;font-size:18px}
 .outline{background:var(--paper);padding:14px 22px;box-shadow:0 3px var(--ink);font-size:16px}
@@ -64,17 +64,17 @@ p{line-height:1.6}
 #transfer{margin:26px 0 22px;display:flex;align-items:center;gap:22px}
 .transfer-text{flex:1}
 .transfer-text strong{font-size:20px}
-.transfer-text p,.manual,.hint{font-size:15px;color:#3f514d;margin-top:5px}
+.transfer-text p,.manual{font-size:15px;color:#3f514d;margin-top:5px}
 .slot{background:var(--ink);width:76px;height:52px;display:grid;place-items:center;border-radius:6px;border-bottom:5px solid var(--teal);transform:rotate(-7deg);position:relative;box-shadow:0 3px var(--sun),0 6px var(--coral)}
 .slot img{width:32px}
 .manual{margin:20px 0 33px;gap:12px;flex-wrap:wrap;justify-content:start}
-.manual a,.downloads a,.downloads button,.back{color:var(--teal);text-decoration:underline}
+.manual a,.chat-link a,#intro{color:var(--teal);text-decoration:underline}
 .bottom{padding:20px 0 8px;border-top:1px solid var(--line);gap:12px;flex-wrap:wrap;letter-spacing:0;font-size:14px}
 .bottom span{color:var(--teal)}
 #status{min-height:50px;color:#415456;font:14px/1.5 Arial,sans-serif;letter-spacing:0}
 .actions button,.actions a{font:700 14px Arial,sans-serif;text-decoration:underline}
-.downloads{gap:10px;flex-wrap:wrap;margin:20px 0 8px;font-size:15px}
-.back{margin-top:16px;font-size:15px}
+#intro{font-size:14px;display:inline-flex;align-items:center;gap:8px;min-height:36px}
+#intro::before{content:"";width:0;height:0;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor;border-style:solid}
 dialog{max-height:92dvh;max-width:min(94vw,480px);width:100%;background:var(--paper);color:var(--ink);border:3px solid;border-radius:14px;padding:24px;box-shadow:0 5px var(--ink);overscroll-behavior:contain}
 dialog::backdrop{background:#071619b5}
 .dialogTop{gap:12px}
@@ -84,7 +84,7 @@ dialog p{margin:12px 0 18px}
 #ticket{display:block;width:min(82%,35vh);margin:6px auto 20px;border-radius:10px}
 #guide h3{font-size:18px;margin:20px 0 0;color:var(--teal)}
 #guide p{margin-top:5px}
-textarea{width:100%;height:48vh;font-size:16px}
+.chat-link{text-align:center;margin:20px 0 0;font-size:15px}
 #more{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 #more button{padding:5px 9px;border:1px solid}
 #more [aria-pressed=true]{background:var(--ink);color:var(--paper)}
@@ -98,7 +98,7 @@ textarea{width:100%;height:48vh;font-size:16px}
  .side{padding:24px}
  .caption{margin-bottom:14px}.title{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px}
  #latin{font-size:12px;letter-spacing:2px}
- #pitch,#msg{font-size:17px;margin:12px 0 18px}
+ #pitch{font-size:17px;margin:12px 0 18px}
  #modelGuide{margin-top:20px;font-size:14px}
  #transfer{display:grid;gap:12px 18px;grid-template-columns:auto 1fr;margin:22px 0 14px}
  .slot{width:60px;height:42px;grid-row:1}
@@ -114,15 +114,14 @@ textarea{width:100%;height:48vh;font-size:16px}
  .cabinet{border-width:2px;box-shadow:0 4px var(--ink)}
  .screen{border-bottom-width:2px}.badge{left:12px;top:auto;bottom:11px;font-size:11px;padding:5px 8px}
  .side{padding:20px 18px 23px}.caption{font-size:11px}.bars i{width:8px;height:14px}
- #name{font-size:32px}#pitch,#msg{font-size:16px}#latin{font-size:11px}
+ #name{font-size:32px}#pitch{font-size:16px}#latin{font-size:11px}
  .primary{padding:13px;font-size:17px}
- .transfer-text strong{font-size:18px}.manual,.transfer-text p,.hint{font-size:14px}
+ .transfer-text strong{font-size:18px}.manual,.transfer-text p{font-size:14px}
  .bottom{font-size:13px;row-gap:16px}#status{padding-top:6px}
- .downloads{font-size:14px}
 }
 @media(max-width:360px){
  .slogan{font-size:16px}.kicker{letter-spacing:.6px}.links{gap:8px}
  .title{gap:6px}#latin{letter-spacing:1px}.slot{display:none}
- #transfer{grid-template-columns:1fr}.downloads{font-size:13px}
+ #transfer{grid-template-columns:1fr}
  .side{padding:18px 15px}dialog{padding:15px}
 }

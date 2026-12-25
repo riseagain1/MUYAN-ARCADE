@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101c23">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://riseagain1.github.io/otherline/update/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Muyan Arcade · Your AI is the console.</title>
 <meta name="description" content="Muyan Labs 的 AI 游戏厅。带上启动卡，在你的 AI 里玩《异时来电》。Play OTHERLINE with your own AI.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="arcade.css?v=0.2.8">
-<link rel="stylesheet" href="boot.css?v=0.2.8">
-<script type="module" src="app.mjs?v=0.2.8"></script>
+<link rel="stylesheet" href="arcade.css?v=0.2.9">
+<link rel="stylesheet" href="boot.css?v=0.2.9">
+<script type="module" src="app.mjs?v=0.2.9"></script>
 </head>
 <body class="no-app">
 <header>
@@ -26,12 +26,13 @@
   <div class="kicker">MUYAN LABS　/　001</div>
   <h1>异时来电 · OTHERLINE</h1>
   <p>明年的你发来一条消息。你会回什么？</p>
-  <p>把<a href="launcher/zh.txt">中文大厅全文</a>发给 AI，等文字大厅出现后发 <b>/1</b>。</p>
+  <p>把<a href="assets/pass-zh.png?v=0.2.9" download>中文卡带原图</a>和「开机」一起发给 AI，看到 001 后发 <b>/1</b>。也可以直接<a href="https://riseagain1.github.io/otherline/#play">获取《异时来电》主票</a>。</p>
   <p><a id="receive-zh" href="https://riseagain1.github.io/otherline/update/#receive" target="_blank" rel="noopener noreferrer">收到分享卡？拆信 ↗</a></p>
-  <p><a id="models-zh" href="https://riseagain1.github.io/otherline/update/models.html" target="_blank" rel="noopener noreferrer">选哪个模型？↗</a> <span id="tip-zh">推荐 GPT-6.2（如有档位选 High），免费可试 GPT-6 Luna。访客可直接粘贴<a href="https://riseagain1.github.io/otherline/update/latest.txt">游戏全文</a>。</span></p>
-  <p lang="en">Send the <a href="launcher/en.txt">English lobby file</a> to your AI. Reply <b>/1</b> in the lobby to play.</p>
+  <p><a id="models-zh" href="https://riseagain1.github.io/otherline/update/models.html" target="_blank" rel="noopener noreferrer">选哪个模型？↗</a> <span id="tip-zh">推荐 GPT-6.2（如有档位选 High），免费可试 GPT-6 Luna。请选择能上传原图、读取二维码的对话。</span></p>
+  <p lang="en">Send the <a href="assets/pass-en.png?v=0.2.9" download>English pass image</a> with “Start”. Reply <b>/1</b> in the lobby. Or <a href="https://riseagain1.github.io/otherline/#play-en">get the OTHERLINE ticket</a>.</p>
+  <p><a href="inline/">开机动画</a> · <a href="inline/?lang=en" lang="en">Watch intro</a></p>
   <p lang="en"><a id="receive-en" href="https://riseagain1.github.io/otherline/update/en/#receive" target="_blank" rel="noopener noreferrer">Got a card? Open letter ↗</a></p>
-  <p lang="en"><a id="models-en" href="https://riseagain1.github.io/otherline/update/en/models.html" target="_blank" rel="noopener noreferrer">Which model? ↗</a> <span id="tip-en">Try GPT-6.2 with High if available, or GPT-6 Luna for free. Guests can paste the <a href="https://riseagain1.github.io/otherline/update/en/latest.txt">full game text</a>.</span></p>
+  <p lang="en"><a id="models-en" href="https://riseagain1.github.io/otherline/update/en/models.html" target="_blank" rel="noopener noreferrer">Which model? ↗</a> <span id="tip-en">Try GPT-6.2 with High if available, or GPT-6 Luna for free. Choose a chat that accepts images and reads QR codes.</span></p>
  </section>
  <div class="heading">
   <div><div class="kicker"><b></b> MUYAN LABS　/　ARCADE</div><h1 id="heading">游戏大厅</h1></div>
@@ -43,27 +44,18 @@
    <img id="art" src="assets/otherline.svg" alt="">
    <div class="overlay"></div>
    <div class="badge"><i></i> <span id="number">Nº 001</span></div>
+   <button type="button" id="replay" hidden><span id="replayLabel"></span></button>
   </div>
   <div class="side">
    <div class="caption"><span id="caption"></span><span class="bars"><i></i><i></i><i></i></span></div>
    <div class="title"><h2 id="name">异时来电</h2><span id="latin"></span></div>
    <div id="browse">
     <p id="pitch"></p>
-    <button id="choose" class="primary"><span class="play"></span><span id="chooseLabel"></span></button>
+    <a id="choose" class="primary" href="https://riseagain1.github.io/otherline/#play"><span class="play"></span><span id="chooseLabel"></span></a>
     <a id="receive" target="_blank" rel="noopener noreferrer">
      <svg aria-hidden="true" viewBox="0 0 24 18" width="20" height="15" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="M2 3l10 7 10-7"/></svg>
      <span id="receiveLabel"></span>
     </a>
-   </div>
-   <div id="selected" hidden>
-    <p id="msg" role="status"></p>
-    <div id="success" hidden>
-     <button class="primary" id="copyGame"></button>
-     <div class="downloads"><a id="download"></a><a id="gameChat" target="_blank" rel="noopener noreferrer"></a></div>
-     <p class="hint" id="instructions"></p>
-    </div>
-    <button class="primary" id="retry" hidden></button>
-    <button class="back" id="back"></button>
    </div>
   </div>
  </section>
@@ -71,7 +63,7 @@
  <p id="modelGuide"><a id="models" target="_blank" rel="noopener noreferrer"></a><span id="modelTip"></span></p>
  <div id="transfer">
   <div class="slot"><img src="assets/mark.svg" alt=""></div>
-  <div class="transfer-text"><strong id="question"></strong><p id="tip"></p></div>
+  <div class="transfer-text"><strong id="question"></strong><p id="tip"></p><a id="intro" href="inline/"></a></div>
   <button id="pass" class="outline"></button>
  </div>
  <div class="manual" id="access"><span id="record"></span><a id="saves" target="_blank" rel="noopener noreferrer"></a></div>
@@ -88,10 +80,9 @@
   <p id="how"></p>
   <img id="ticket" alt="">
   <a class="primary" id="getPass"></a>
-  <div class="downloads"><button id="copy"></button><a id="text"></a><a id="chat" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a></div>
+  <p class="chat-link"><a id="chat" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a></p>
  </div>
  <div id="guide" hidden></div>
 </dialog>
-<dialog id="manualCopy" aria-labelledby="copyTitle"><div class="dialogTop"><h2 id="copyTitle"></h2><button id="closeText">×</button></div><textarea id="field" readonly></textarea></dialog>
 </body>
 </html>

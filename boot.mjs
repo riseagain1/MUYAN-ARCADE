@@ -138,27 +138,37 @@ function film(ctx, mark, word, art) {
   }
 }
 
-export async function startBoot({en=false,onUnavailable=()=>{}}={}) {
+export async function startBoot({en=false,manual=false,onDone=()=>{},onUnavailable=()=>{}}={}) {
   const screen=document.querySelector('.screen')
   const art=document.getElementById('art')
   const [mark,word]=document.querySelectorAll('.brand img')
   const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)')
   const skipBoot=()=>{
-    if(document.hidden || document.getElementById('browse')?.hidden) return true
-    // If per-tab storage is blocked, don't risk replaying the intro on every visit.
+    if(document.hidden || document.querySelector('dialog[open]')) return true
+    if(manual) return false
+    // Never autoplay repeatedly if per-tab storage is blocked. Replay remains available.
     try { return Boolean(sessionStorage.getItem(seen)) } catch { return true }
   }
   const layer=document.createElement('div')
-  let frame, timeout
+  let frame, timeout, done=false
   const stop=()=>{
+    if(done) return
+    done=true
     if(frame!==undefined) window.cancelAnimationFrame?.(frame)
     clearTimeout(timeout)
     document.removeEventListener('visibilitychange',stop)
-    document.removeEventListener('click',stop)
+    document.removeEventListener('click',stop,true)
+    document.removeEventListener('keydown',escape)
+    window.removeEventListener('pagehide',stop)
     motion?.removeEventListener?.('change',unavailable)
+    const refocus=layer.contains(document.activeElement)
     layer.remove()
+    onDone()
+    if(refocus) document.getElementById('replay')?.focus({preventScroll:true})
   }
+  const escape=event=>{if(event.key==='Escape') stop()}
   const unavailable=()=>{
+    if(done) return
     stop()
     onUnavailable()
   }
@@ -171,10 +181,20 @@ export async function startBoot({en=false,onUnavailable=()=>{}}={}) {
     canvas.setAttribute('aria-hidden','true')
     const ctx=canvas.getContext('2d')
     if(!ctx) return unavailable()
-    if(skipBoot()) return
-    await Promise.all([mark,word,art].map(img=>img.decode()))
+    if(skipBoot()) return stop()
+    document.addEventListener('visibilitychange',stop)
+    document.addEventListener('click',stop,true)
+    document.addEventListener('keydown',escape)
+    window.addEventListener('pagehide',stop)
+    motion.addEventListener?.('change',unavailable)
+    timeout=setTimeout(stop,4500)
+    await Promise.all([mark,word,art].map(async img=>{
+      if(img.complete && img.naturalWidth) return
+      await img.decode()
+    }))
+    if(done) return
     if(motion.matches) return unavailable()
-    if(skipBoot()) return
+    if(skipBoot()) return stop()
     const draw=film(ctx,mark,word,art)
     draw(0)
     const skip=document.createElement('button')
@@ -187,14 +207,18 @@ export async function startBoot({en=false,onUnavailable=()=>{}}={}) {
     layer.append(canvas,skip)
     screen.append(layer)
     if(getComputedStyle(layer).position!=='absolute') return unavailable()
-    try { sessionStorage.setItem(seen,'1') } catch { return stop() }
-    document.addEventListener('visibilitychange',stop)
-    document.addEventListener('click',stop)
-    motion.addEventListener?.('change',unavailable)
-    const start=performance.now()
-    let last=start
+    if(manual) skip.focus({preventScroll:true})
+    let start, last
     const tick=now=>{
-      if(now-start>=9000 || !layer.isConnected) return stop()
+      if(done || !layer.isConnected) return stop()
+      if(start===undefined) {
+        // Count a visit only after the first frame was queued for display.
+        start=last=now
+        try { sessionStorage.setItem(seen,'1') } catch { if(!manual) return stop() }
+        clearTimeout(timeout)
+        timeout=setTimeout(stop,9300)
+      }
+      if(now-start>=9000) return stop()
       try {
         if(now-last>=30) {
           last=now
@@ -204,6 +228,5 @@ export async function startBoot({en=false,onUnavailable=()=>{}}={}) {
       } catch { unavailable() }
     }
     frame=requestAnimationFrame(tick)
-    timeout=setTimeout(stop,9300)
   } catch { unavailable() }
 }

@@ -16,10 +16,23 @@ h1 {font-size:clamp(28px,9.6vw,48px);line-height:1.1;margin:.55em 0 .45em;letter
 p {font-size:clamp(15px,4.1vw,18px);margin:0;line-height:1.6}
 .command {margin-top:1.75em;font-weight:bold;color:#82e2d7}
 kbd {font:bold 1.15em monospace;color:#fff3d8;margin-left:.25em}
-footer {font-size:12px;letter-spacing:.18em;color:#afc4c6;border-top:1px solid #385160;padding-top:1.35em}
-#film {position:fixed;inset:0;background:#07141c;opacity:0;pointer-events:none}
+footer {justify-content:space-between;flex-wrap:wrap;font-size:14px;letter-spacing:0;color:#afc4c6;border-top:1px solid #385160;padding-top:1.2em}
+a {color:inherit;text-underline-offset:4px;display:flex;align-items:center;min-height:44px}
+button {min-height:44px;padding:0 14px;background:#0e212c;color:#fff3d8;border:1px solid #c9bda6;border-radius:6px;cursor:pointer;font:700 14px Arial,sans-serif}
+button:focus-visible,a:focus-visible {outline:3px solid #ffa171;outline-offset:2px}
+button:disabled {opacity:.55;cursor:wait}
+#status {font-size:14px;color:#afc4c6;margin-top:10px}
+#film {position:fixed;inset:0;background:#07141c;opacity:0;pointer-events:none;display:grid;grid-template-rows:auto minmax(0,1fr);padding-top:env(safe-area-inset-top)}
 #film.playing {opacity:1;pointer-events:auto}
-video {width:100%;height:100%;object-fit:contain}
-button {position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;min-height:44px;padding:0 16px;background:#07151df0;color:#fff3d8;border:1px solid #c9bda6;border-radius:6px;cursor:pointer;font:bold 15px monospace}
-button:focus-visible {outline:3px solid #ffa171}
-@media (prefers-reduced-motion:reduce) {#film {display:none!important}}
+#skip {grid-row:1;justify-self:end;align-self:center;margin:6px max(12px,env(safe-area-inset-right)) 6px 0}
+video {grid-row:2;min-height:0;min-width:0;width:100%;height:100%;object-fit:contain}
+@media (orientation:landscape) {
+  #film {grid-template-rows:100%;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  #skip {grid-column:3;align-self:start}
+  video {grid-row:1;grid-column:2;width:min(56.25vh,50vw);width:min(56.25dvh,50vw)}
+}
+@media (max-height:410px) {
+  section {margin:14px 0}
+  .command {margin-top:10px}
+  footer {padding-top:8px}
+}
