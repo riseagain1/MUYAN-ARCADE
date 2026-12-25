@@ -5,7 +5,7 @@
   python tests/browser.py /path/to/otherline-gh-pages [--screenshots /tmp/arcade]
 
 Set CHROMIUM to an existing browser executable to skip playwright install.
-The fixture checkout contains update/version.txt and update/{,en/}v19.4.txt.
+The fixture checkout contains both numbered editions pinned in catalog.json.
 """
 import argparse
 import json
@@ -23,7 +23,7 @@ from playwright.sync_api import expect, sync_playwright
 
 SITE = Path(__file__).resolve().parents[1]
 GAME_ROOT = 'https://riseagain1.github.io/otherline/update/'
-GAME_RELEASE = '19.4'
+GAME_RELEASE = json.loads((SITE / 'catalog.json').read_bytes())[0]['known']
 ARCADE_VERSION = (SITE / 'version.txt').read_text(encoding='utf8').strip()
 ARC_RELEASE = ARCADE_VERSION.split()[-1]
 
@@ -86,7 +86,7 @@ def run(page, origin, fixture, output):
                     return route.abort()
                 if path == '/otherline/update/version.txt':
                     return text_response('OTHERLINE ' + GAME_RELEASE + '\n')
-                if re.fullmatch(r'/otherline/update/(en/)?(v19\.4|latest)\.txt', path):
+                if re.fullmatch(rf'/otherline/update/(en/)?(v{re.escape(GAME_RELEASE)}|latest)\.txt', path):
                     language = 'en' if '/en/' in path else 'zh'
                     if game_mode == 'wrong':
                         language = 'en' if language == 'zh' else 'zh'
@@ -135,6 +135,12 @@ def run(page, origin, fixture, output):
         expect(ui('choose')).to_be_visible()
         expect(ui('download')).not_to_be_visible()
         expect(ui('version')).to_contain_text(ARC_RELEASE)
+        expect(ui('models')).to_be_visible()
+        expect(ui('models')).to_contain_text('选哪个模型' if lang == 'zh' else 'Which model')
+        folder = '' if lang == 'zh' else 'en/'
+        expect(ui('models')).to_have_attribute('href', GAME_ROOT + folder + 'models.html')
+        expect(ui('modelTip')).to_contain_text('GPT-6.2')
+        expect(ui('modelTip')).to_contain_text('GPT-6 Luna')
         assert '/version.txt' in seen, 'No automatic arcade version check'
         assert not any(path.startswith('/otherline/') for path in seen), seen
 
@@ -175,6 +181,7 @@ def run(page, origin, fixture, output):
         expect(ui('guide')).to_be_visible()
         recovery = '/文字' if language == 'zh' else '/text'
         expect(ui('guide')).to_contain_text(recovery)
+        expect(ui('guide')).to_contain_text('/配置' if language == 'zh' else '/models')
         expect(ui('guide')).to_contain_text('文字大厅' if language == 'zh' else 'text lobby')
         page.keyboard.press('Escape')
         expect(ui('guide')).not_to_be_visible()
@@ -285,7 +292,10 @@ def check_modes(browser, origin, output):
         page.goto(origin + '/', wait_until='networkidle')
         if mode == 'no-js':
             expect(page.locator('#plain')).to_be_visible()
-            expect(page.locator('#plain a')).to_have_count(2)
+            for lang, folder in [('zh', ''), ('en', 'en/')]:
+                expect(page.locator(f'#plain a[href="launcher/{lang}.txt"]')).to_be_visible()
+                for resource in ['models.html', 'latest.txt']:
+                    expect(page.locator(f'#plain a[href="{GAME_ROOT}{folder}{resource}"]')).to_be_visible()
             expect(page.locator('#choose')).to_be_hidden()
         else:
             expect(page.locator('#plain')).to_be_hidden()

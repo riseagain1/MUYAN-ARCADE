@@ -88,14 +88,14 @@ def compose(lang, message, version):
         label(canvas, '把原图和「开机」一起发给 AI', 690, 82, 'cjk')
         label(canvas, '收到「开机」或 /文字，普通聊天只回码下两行菜单。', 765, 50, 'cjk')
         label(canvas, '读码失败也照常显示。不要解说、生成动画或代码。', 824, 46, 'cjk')
-        label(canvas, f'MUYAN ARCADE v{version}  ·  游戏大厅', 2012, 55, 'cjk')
+        label(canvas, f'MUYAN ARCADE v{version}  ·  /配置 看模型建议', 2012, 55, 'cjk')
         label(canvas, '001　异时来电　·　发 /1 进入', 2094, 67, 'cjk', TEAL)
         label(canvas, '等我发 /1 再读下方游戏全文。未读全请停在大厅。', 2184, 46, 'cjk')
     else:
         label(canvas, 'Send this pass with “Start” to your AI', 690, 66, 'sans')
         label(canvas, 'On “Start” or /text, reply in chat with just the two menu', 765, 41, 'sans')
         label(canvas, 'lines below even if the QR fails. No code or animation.', 824, 39, 'sans')
-        label(canvas, f'MUYAN ARCADE v{version}  ·  GAME LOBBY', 2012, 53, 'sans')
+        label(canvas, f'MUYAN ARCADE v{version}  ·  /models for tips', 2012, 53, 'sans')
         label(canvas, '001  OTHERLINE  ·  Send /1 to play', 2094, 61, 'sans', TEAL)
         label(canvas, 'Wait for /1 to read the full game below. No play until verified.', 2184, 39, 'sans')
     url = 'https://riseagain1.github.io/otherline/update/' + ('' if zh else 'en/') + 'latest.txt'

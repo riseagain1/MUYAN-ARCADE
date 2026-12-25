@@ -1,5 +1,5 @@
-import edition from './edition.mjs?v=0.2.2'
-import {readVersion, compare, fetchText, readGame, gameFile, returnMenu, verifiedUpdate, validateCatalog} from './core.mjs?v=0.2.2'
+import edition from './edition.mjs?v=0.2.3'
+import {readVersion, compare, fetchText, readGame, gameFile, returnMenu, verifiedUpdate, validateCatalog} from './core.mjs?v=0.2.3'
 
 const $ = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
@@ -17,7 +17,7 @@ const labels={
   lang:['EN','中文'], heading:['游戏大厅','Game lobby'], help:['玩法','Help'],
   chooseLabel:['进入游戏','Select game'], question:['想在 AI 里逛游戏厅？','Want the lobby in your AI?'],
   tip:['把卡带原图和「开机」一起发给 AI。看到 001 后发 /1 进入游戏。','Send the pass with “Start” to your AI. When you see 001, reply /1 to play.'],
-  pass:['获取启动卡 ↗','Get arcade pass ↗'], record:['已经有存档？把私人存档原图发给 AI 续玩。','Already playing? Send your original private save to your AI to resume.'],
+  pass:['获取启动卡 ↗','Get arcade pass ↗'], record:['已经有存档？把私人存档原图或完整 TXT 发给 AI 续玩。','Already playing? Send your private save as the original image or full TXT to resume.'],
   saves:['存档管理 ↗','Manage saves ↗'], check:['检查大厅更新','Check for updates'], notes:['版本记录','Release notes'],
   how:['新对话里发原图和「开机」。只发图被当成海报时，补发「开机」。看到 001 后发 /1。读不了码时，AI 可照卡面显示菜单。没看到菜单就发 /文字，或用下方「复制大厅」。','Send the pass with “Start” in a new chat. If your AI describes the image, reply “Start”. Reply /1 when you see 001. If the QR fails, your AI can use the printed menu. No menu? Send /text or use Copy lobby below.'],
   getPass:['保存启动卡原图','Download pass'], copy:['复制大厅','Copy lobby'], text:['文字版','Text file'],
@@ -27,6 +27,10 @@ const labels={
   copyTitle:['请选中并复制全文','Select and copy all text']
 }
 for(const [id,values] of Object.entries(labels)) set(id,tr(...values))
+const modelLink=$('models-'+lang)
+$('models').href=modelLink.href
+set('models',modelLink.textContent)
+$('modelTip').replaceChildren(...Array.from($('tip-'+lang).childNodes, node=>node.cloneNode(true)))
 set('version','v'+edition.version)
 $('lang').lang=tr('en','zh')
 $('lang').onclick=()=>location.assign('?lang='+tr('en','zh'))
@@ -55,16 +59,16 @@ function openDialog(pass) {
 $('pass').onclick=()=>openDialog(true)
 $('help').onclick=()=>openDialog(false)
 const help = en ? [
-  ['01   Start the arcade','Send the pass with “Start” in a new chat. The text lobby opens right away. Only a verified inline player can autoplay the official 9-second intro first. Send /text to restore the menu.'],
+  ['01   Start the arcade','Send the pass with “Start” in a new chat. The text lobby opens right away. Only a verified inline player can autoplay the official 9-second intro first. Send /text to restore the menu or /models for optional setup tips.'],
   ['02   Choose a game','Type /1 in chat. If your AI cannot load the full game, select it here and attach the complete download to the same chat.'],
   ['03   Stay in the same chat','Reply normally. Send /lobby on its own to pause, then /return to resume. The website does not read your chat or hold your progress.'],
-  ['04   Save privately','In OTHERLINE use /save for a private image or /export for text. Use /share for a public story. Keep unencrypted saves private.'],
+  ['04   Save privately','In OTHERLINE use /save for a private PNG. If that fails, use /export for a TXT save. You can turn it into a card under Manage saves. Keep unencrypted saves private. Use /share for a public story.'],
   ['05   Two separate updates','Use /arcade-check then /arcade-upgrade for the lobby. In OTHERLINE use /check then /upgrade for the game. If a check fails you can keep playing.']
 ] : [
-  ['01　开机','把卡带原图和「开机」一起发到新对话。默认直接显示文字大厅。只有确认能在对话里自动播放官方 9 秒短片时，才会先播片。发 /文字 可恢复菜单。'],
+  ['01　开机','把卡带原图和「开机」一起发到新对话。默认直接显示文字大厅。只有确认能在对话里自动播放官方 9 秒短片时，才会先播片。发 /文字 可恢复菜单，想看模型建议可发 /配置。'],
   ['02　选游戏','在聊天框发 /1。若 AI 读不到完整版，回到本页选游戏，把下载的完整文件发回原对话。'],
   ['03　在同一对话里玩','像平常一样回复。单独发 /大厅 暂停，发 /继续游戏 返回原局。网页读不到你的对话，也不保存游戏进度。'],
-  ['04　把进度留给自己','在《异时来电》里发 /存档 保存私人原图，或发 /导出 获取文字存档。存档未加密，请勿转发。公开故事用 /分享。'],
+  ['04　把进度留给自己','在《异时来电》里发 /存档 保存私人 PNG。出不了图就发 /导出 获取 TXT，再到「存档管理」制卡。存档未加密，请勿转发。公开故事用 /分享。'],
   ['05　两套更新分开确认','发 /检查大厅更新 后用 /升级大厅 更新启动器。游戏内发 /检查更新 后用 /确认升级 更新游戏。检查失败也能继续玩。']
 ]
 for (const [title,body] of help) {
@@ -146,6 +150,14 @@ async function choose() {
     if(n!==sequence) return
     set('caption',tr('连接中断','CONNECTION PAUSED'))
     set('msg',tr('没能核实完整游戏。请重试，或回到大厅获取启动卡。','Could not verify the full game. Retry or return to the lobby for an arcade pass.'))
+    if(game.id==='otherline') {
+      const backup=document.createElement('a')
+      backup.href='https://github.com/riseagain1/otherline/blob/main/editions/'+lang+'/v'+game.known+'.txt'
+      backup.target='_blank'
+      backup.rel='noopener noreferrer'
+      backup.textContent=tr('从 GitHub 复制新局全文','Copy a fresh game from GitHub')+' · v'+game.known+' ↗'
+      $('msg').append(' ',backup)
+    }
     visible('retry',true)
   }
 }
@@ -156,7 +168,7 @@ document.body.classList.remove('no-app')
 // Opening the lobby and choosing a game never depend on the animation.
 const onUnavailable = () => document.body.classList.add('text-lobby')
 if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) onUnavailable()
-else import('./boot.mjs?v=0.2.2').then(({startBoot})=>startBoot({en,onUnavailable})).catch(onUnavailable)
+else import('./boot.mjs?v=0.2.3').then(({startBoot})=>startBoot({en,onUnavailable})).catch(onUnavailable)
 function busy(state) {
   $('check').disabled=state
   $('upgrade').disabled=state

@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.2.3　2026-12-25
+
+**选哪个模型？** 网页大厅新增中英文指南入口。卡带大厅发 `/配置` 即可离线看建议，直接发 `/1` 仍能选游戏。访客可粘贴完整游戏，出不了 PNG 可保留 TXT 私档，用公开故事在网页制卡。网页版核对《异时来电》v19.6 的完整文件。大厅和游戏仍各自确认升级。
+
+**Which model?** Both lobbies link to a model guide. Send `/models` for offline tips or `/1` to play. Guests can paste the full game. If PNG output fails, keep a private TXT save and use the web card maker for public stories. The web lobby verifies both editions of OTHERLINE v19.6. Lobby and game updates still require separate confirmation.
+
+[中文厅规](releases/0.2.3/zh.txt) · [English lobby](releases/0.2.3/en.txt) · [Release manifest](releases/0.2.3/manifest.json)
+
 ## v0.2.2　2026-12-25
 
 **卡带和「开机」一起发。** 普通 ChatGPT 有时会把单独的图片当成海报。中英文卡面现在写明启动口令。若已发图，补发「开机」即可请求大厅。保留官方播放器和 `/文字`，不改动游戏或进度。

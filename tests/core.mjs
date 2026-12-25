@@ -38,6 +38,19 @@ for (const lang of ['zh','en']) {
  const versionLine=game.product+' '+game.known
  const sample=['【'+l.start+game.known+'】',...l.sections,l.end].join('\n')
  const mockGame = {...game,[lang]:{...l,sha256:await sha256(sample)}}
+ test(lang+' model advice is optional and available from the local pass',()=>{
+  const zh=lang==='zh', cmd=zh?'/配置':'/models'
+  const [menu,commands]=pass.split('\n---\n')
+  assert(menu.includes(cmd))
+  assert(!menu.includes('GPT-6') && !menu.includes('models.html'))
+  assert(menu.includes(zh?'到分隔线前停止':'Stop before ---'))
+  const [rule,tip]=commands.split('\n').slice(-3,-1)
+  assert(rule.includes(zh?'开机不展示':'never on boot'))
+  for(const token of [cmd,zh?'不联网':'without browsing',zh?'不推进':'advancing']) assert(rule.includes(token),token)
+  for(const token of ['GPT-6.2','High','GPT-6 Luna','Claude Sonnet 5.5',shelf+'models.html',shelf+'#share','PNG','TXT',zh?'访客':'Guest',zh?'/导出':'/export',zh?'确认才升级':'require confirmation']) assert(tip.includes(token),token)
+  assert(file('index.html').includes('href="'+shelf+'models.html"'))
+  assert(file('README.md').includes(shelf+'models.html'))
+ })
  test(lang+' pass and release agree, no bundled game or private appendix', async()=>{
   assert.equal(pass,validateLauncher(pass,lang,version))
   assert.equal(pass,file('releases/'+version+'/'+lang+'.txt'))
@@ -107,6 +120,6 @@ for(const lang of ['zh','en']) {
     assert(!complete.includes('Canvas') && !complete.includes('/inline/'))
     assert(!complete.includes(zh?'自动播放':'autoplay'))
 
-    for (const previous of ['0.1.0','0.2.0','0.2.1']) assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
+    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2']) assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
   })
 }
