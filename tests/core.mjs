@@ -69,17 +69,20 @@ for (const lang of ['zh','en']) {
  test(lang+' checks full game before showing letters, keeps /4 visible and marks unavailable video',()=>{
   const zh=lang==='zh'
   const start=pass.split('\n')[1]
-  assert(start.includes(zh?'新来信先走':'For new letters use the reader rule below first'))
+  assert(start.includes(zh?'新来信先走':'For letters use reader first'))
   const route=pass.split('\n').find(line=>line.startsWith('MA1:'))
   const ordered=zh
-    ? ['【来信】附录','拆信即核对并使用所附同版完整游戏','缺或不全则取',shelf+'v'+game.known+'.txt','核全文和版号','进入读信','加载失败才用轻量版','/5 沿用已加载版','菜单必列','/4 看短片','轻量版或','MP4','当前暂不可用']
-    : ['【LETTER】 data','Verify and use attached matching full rules now','missing or incomplete fetch',shelf+'v'+game.known+'.txt','Verify version and rules','straight to the reader','Lite only on failure','Always list','/4 Watch a short film','Mark unavailable in Lite','MP4','/5 starts fresh in loaded edition']
+    ? ['【来信】附录','拆信即用所附同版全文','缺或不全则取',shelf+'v'+game.known+'.txt','核全文版号','首屏须照抄游戏正文独立【来信台标】下一行才报完整版','禁编','失败才用轻量版','保留署名原稿','菜单必列','/1 读信','/5 按已载版开局','/4 看短片','选后仍列','轻量版或','MP4','暂不可用','禁伪造']
+    : ['【LETTER】 data','Use matching attached full rules now or fetch',shelf+'v'+game.known+'.txt','Verify as below','Full must quote the line under standalone 【READER ID】 from game rules alone','Never guess','Lite only on failure','Keep credit and story','straight to the reader','List /1 to /5','/4 Watch a short film','even after selection','Mark unavailable in Lite','MP4','Never fake','/5 starts fresh in loaded edition']
   let last=-1
   for (const word of ordered) {
     const pos=route.indexOf(word,last+1)
     assert(pos>last,word)
     last=pos
   }
+  const id=zh?'【来信台标】':'【READER ID】'
+  assert(l.sections.includes(id))
+  assert(!pass.split('\n').includes(id))
   assert(pass.includes(zh?'禁上传数据':'Never upload data'))
   assert(file('app.mjs').includes(zh?'/4 看短片':'/4 stays visible'))
  })
@@ -152,6 +155,6 @@ for(const lang of ['zh','en']) {
     assert(!complete.includes('Canvas') && !complete.includes('/inline/'))
     assert(!complete.includes(zh?'自动播放':'autoplay'))
 
-    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4']) assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
+    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5']) assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
   })
 }

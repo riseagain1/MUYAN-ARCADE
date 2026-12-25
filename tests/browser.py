@@ -36,6 +36,11 @@ class Quiet(SimpleHTTPRequestHandler):
 def run(page, origin, fixture, output):
     copies = {lang: (fixture / 'update' / path / f'v{GAME_RELEASE}.txt').read_bytes()
               for lang, path in [('zh', ''), ('en', 'en')]}
+    for lang, marker in [('zh', '【来信台标】'), ('en', '【READER ID】')]:
+        lines = copies[lang].decode('utf8').splitlines()
+        assert lines.count(marker) == 1
+        station = lines[lines.index(marker) + 1].split(' · ', 1)[1].strip()
+        assert station and station not in (SITE / 'edition.mjs').read_text(encoding='utf8')
     seen = []
     errors = []
     game_mode = 'ok'
@@ -186,6 +191,7 @@ def run(page, origin, fixture, output):
         recovery = '/文字' if language == 'zh' else '/text'
         expect(ui('guide')).to_contain_text(recovery)
         expect(ui('guide')).to_contain_text('/拆信' if language == 'zh' else '/letter')
+        expect(ui('guide')).to_contain_text('电台名' if language == 'zh' else 'station name')
         expect(ui('guide')).to_contain_text('/4 看短片' if language == 'zh' else '/4 stays visible')
         expect(ui('guide')).to_contain_text('/5')
         expect(ui('guide')).to_contain_text('/配置' if language == 'zh' else '/models')

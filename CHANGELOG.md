@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.2.6　2026-12-25
+
+**用电台名识别完整版**　拆信先加载《异时来电》v19.9。完整版首屏显示从正文逐字读取的电台名。只有卡片、版本号或摘要，未取得完整规则时，显示轻量版。选择 `/4 看短片` 后再打开菜单，第四项仍然保留。
+
+**Recognize the full reader** The launcher first loads OTHERLINE v19.9. The full reader displays the station name from the game. A card, version number or summary alone gives you Lite. After selecting `/4 Watch a short film`, the option stays visible on the menu.
+
+[中文厅规](releases/0.2.6/zh.txt) · [English lobby](releases/0.2.6/en.txt) · [Release manifest](releases/0.2.6/manifest.json)
+
 ## v0.2.5　2026-12-25
 
 **拆信先加载完整游戏**　新版启动器拆信时直接使用已附的完整规则，否则读取并核对《异时来电》v19.8，失败才用轻量版。来信始终显示 `/4 看短片`，轻量版或无法核验和交付 MP4 时标注不可用。`/5` 沿用拆信时载入的版本。旧卡独立发送时仍带着原有规则，可在[拆信页](https://riseagain1.github.io/otherline/update/#receive)取得新版来信 TXT。
