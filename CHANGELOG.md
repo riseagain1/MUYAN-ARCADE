@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.2.14　2026-12-26
+
+**发存档原图直接续玩**　《异时来电》v19.15 的私人存档图会跳过大厅。长局图片可只带进度和读档器。加载同版规则失败时，补发同版主票。使用 JSON 备份时，把 JSON 和同版主票一起发。
+
+**Resume directly from a save**　OTHERLINE v19.15 private saves skip the lobby. A long game can fit in an image with just progress and a reader. If the rules fail to load, send the matching ticket. For a JSON backup, send the JSON and matching ticket together.
+
+[中文卡带](assets/pass-zh.png?v=0.2.14) · [English pass](assets/pass-en.png?v=0.2.14) · [Manifest](releases/0.2.14/manifest.json)
+
 ## v0.2.13　2026-12-26
 
 **按游戏编号启动**　大厅里发 `/001` 进入《异时来电》。菜单顺序改变时，游戏的三位编号保持不变。分享卡照常自动打开，读信仍用 `/1`。

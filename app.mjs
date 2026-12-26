@@ -1,5 +1,5 @@
-import edition from './edition.mjs?v=0.2.13'
-import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog, gameCommand} from './core.mjs?v=0.2.13'
+import edition from './edition.mjs?v=0.2.14'
+import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog, gameCommand} from './core.mjs?v=0.2.14'
 
 const $ = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
@@ -15,7 +15,7 @@ const labels={
   lang:['EN','中文'], heading:['游戏大厅','Game lobby'], help:['玩法','Help'],
   chooseLabel:['获取游戏主票','Get game ticket'], question:['想在 AI 里逛游戏厅？','Want the lobby in your AI?'],
   intro:['播放竖屏开机动画 · 9 秒','Watch the portrait intro · 9s'], replayLabel:['重播动画','Replay intro'],
-  pass:['获取启动卡 ↗','Get arcade pass ↗'], record:['已经有存档？把私人存档原图发给 AI 续玩。','Already playing? Send your private save image to resume.'],
+  pass:['获取启动卡 ↗','Get arcade pass ↗'], record:['有存档？直接发私人存档原图续玩，无需再选游戏。','Have a save? Send the original private PNG to resume directly.'],
   saves:['存档管理 ↗','Manage saves ↗'], check:['检查大厅更新','Check for updates'], notes:['版本记录','Release notes'],
   getPass:['保存启动卡原图','Download pass image'], upgrade:['确认升级','Update lobby']
 }
@@ -50,14 +50,14 @@ const help = command => en ? [
   ['01   Start the arcade','Send the original PNG in a new chat. If the text lobby does not appear, say “Start”. Use /text to show the menu again or /models for tips.'],
   ['02   Choose a game',`Send a slash followed by the three-digit game number. For this game, send ${command}. If your AI cannot load the full game, select Get game ticket here and send the original ticket image in the same chat.`],
   ['03   Stay in the same chat','Reply normally. Send /lobby on its own to pause, then /return to resume. The website does not read your chat or hold your progress.'],
-  ['04   Save privately','In OTHERLINE use /save for a private PNG. If that fails, use /export for a personal backup. Turn it into an image under Manage saves. Keep unencrypted saves private. Use /share for a public story.'],
+  ['04   Save and resume','Use /save in OTHERLINE. Send just the original private PNG in a new chat to resume. For long games, the PNG may carry only your progress and a reader that loads the matching rules. If that fails, send the matching ticket in the same chat. For a JSON backup, use /export and send the JSON and matching ticket together. Saves are unencrypted. Keep them private. Use /share for friends.'],
   ['05   Story cards','Send the original image to your AI. The letter opens automatically. The launcher opens the full game first and shows its station name. If loading fails, you get Lite. /1 reads, /5 starts fresh. /4 stays visible but requires the full game and MP4 tools. The game stays in Full even if the film is unavailable. /lobby pauses, /return resumes. If the code is unreadable, ask your friend to resend the original image.'],
   ['06   Two separate updates','Use /arcade-check then /arcade-upgrade for the lobby. In OTHERLINE use /check then /upgrade for the game. If a check fails you can keep playing.']
 ] : [
   ['01　开机','把卡带原图发到新对话。没出现文字大厅就补一句「开机」。发 /文字 重显菜单，发 /配置 查看模型建议。'],
   ['02　选游戏',`输入斜杠和三位游戏编号，中间不加空格。发 ${command} 即可启动当前游戏。若 AI 读不到完整版，回到本页点「获取游戏主票」，把主票原图发回原对话。`],
   ['03　在同一对话里玩','像平常一样回复。单独发 /大厅 暂停，发 /继续游戏 返回原局。网页读不到你的对话，也不保存游戏进度。'],
-  ['04　把进度留给自己','在《异时来电》里发 /存档 保存私人 PNG。出不了图就发 /导出 备份进度，再到「存档管理」制卡。存档未加密，请勿转发。公开故事用 /分享。'],
+  ['04　存档和续玩','在《异时来电》里发 /存档。换对话时，单独发私人存档原图就能续玩。长局的图里可能只装了进度和读档器，由读档器加载同版规则。加载失败时，在刚发存档图的新对话里补发同版主票。也可以发 /导出 备份，读档时把完整 JSON 和同版主票原图放在同一条消息里发送。存档未加密，请勿转发。想寄故事给朋友，用 /分享。'],
   ['05　收到分享卡','直接把分享卡原图发给 AI，来信会自动打开。先加载完整版，首屏显示游戏正文里的电台名。加载失败才进轻量版。/1 读信，/5 开新局。/4 看短片始终显示，轻量版或缺少 MP4 工具时标注不可用。看不了短片时，已加载的完整版仍可用。/大厅 暂停，/继续游戏 返回。如果无法识别，请朋友重发原图。'],
   ['06　两套更新分开确认','发 /检查大厅更新 后用 /升级大厅 更新启动器。游戏内发 /检查更新 后用 /确认升级 更新游戏。检查失败也能继续玩。']
 ]
@@ -105,7 +105,7 @@ const onUnavailable = () => {
 }
 const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)')
 if(!motion || motion.matches) onUnavailable()
-else import('./boot.mjs?v=0.2.13').then(({startBoot})=>{
+else import('./boot.mjs?v=0.2.14').then(({startBoot})=>{
   const showReplay=()=>visible('replay',true)
   function play(manual) {
     visible('replay',false)

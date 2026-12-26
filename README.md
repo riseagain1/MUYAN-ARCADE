@@ -2,7 +2,7 @@
 
 **Your AI is the console.**　·　Muyan Labs
 
-[打开网页大厅](https://riseagain1.github.io/MUYAN-ARCADE/)　·　[保存中文卡带原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.2.13)　·　[开机动画 · 9 秒](https://riseagain1.github.io/MUYAN-ARCADE/inline/)　·　[English](#english)
+[打开网页大厅](https://riseagain1.github.io/MUYAN-ARCADE/)　·　[保存中文卡带原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.2.14)　·　[开机动画 · 9 秒](https://riseagain1.github.io/MUYAN-ARCADE/inline/)　·　[English](#english)
 
 [![001 · 异时来电 OTHERLINE](assets/otherline.svg)](https://riseagain1.github.io/MUYAN-ARCADE/)
 
@@ -27,11 +27,18 @@
 | 检查大厅更新、确认升级 | `/检查大厅更新`、`/升级大厅` |
 | 检查游戏更新、确认升级 | `/检查更新`、`/确认升级` |
 
-**私人存档**　`/存档` 生成续玩图片。长局可以用 `/导出` 保留完整的私人 JSON，和同版主票一起发给 AI。私档未加密，别转发。想给朋友看，请发 `/分享` 预览故事，再[制作分享卡](https://riseagain1.github.io/otherline/update/#share)。
+### 换个对话接着玩
+
+在《异时来电》里发 `/存档`，保存私人 PNG 原图。换到新对话，**单独发这张图**就能续玩，无需再发卡带或 `/001`。
+
+- **长局存档**　如果游戏规则和进度放不进一张图，图里只保留进度和读档器。读档器会加载同版规则。加载失败时，在刚发存档图的新对话里补发同版主票原图。
+- **JSON 备份**　用 `/导出` 保留完整进度。用备份续玩时，把完整 JSON 和同版主票原图放在同一条消息里发到新对话。
+
+**私档未加密，请勿转发。** 想给朋友看，请发 `/分享` 预览故事，再[制作分享卡](https://riseagain1.github.io/otherline/update/#share)。
 
 ## English
 
-[Web lobby](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en) · [English pass PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.2.13) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Which AI?](https://riseagain1.github.io/otherline/update/en/models.html)
+[Web lobby](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en) · [English pass PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.2.14) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Which AI?](https://riseagain1.github.io/otherline/update/en/models.html)
 
 Send the original pass PNG in a new AI chat. If no lobby appears, say “Start”. Send `/` followed by the three-digit game number, including leading zeros. For **001 OTHERLINE**, send `/001`. If the AI can’t load the game, send the [original game ticket](https://riseagain1.github.io/otherline/#play-en). Once a future you texts, reply in your own words.
 
@@ -41,6 +48,13 @@ To upgrade an older pass in the same chat, send `/arcade-check` and then `/arcad
 
 **Got a story card?** Send the original image to your AI to open the letter automatically. The reader checks the full edition first and uses Lite only if loading fails. Use `/1` to read, `/4` to watch a short film if available or `/5` to start your story. Use `/lobby` to pause and `/return` to resume.
 
-Keep private saves to yourself. Send your `/save` PNG to resume or pair a private JSON backup from `/export` with the matching ticket. For friends, preview with `/share` before [making a card](https://riseagain1.github.io/otherline/update/en/#share).
+### Resume in a new chat
+
+Use `/save` in OTHERLINE. Send **just the original private PNG** in a new chat to pick up where you left off. You can skip the arcade pass and `/001`.
+
+- **Long games**　If the rules and progress won’t fit together, the image holds only your progress and a reader. The reader loads the rules for that version. If loading fails, send the matching ticket in the same chat.
+- **JSON backup**　Use `/export` to keep a copy of your progress. To resume from a backup, send the JSON and matching ticket together.
+
+**Saves are unencrypted. Keep them private.** For friends, preview with `/share` before [making a card](https://riseagain1.github.io/otherline/update/en/#share).
 
 [OTHERLINE](https://github.com/riseagain1/otherline) · [存档与更新 / Saves](https://riseagain1.github.io/otherline/update/) · [版本记录 / Releases](CHANGELOG.md) · [Maintainers](MAINTAINERS.md)

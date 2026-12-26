@@ -91,6 +91,25 @@ for (const lang of ['zh','en']) {
   assert(file('index.html').includes('href="'+shelf+'models.html"'))
   assert(file('README.md').includes(shelf+'models.html'))
  })
+ test(lang+' private save images bypass selection and stay separate from letters',()=>{
+  const zh=lang==='zh'
+  const [boot,rules]=pass.split('\n---\n')
+  const [priority,menu]=boot.split('**MUYAN ARCADE**')
+  assert(priority.includes(zh?'私档图优先':'Private save images take priority'))
+  assert(priority.includes(zh?'续玩，跳过大厅':'Resume directly'))
+  assert.doesNotMatch(menu,/私档|存档|save|JSON/i)
+  const route=rules.split('\n')[0]
+  const expected=zh
+    ? ['私人读档器','只取同版规则','失败请补同版主票','JSON配同版主票','私档禁上传、禁开新局']
+    : ['PRIVATE SAVE','same-version rules only','On failure ask for matching ticket','Pair JSON with same ticket','Never upload saves or start a new game on restore']
+  for (const token of expected) assert(route.includes(token),token)
+  assert.doesNotMatch(route,/\/001|latest\.txt|MA1:|#receive|https?:/i)
+  for (const name of ['README.md','app.mjs','index.html']) {
+    const text=file(name)
+    for (const token of zh?['读档器','同版主票','完整 JSON 和同版主票原图放在同一条消息里','未加密']:['reader','matching ticket','JSON and matching ticket together','unencrypted'])
+      assert(text.includes(token),name+' '+token)
+  }
+ })
  test(lang+' letters open automatically, with a hidden manual recovery command',()=>{
   const zh=lang==='zh', cmd=zh?'/拆信':'/letter'
   const marker='【Muyan Arcade · 001 · '+(zh?'来信':'LETTER')+'】'
@@ -223,7 +242,7 @@ for(const lang of ['zh','en']) {
   })
   test(lang+' offers an upgrade from every earlier pass, including the embedded video pass',async()=>{
     assert.equal(compare('0.2.10','0.2.9'),1)
-    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5','0.2.6','0.2.7','0.2.8','0.2.9','0.2.10','0.2.11','0.2.12'])
+    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5','0.2.6','0.2.7','0.2.8','0.2.9','0.2.10','0.2.11','0.2.12','0.2.13'])
       assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
   })
 }

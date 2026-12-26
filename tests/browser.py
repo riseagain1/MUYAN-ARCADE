@@ -130,6 +130,8 @@ def run(page, origin, fixture, output):
         expect(ui('version')).to_contain_text(ARC_RELEASE)
         expect(ui('tip')).to_contain_text('/001')
         expect(ui('tip')).not_to_contain_text('/1')
+        expect(ui('record')).to_contain_text('私人存档原图' if lang == 'zh' else 'original private PNG')
+        expect(ui('record')).not_to_contain_text('/001')
         expect(ui('models')).to_be_visible()
         expect(ui('models')).to_contain_text('选哪个模型' if lang == 'zh' else 'Which model')
         folder = '' if lang == 'zh' else 'en/'
@@ -171,6 +173,12 @@ def run(page, origin, fixture, output):
         recovery = '/文字' if language == 'zh' else '/text'
         expect(ui('guide')).to_contain_text(recovery)
         expect(ui('guide').locator('p').nth(1)).to_contain_text('/001')
+        restore = ui('guide').locator('p').nth(3)
+        expect(restore).to_contain_text('/存档' if language == 'zh' else '/save')
+        expect(restore).to_contain_text('进度和读档器' if language == 'zh' else 'progress and a reader')
+        expect(restore).to_contain_text('在刚发存档图的新对话里补发同版主票' if language == 'zh' else 'matching ticket in the same chat')
+        expect(restore).to_contain_text('完整 JSON 和同版主票原图放在同一条消息里' if language == 'zh' else 'JSON and matching ticket together')
+        expect(restore).not_to_contain_text('/001')
         expect(ui('guide').locator('p').nth(4)).to_contain_text('/1')
         expect(ui('guide')).not_to_contain_text(HIDDEN_COMMANDS)
         expect(ui('guide')).to_contain_text('电台名' if language == 'zh' else 'station name')
