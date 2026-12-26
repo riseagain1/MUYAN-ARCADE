@@ -1,5 +1,19 @@
 # MUYAN ARCADE · Release notes
 
+## v0.3.0　2026-12-26
+
+**一张启动卡进游戏**　把[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)发到能联网的新对话，发 `/001` 自动加载最新版《异时来电》。v22.0 私人存档图只带进度和读档器，换对话时单独发存档原图。若规则加载失败，保留进度，联网后补发启动卡重试。用备份续玩时，把完整 JSON 和启动卡原图放在同一条消息里发送。
+
+旧存档也能续玩。旧分享卡仍可用 `/1` 离线读信，`/5` 交给启动器联网开始你自己的故事。暂停时仍可切断连接。
+
+**One launcher to play**　Send the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in a new chat with web access. Use `/001` to load the latest OTHERLINE automatically. A v22.0 private PNG contains only your progress and a reader. Send the save alone to resume. If loading fails, keep your progress and add the launcher to retry online. For a backup, send the complete JSON and launcher PNG in one message.
+
+Older saves still work. For older story cards, `/1` reads the letter offline and `/5` asks the launcher to start a fresh game online. You can still disconnect while paused.
+
+---
+
+Earlier releases · 历史版本
+
 ## v0.2.16　2026-12-26
 
 **为什么另一个我会变？**　《异时来电》v21.0 里，你们有共同的过去。分岔后，各自的经历会逐渐影响判断和说话方式。你对一个人说过的话，其他人不会自动知道。发 `/回顾 2` 看看 2 号联系人一路走来的变化。升级不会开启通知。
@@ -18,9 +32,9 @@
 
 ## v0.2.14　2026-12-26
 
-**发存档原图直接续玩**　《异时来电》v19.15 的私人存档图会跳过大厅。长局图片可只带进度和读档器。加载同版规则失败时，补发同版主票。使用 JSON 备份时，把 JSON 和同版主票一起发。
+**发存档原图直接续玩**　《异时来电》v19.15 的私人存档图会跳过大厅。长局图片可只带进度和读档器。新版启动器也支持这些存档和完整 JSON 备份。
 
-**Resume directly from a save**　OTHERLINE v19.15 private saves skip the lobby. A long game can fit in an image with just progress and a reader. If the rules fail to load, send the matching ticket. For a JSON backup, send the JSON and matching ticket together.
+**Resume directly from a save**　OTHERLINE v19.15 private saves skip the lobby. A long game can fit in an image with just progress and a reader. The current launcher also supports these saves and complete JSON backups.
 
 [中文卡带](assets/pass-zh.png?v=0.2.14) · [English pass](assets/pass-en.png?v=0.2.14) · [Manifest](releases/0.2.14/manifest.json)
 
@@ -58,9 +72,9 @@
 
 ## v0.2.9　2026-12-26
 
-**带着原片开机**　启动卡 PNG 携带 9 秒官方短片，读到文件并能交付视频的对话可核验后附上原片。无法播放时继续显示大厅，发 `/动画` 可打开[官方播放器](https://riseagain1.github.io/MUYAN-ARCADE/inline/)。启动卡和《异时来电》v19.12 主票都用原图开局。
+**带着原片开机**　启动卡 PNG 携带 9 秒官方短片，读到文件并能交付视频的对话可核验后附上原片。无法播放时继续显示大厅，发 `/动画` 可打开[官方播放器](https://riseagain1.github.io/MUYAN-ARCADE/inline/)。
 
-**Play from the PNG** The pass carries the original nine-second film. The lobby stays available when playback is unsupported. Use `/intro` for the player or `/1` to play. The web lobby now leads to the official game ticket.
+**Play from the PNG** The pass carries the original nine-second film. The lobby stays available when playback is unsupported. Use `/intro` for the player or `/1` to play.
 
 [Manifest](releases/0.2.9/manifest.json)
 
@@ -98,9 +112,9 @@
 
 ## v0.2.4　2026-12-25
 
-**来信直达**　新版《异时来电》分享卡通过启动器直达来信。发 `/1` 读信，发 `/5` 开新局。发 `/大厅` 暂停，`/继续游戏` 回来。网页大厅可[拆信](https://riseagain1.github.io/otherline/update/#receive)，文字大厅可发 `/拆信` 获取入口。网页核对中英文 v19.7。完整 TXT 适合无法读码或无法在线取得游戏的对话。
+**来信直达**　新版《异时来电》分享卡通过启动器直达来信。发 `/1` 读信，发 `/5` 开新局。发 `/大厅` 暂停，`/继续游戏` 回来。网页大厅可[拆信](https://riseagain1.github.io/otherline/update/#receive)。网页核对中英文 v19.7。完整 TXT 适合无法读码或无法在线取得游戏的对话。
 
-**Open a letter** New OTHERLINE story cards open in the reader. Choose `/1` to read or `/5` to begin your own story. Pause with `/lobby` and resume with `/return`. The [letter reader](https://riseagain1.github.io/otherline/update/en/#receive) is linked from the web lobby and via `/letter` in chat. The site verifies OTHERLINE v19.7 in both languages. Use the matching full TXT if your AI cannot decode the card or fetch the game.
+**Open a letter** New OTHERLINE story cards open in the reader. Choose `/1` to read or `/5` to begin your own story. Pause with `/lobby` and resume with `/return`. The [letter reader](https://riseagain1.github.io/otherline/update/en/#receive) is linked from the web lobby. The site verifies OTHERLINE v19.7 in both languages. Use the matching full TXT if your AI cannot decode the card or fetch the game.
 
 [中文厅规](releases/0.2.4/zh.txt) · [English lobby](releases/0.2.4/en.txt) · [Release manifest](releases/0.2.4/manifest.json)
 

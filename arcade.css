@@ -53,20 +53,19 @@ h2{font-weight:900;line-height:1.16}
 #latin{display:block;margin-top:6px;font-size:15px;letter-spacing:4px}
 p{line-height:1.6}
 #pitch{font-size:18px;margin:18px 0 24px;line-height:1.6}
-.primary,.outline{display:flex;justify-content:center;align-items:center;gap:11px;font-weight:800;border:2px solid var(--ink);text-decoration:none;border-radius:7px;transition:transform .12s,box-shadow .12s;line-height:1.3}
+.primary{display:flex;justify-content:center;align-items:center;gap:11px;font-weight:800;border:2px solid var(--ink);text-decoration:none;border-radius:7px;transition:transform .12s,box-shadow .12s;line-height:1.3}
 .primary{background:var(--coral);color:#10191e;box-shadow:0 4px var(--ink);width:100%;padding:16px 12px;font-size:18px}
-.outline{background:var(--paper);padding:14px 22px;box-shadow:0 3px var(--ink);font-size:16px}
 .play{width:0;height:0;border-width:8px 0 8px 13px;border-style:solid;border-color:transparent transparent transparent currentColor}
-#modelGuide{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-top:25px;color:#3f514d;font-size:15px}
+#modelGuide{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;padding-top:17px;border-top:1px solid var(--line);margin-top:18px;color:#3f514d;font-size:15px}
 #models{color:var(--teal);font-size:16px}
-#transfer{margin:26px 0 22px;display:flex;align-items:center;gap:22px}
+#transfer{margin:34px 0 18px;display:flex;align-items:center;gap:22px}
 .transfer-text{flex:1}
 .transfer-text strong{font-size:20px}
 .transfer-text p,.manual{font-size:15px;color:#3f514d;margin-top:5px}
 .slot{background:var(--ink);width:76px;height:52px;display:grid;place-items:center;border-radius:6px;border-bottom:5px solid var(--teal);transform:rotate(-7deg);position:relative;box-shadow:0 3px var(--sun),0 6px var(--coral)}
 .slot img{width:32px}
-.manual{margin:20px 0 33px;gap:12px;flex-wrap:wrap;justify-content:start}
-.manual a,.chat-link a,#intro{color:var(--teal);text-decoration:underline}
+.manual{margin:10px 0 26px;gap:12px;flex-wrap:wrap;justify-content:start}
+.manual a,.chat-link a,#guide a,#intro{color:var(--teal);text-decoration:underline}
 .bottom{padding:20px 0 8px;border-top:1px solid var(--line);gap:12px;flex-wrap:wrap;letter-spacing:0;font-size:14px}
 .bottom span{color:var(--teal)}
 #status{min-height:50px;color:#415456;font:14px/1.5 Arial,sans-serif;letter-spacing:0}
@@ -76,18 +75,32 @@ p{line-height:1.6}
 dialog{max-height:92dvh;max-width:min(94vw,480px);width:100%;background:var(--paper);color:var(--ink);border:3px solid;border-radius:14px;padding:24px;box-shadow:0 5px var(--ink);overscroll-behavior:contain}
 dialog::backdrop{background:#071619b5}
 .dialogTop{gap:12px}
-.dialogTop button{font:30px/1 Arial;min-height:36px;min-width:36px}
-.dialogTop h2{font-size:23px}
+.dialogTop button{font:30px/1 Arial;min-height:40px;min-width:40px}
+.dialogTop h2{flex:1}
+#passLang{color:var(--teal);font:700 15px/40px var(--mono);min-width:36px;text-align:center}
+body:has(dialog[open]){overflow:hidden}
+#how{margin:22px auto 0;padding-left:24px;font-size:16px;line-height:1.45}
+#how li+li{margin-top:7px}
+#how li::marker{font:bold 15px var(--mono);color:var(--teal)}
+#recovery{font-size:14px;color:#42504d;margin:14px 0 0}
+#passImage{display:block;width:min(79%,28vh);width:min(79%,28dvh);height:auto;margin:8px auto 20px}
+#passLang:focus-visible{outline-offset:1px}
+@media(max-height:650px){
+ #passImage{width:min(56%,20vh);margin:4px auto 14px}
+ #how{margin-top:16px;font-size:15px}
+ #how li+li{margin-top:3px}
+ #passes .chat-link{margin-top:10px}
+}
+.dialogTop h2{font-size:clamp(18px,5.2vw,23px)}
 dialog p{margin:12px 0 18px}
-#ticket{display:block;width:min(82%,35vh);margin:6px auto 20px;border-radius:10px}
 #guide h3{font-size:18px;margin:20px 0 0;color:var(--teal)}
 #guide p{margin-top:5px}
 .chat-link{text-align:center;margin:20px 0 0;font-size:15px}
 #more{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 #more button{padding:5px 9px;border:1px solid}
 #more [aria-pressed=true]{background:var(--ink);color:var(--paper)}
-@media(hover:hover){.outline:hover,.primary:hover{transform:translateY(-2px);box-shadow:0 6px var(--ink)}.primary:hover{background:#ff6c3e}.links button:hover{color:var(--sun)}}
-.primary:active,.outline:active{box-shadow:none;transform:translateY(3px)}
+@media(hover:hover){.primary:hover{transform:translateY(-2px);box-shadow:0 6px var(--ink)}.primary:hover{background:#ff6c3e}.links button:hover{color:var(--sun)}}
+.primary:active{box-shadow:none;transform:translateY(3px)}
 @media(max-width:820px){
  .shell{width:min(92%,600px)}
  .nav{height:66px}.heading{margin:32px 0 18px}
@@ -100,7 +113,6 @@ dialog p{margin:12px 0 18px}
  #modelGuide{margin-top:20px;font-size:14px}
  #transfer{display:grid;gap:12px 18px;grid-template-columns:auto 1fr;margin:22px 0 14px}
  .slot{width:60px;height:42px;grid-row:1}
- .outline{grid-column:1/-1}
  .manual{margin-bottom:26px;gap:6px 10px}
 }
 @media(max-width:550px){
@@ -121,5 +133,5 @@ dialog p{margin:12px 0 18px}
  .slogan{font-size:16px}.kicker{letter-spacing:.6px}.links{gap:8px}
  .title{gap:6px}#latin{letter-spacing:1px}.slot{display:none}
  #transfer{grid-template-columns:1fr}
- .side{padding:18px 15px}dialog{padding:15px}
+ .side{padding:18px 15px}dialog{padding:15px}.dialogTop{gap:6px}.dialogTop h2{font-size:17px}
 }

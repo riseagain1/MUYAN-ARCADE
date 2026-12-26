@@ -9,14 +9,14 @@
 <title>Muyan Arcade · Your AI is the console.</title>
 <meta name="description" content="Muyan Labs 的 AI 游戏厅。带上启动卡，在你的 AI 里玩《异时来电》。Play OTHERLINE with your own AI.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="arcade.css?v=0.2.16">
-<link rel="stylesheet" href="boot.css?v=0.2.16">
-<script type="module" src="app.mjs?v=0.2.16"></script>
+<link rel="stylesheet" href="arcade.css?v=0.3.0">
+<link rel="stylesheet" href="boot.css?v=0.3.0">
+<script type="module" src="app.mjs?v=0.3.0"></script>
 </head>
 <body class="no-app">
 <header>
  <div class="shell nav">
-  <a class="brand" href="./" aria-label="Muyan Arcade"><img src="assets/mark.svg" alt=""><img src="assets/type.svg" alt="MUYAN ARCADE"></a>
+  <a id="home" class="brand" href="./" aria-label="Muyan Arcade"><img src="assets/mark.svg" alt=""><img src="assets/type.svg" alt="MUYAN ARCADE"></a>
   <div class="links"><button id="help"></button><button id="lang" lang="en">EN</button></div>
  </div>
  <div class="stripe"></div>
@@ -26,17 +26,43 @@
   <div class="kicker">MUYAN LABS　/　001</div>
   <h1>异时来电 · OTHERLINE</h1>
   <p>明年的你发来一条消息。你会回什么？</p>
-  <p>把<a href="assets/pass-zh.png?v=0.2.16" download>中文卡带原图</a>发给 AI，看到 001 后发 <b>/001</b>。也可以直接<a href="https://riseagain1.github.io/otherline/#play">获取《异时来电》主票</a>。</p>
-  <p>发 /存档 保存进度。把私人存档原图单独发到新对话，无需先开机。长局的读档器如果无法加载规则，在刚发存档图的新对话里补发同版主票。若用 /导出 备份，读档时把完整 JSON 和同版主票原图放在同一条消息里发送。私档未加密，请勿转发。</p>
+  <p>把<a href="assets/pass-zh.png?v=0.3.0" download>中文启动卡原图</a>发到能联网、读二维码的新对话。在文字大厅发 <b>/001</b>，自动加载最新版。没看到大厅就补一句「开机」。若加载失败，联网后重发 <b>/001</b>。</p>
+  <details><summary>换个对话继续玩</summary>
+   <div id="save-zh">
+    <p>在游戏里发 <b>/存档</b>。在新对话里单独发私人存档原图。旧存档原图也照常发。私档未加密，请勿转发。</p>
+    <p>从 v22.0 起，图里只带进度和读档器。读档器会联网加载存档对应版本。加载失败时保留原档，在同一对话补发当前启动卡原图重试。若对话不能联网，请换能联网的对话，重新发存档原图。</p>
+    <p>用 <b>/导出</b> 备份后，把完整 JSON 和启动卡原图放在同一条消息里发送。读档优先，直接回到原局。旧版无法加载时，可先<a href="https://riseagain1.github.io/otherline/update/#pick" rel="noopener noreferrer" target="_blank">在本机升级存档 ↗</a>。</p>
+   </div>
+  </details>
+  <details><summary>收到朋友的分享卡</summary>
+   <div id="mail-zh">
+    <p>把分享卡原图发给 AI，来信会自动打开。<b>/1</b> 读原信，离线也可读。新旧卡都能用。读不到时，请朋友重发原图。</p>
+    <p>看到电台名说明已载入完整版。<b>/4 看短片</b> 需要完整版和能制作、验播并交付 MP4 的工具。短片不可用时仍可读信。</p>
+    <p><b>/5</b> 让启动器通过 <b>/001</b> 联网开始你自己的故事。加载失败会保留原信，联网后可重试。旧卡请配合当前启动卡使用。要给朋友寄信，在游戏里发 <b>/分享</b>。</p>
+   </div>
+  </details>
   <details><summary>为什么另一个我会变？</summary><p>你们有共同的过去。分岔后，每个自己只知道亲身经历和收到的传话。各自的经历会慢慢改变他们的判断和说话方式。发 /回顾 2，看看哪些事影响了 2 号联系人的选择。</p></details>
   <details><summary>来电与连接设置</summary><p><strong>挂断后还会来电吗？</strong>　在《异时来电》里，第一次 /挂断 可选联系范围。默认 /仅局内，没选也只在游戏里留消息。/挂断 结束这次聊天，/大厅 只暂停，两者都保留已经约好的回电。用 /来电 查看状态。</p><p><strong>保持连接</strong>　在支持定时任务的 ChatGPT 文字对话里发 /保持连接 或 /允许一次。授权七天内最多一次意外通知。只有对方有事想告诉你时才会联系，不自动续期。约定回电另发 /约好 确认时间和时区。同一局同时只安排一个任务，平台确认后才算约好。</p><p><strong>怎样接听</strong>　来电是消息提示。优先在原对话接听，收到明确的来电可以直接回复，或发 /接听。如果通知打开新对话，回原局，或先发最新私人存档原图。读档不会自动创建任务。</p><p><strong>切断连接</strong>　发 /切断连接 停止本局主动联系，保留进度。只停一人发 /切断连接 2。发 /退出 会暂停联系并退出游戏。两种操作都会尝试取消对应的任务，若未确认，请在 ChatGPT 的 Scheduled（定时任务）里检查并取消。发 /重新连接 或 /重新连接 2 恢复后，通知需重新授权。</p></details>
-  <p><a id="models-zh" href="https://riseagain1.github.io/otherline/update/models.html" target="_blank" rel="noopener noreferrer">选哪个模型？↗</a> <span id="tip-zh">推荐 GPT-6.2（如有档位选 High），免费可试 GPT-6 Luna。请选择能上传原图、读取二维码的对话。</span></p>
-  <p lang="en">Send the <a href="assets/pass-en.png?v=0.2.16" download>English pass image</a> to your AI. Reply <b>/001</b> in the lobby. Or <a href="https://riseagain1.github.io/otherline/#play-en">get the OTHERLINE ticket</a>.</p>
-  <p lang="en">Send the original private PNG from /save to resume. Long games may store only progress and a reader. If the rules fail to load, send the matching ticket. For a backup from /export, send the JSON and matching ticket together. Keep unencrypted saves private.</p>
+  <p><a id="models-zh" href="https://riseagain1.github.io/otherline/update/models.html" target="_blank" rel="noopener noreferrer">选哪个模型？↗</a> <span id="tip-zh">推荐 GPT-6.2（如有档位选 High），免费可试 GPT-6 Luna。请选择能联网、读二维码的对话。</span></p>
+  <p lang="en">Send the <a href="assets/pass-en.png?v=0.3.0" download>English launcher PNG</a> in a new AI chat that can read QR codes and access the web. Reply <b>/001</b> in the text lobby to load the latest game automatically. If you see no lobby, say “Start”. If loading fails, go online and retry <b>/001</b>.</p>
+  <details lang="en"><summary>Resume in a new chat</summary>
+   <div id="save-en">
+    <p>Use <b>/save</b> in the game. Send just the original private PNG in a new chat. Older save images still work this way. Saves are unencrypted. Keep them private.</p>
+    <p>Starting with v22.0, the image holds only your progress and a reader. It loads the matching version online. If loading fails, keep your save and add the current launcher PNG in the same chat to retry. If that chat cannot access the web, send the save again in one that can.</p>
+    <p>For a backup from <b>/export</b>, send the complete JSON and launcher PNG in one message. Your save opens before the lobby. If an older version is unavailable, <a href="https://riseagain1.github.io/otherline/update/en/#pick" rel="noopener noreferrer" target="_blank">upgrade the save on your device ↗</a>.</p>
+   </div>
+  </details>
+  <details lang="en"><summary>Open a friend’s story card</summary>
+   <div id="mail-en">
+    <p>Send the original image to your AI. The letter opens automatically. Use <b>/1</b> to read it, even offline. Older cards work too. If the code is unreadable, ask for the original image.</p>
+    <p>A station name means the full game loaded. <b>/4 Watch a short film</b> requires the full game and tools to create, verify and deliver an MP4. You can still read the letter without them.</p>
+    <p><b>/5</b> asks the launcher to start your own story online via <b>/001</b>. If loading fails, keep the letter and retry online. Use the current launcher with older cards. In the game, use <b>/share</b> to send a story to friends.</p>
+   </div>
+  </details>
   <details lang="en"><summary>Why do my other selves change?</summary><p>You share a past. Once your paths diverge, each self knows only what they experience or what you pass on. Those experiences can change their judgment and how they speak. Try /recap 2 to see what shaped contact 2’s choices.</p></details>
   <details lang="en"><summary>Calls and connection settings</summary><p><strong>What happens after a call?</strong>　On your first /hangup in OTHERLINE, choose how your other selves can reach you. Skip the choice or use /local for in-game messages only. /hangup ends this exchange and /lobby pauses play. Both keep existing bookings. Check /calls for status.</p><p><strong>Stay connected</strong>　In a ChatGPT text chat with scheduling, use /connect or /once to allow at most one surprise notification in seven days. A contact needs a reason to reach out. Permission never renews automatically. For a planned call, confirm the time and time zone with /book. Only one task can be active per game. Check for platform confirmation.</p><p><strong>Answer a call</strong>　Calls arrive as messages. Use the original chat when possible. Reply directly to a clear incoming message or use /answer. If a new chat opens, return to your game or send the latest private save PNG first. Loading a save never schedules a task.</p><p><strong>Disconnect</strong>　Use /disconnect to stop all outreach in this game and keep progress, or /disconnect 2 for contact 2 alone. /exit pauses outreach and ends play. Both try to cancel matching tasks. If cancellation is unconfirmed, check Scheduled in ChatGPT and cancel there. Use /reconnect or /reconnect 2 to resume. Notifications need fresh permission.</p></details>
   <p><a href="inline/">开机动画</a> · <a href="inline/?lang=en" lang="en">Watch intro</a></p>
-  <p lang="en"><a id="models-en" href="https://riseagain1.github.io/otherline/update/en/models.html" target="_blank" rel="noopener noreferrer">Which model? ↗</a> <span id="tip-en">Try GPT-6.2 with High if available, or GPT-6 Luna for free. Choose a chat that accepts images and reads QR codes.</span></p>
+  <p lang="en"><a id="models-en" href="https://riseagain1.github.io/otherline/update/en/models.html" target="_blank" rel="noopener noreferrer">Which model? ↗</a> <span id="tip-en">Try GPT-6.2 with High if available, or GPT-6 Luna for free. Choose a chat with web access and QR reading.</span></p>
  </section>
  <div class="heading">
   <div><div class="kicker"><b></b> MUYAN LABS　/　ARCADE</div><h1 id="heading">游戏大厅</h1></div>
@@ -55,17 +81,16 @@
    <div class="title"><h2 id="name">异时来电</h2><span id="latin"></span></div>
    <div id="browse">
     <p id="pitch"></p>
-    <a id="choose" class="primary" href="https://riseagain1.github.io/otherline/#play"><span class="play"></span><span id="chooseLabel"></span></a>
+    <button id="pass" type="button" class="primary" aria-haspopup="dialog" aria-controls="modal"><span class="play"></span><span id="chooseLabel"></span></button>
    </div>
   </div>
  </section>
  <div id="more" hidden></div>
- <p id="modelGuide"><a id="models" target="_blank" rel="noopener noreferrer"></a><span id="modelTip"></span></p>
  <div id="transfer">
   <div class="slot"><img src="assets/mark.svg" alt=""></div>
   <div class="transfer-text"><strong id="question"></strong><p id="tip"></p><a id="intro" href="inline/"></a></div>
-  <button id="pass" class="outline"></button>
  </div>
+ <p id="modelGuide"><a id="models" target="_blank" rel="noopener noreferrer"></a><span id="modelTip"></span></p>
  <div class="manual" id="access"><span id="record"></span><a id="saves" target="_blank" rel="noopener noreferrer"></a></div>
 </main>
 <footer class="shell">
@@ -75,11 +100,12 @@
  <div id="status" role="status"></div>
 </footer>
 <dialog id="modal" aria-labelledby="dialogTitle">
- <div class="dialogTop"><h2 id="dialogTitle"></h2><button id="close">×</button></div>
+ <div class="dialogTop"><h2 id="dialogTitle"></h2><a id="passLang" hidden></a><button id="close">×</button></div>
  <div id="passes" hidden>
-  <p id="how"></p>
-  <img id="ticket" alt="">
+  <img id="passImage" alt="" width="2000" height="2500">
   <a class="primary" id="getPass"></a>
+  <ol id="how"><li id="send"></li><li id="start"></li></ol>
+  <p id="recovery"></p>
   <p class="chat-link"><a id="chat" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a></p>
  </div>
  <div id="guide" hidden></div>
