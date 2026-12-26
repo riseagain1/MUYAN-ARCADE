@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.2.16　2026-12-26
+
+**为什么另一个我会变？**　《异时来电》v21.0 里，你们有共同的过去。分岔后，各自的经历会逐渐影响判断和说话方式。你对一个人说过的话，其他人不会自动知道。发 `/回顾 2` 看看 2 号联系人一路走来的变化。升级不会开启通知。
+
+**Why do my other selves change?**　In OTHERLINE v21.0, you share a past. As your paths diverge, each self’s experiences can change their judgment and how they speak. They keep separate memories. Try `/recap 2` to see what shaped contact 2. Upgrading won’t enable notifications.
+
+[中文卡带](assets/pass-zh.png?v=0.2.16) · [English pass](assets/pass-en.png?v=0.2.16) · [Manifest](releases/0.2.16/manifest.json)
+
 ## v0.2.15　2026-12-26
 
 **谁还能联系你？**　《异时来电》v20.0 中，每个自己都有独立的打算。默认只在游戏内留言。首次挂断可选 `/保持连接`，七天内最多一次意外通知，或用 `/约好` 确认一次回电。即使暂停在大厅，也可发 `/切断连接` 停止本局联系，保留进度。取消未确认时，请检查平台定时任务。

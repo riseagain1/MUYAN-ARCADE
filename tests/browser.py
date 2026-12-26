@@ -185,6 +185,7 @@ def run(page, origin, fixture, output):
         expect(ui('guide')).to_contain_text('已加载的完整版仍可用' if language == 'zh' else 'stays in Full')
         expect(ui('guide')).to_contain_text('/4 看短片' if language == 'zh' else '/4 stays visible')
         expect(ui('guide')).to_contain_text('/5')
+        expect(ui('guide')).to_contain_text('/回顾 2' if language == 'zh' else '/recap 2')
         expect(ui('guide')).to_contain_text('/配置' if language == 'zh' else '/models')
         expect(ui('guide')).to_contain_text('文字大厅' if language == 'zh' else 'text lobby')
         call_controls = (['/保持连接', '/允许一次', '/约好', '/接听', '/仅局内', '/来电', '/挂断', '/退出', '/切断连接 2', '/重新连接 2']

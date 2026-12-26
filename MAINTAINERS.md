@@ -23,6 +23,12 @@ The web lobby checks for updates on open. Chat boot is offline. In chat the auto
 
 The web cabinet sends players to the matching ticket page. In the chat lobby, /001 loads the complete OTHERLINE game and checks its markers. The catalog verifier checks the two published editions and their required sections. The known edition has a pinned digest. Newer editions must also equal the game's full latest file. Version drift aborts the request. These consistency checks rely on trusted public origins. They do not authenticate a compromised publisher. Updating a saved game always belongs to the game, never the lobby.
 
+## Character continuity
+
+For OTHERLINE 21.0, require `人格演化` between `分岔` and `连接`, or `IDENTITY` between `CHOICES` and `CONNECTIONS`. Keep character state in the game. The lobby only verifies the rules. Opening the lobby or upgrading must never create character history, schedule a task or change permissions.
+
+Use two fictional contacts with a shared past. Store that past once. Give one contact a reason to reconsider a choice. Check that the change in judgment or speech fits the experience, that the other contact has no access to that memory without a relay and that neither sees future events. Use `/回顾 2` or `/recap 2` to check the story without advancing it or revealing internal fields. Confirm an older save can still resume with gaps left unknown.
+
 ## Connection controls
 
 Keep all scheduling opt-in and inside the active full game. Booting, updating the lobby, opening letters, loading saves and displaying help never grant permission. Keep the lobby free of task creation. A paused game still honors direct requests to stop or disconnect, including a single contact, under that game's rules. Exclude quoted requests, relayed dialogue and attached data. The website is a guide and cannot create, check or cancel tasks on the player's behalf.

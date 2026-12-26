@@ -1,5 +1,5 @@
-import edition from './edition.mjs?v=0.2.15'
-import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog, gameCommand} from './core.mjs?v=0.2.15'
+import edition from './edition.mjs?v=0.2.16'
+import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog, gameCommand} from './core.mjs?v=0.2.16'
 
 const $ = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
@@ -52,22 +52,24 @@ const help = command => en ? [
   ['03   Stay in the same chat','Reply normally. Send /lobby on its own to pause, then /return to resume. The website does not read your chat or hold your progress.'],
   ['04   Save and resume','Use /save in OTHERLINE. Send just the original private PNG in a new chat to resume. For long games, the PNG may carry only your progress and a reader that loads the matching rules. If that fails, send the matching ticket in the same chat. For a JSON backup, use /export and send the JSON and matching ticket together. Saves are unencrypted. Keep them private. Use /share for friends.'],
   ['05   Story cards','Send the original image to your AI. The letter opens automatically. The launcher opens the full game first and shows its station name. If loading fails, you get Lite. /1 reads, /5 starts fresh. /4 stays visible but requires the full game and MP4 tools. The game stays in Full even if the film is unavailable. /lobby pauses, /return resumes. If the code is unreadable, ask your friend to resend the original image.'],
-  ['06   What happens after a call?','Each self in OTHERLINE has plans of their own. On your first /hangup, choose how they can reach you. Skip the choice or use /local for in-game messages only. /hangup ends this exchange and /lobby pauses play. Both keep existing bookings. Check /calls for status.'],
-  ['07   Stay connected','In a ChatGPT text chat with scheduling, use /connect or /once to allow at most one surprise notification in seven days. A contact needs a reason to reach out. Permission never renews automatically. For a planned call, confirm the time and time zone with /book. Only one task can be active per game. Check for platform confirmation.'],
-  ['08   Answer a call','Calls arrive as messages. Use the original chat when possible. Reply directly to a clear incoming message or use /answer. If a new chat opens, return to your game or send the latest private save PNG first. Loading a save never schedules a task.'],
-  ['09   Disconnect','Use /disconnect to stop all outreach in this game and keep progress, or /disconnect 2 for contact 2 alone. /exit pauses outreach and ends play. Both try to cancel matching tasks. If cancellation is unconfirmed, check Scheduled in ChatGPT and cancel there. Use /reconnect or /reconnect 2 to resume. Notifications need fresh permission.'],
-  ['10   Two separate updates','Use /arcade-check then /arcade-upgrade for the lobby. In OTHERLINE use /check then /upgrade for the game. If a check fails you can keep playing.']
+  ['06   Why do my other selves change?','You share a past. Once your paths diverge, each self knows only what they experience or what you pass on. Those experiences can change their judgment and how they speak. Try /recap 2 to see what shaped contact 2’s choices.'],
+  ['07   What happens after a call?','On your first /hangup in OTHERLINE, choose how your other selves can reach you. Skip the choice or use /local for in-game messages only. /hangup ends this exchange and /lobby pauses play. Both keep existing bookings. Check /calls for status.'],
+  ['08   Stay connected','In a ChatGPT text chat with scheduling, use /connect or /once to allow at most one surprise notification in seven days. A contact needs a reason to reach out. Permission never renews automatically. For a planned call, confirm the time and time zone with /book. Only one task can be active per game. Check for platform confirmation.'],
+  ['09   Answer a call','Calls arrive as messages. Use the original chat when possible. Reply directly to a clear incoming message or use /answer. If a new chat opens, return to your game or send the latest private save PNG first. Loading a save never schedules a task.'],
+  ['10   Disconnect','Use /disconnect to stop all outreach in this game and keep progress, or /disconnect 2 for contact 2 alone. /exit pauses outreach and ends play. Both try to cancel matching tasks. If cancellation is unconfirmed, check Scheduled in ChatGPT and cancel there. Use /reconnect or /reconnect 2 to resume. Notifications need fresh permission.'],
+  ['11   Two separate updates','Use /arcade-check then /arcade-upgrade for the lobby. In OTHERLINE use /check then /upgrade for the game. If a check fails you can keep playing.']
 ] : [
   ['01　开机','把卡带原图发到新对话。没出现文字大厅就补一句「开机」。发 /文字 重显菜单，发 /配置 查看模型建议。'],
   ['02　选游戏',`输入斜杠和三位游戏编号，中间不加空格。发 ${command} 即可启动当前游戏。若 AI 读不到完整版，回到本页点「获取游戏主票」，把主票原图发回原对话。`],
   ['03　在同一对话里玩','像平常一样回复。单独发 /大厅 暂停，发 /继续游戏 返回原局。网页读不到你的对话，也不保存游戏进度。'],
   ['04　存档和续玩','在《异时来电》里发 /存档。换对话时，单独发私人存档原图就能续玩。长局的图里可能只装了进度和读档器，由读档器加载同版规则。加载失败时，在刚发存档图的新对话里补发同版主票。也可以发 /导出 备份，读档时把完整 JSON 和同版主票原图放在同一条消息里发送。存档未加密，请勿转发。想寄故事给朋友，用 /分享。'],
   ['05　收到分享卡','直接把分享卡原图发给 AI，来信会自动打开。先加载完整版，首屏显示游戏正文里的电台名。加载失败才进轻量版。/1 读信，/5 开新局。/4 看短片始终显示，轻量版或缺少 MP4 工具时标注不可用。看不了短片时，已加载的完整版仍可用。/大厅 暂停，/继续游戏 返回。如果无法识别，请朋友重发原图。'],
-  ['06　挂断后还会来电吗？','《异时来电》里，每个自己都有各自的打算。第一次 /挂断 可选联系范围。默认 /仅局内，没选也只在游戏里留消息。/挂断 结束这次聊天，/大厅 只暂停，两者都保留已经约好的回电。用 /来电 查看状态。'],
-  ['07　保持连接','在支持定时任务的 ChatGPT 文字对话里发 /保持连接 或 /允许一次。授权七天内最多一次意外通知。只有对方有事想告诉你时才会联系，不自动续期。约定回电另发 /约好 确认时间和时区。同一局同时只安排一个任务，平台确认后才算约好。'],
-  ['08　怎样接听','来电是消息提示。优先在原对话接听，收到明确的来电可以直接回复，或发 /接听。如果通知打开新对话，回原局，或先发最新私人存档原图。读档不会自动创建任务。'],
-  ['09　切断连接','发 /切断连接 停止本局主动联系，保留进度。只停一人发 /切断连接 2。发 /退出 会暂停联系并退出游戏。两种操作都会尝试取消对应的任务，若未确认，请在 ChatGPT 的 Scheduled（定时任务）里检查并取消。发 /重新连接 或 /重新连接 2 恢复后，通知需重新授权。'],
-  ['10　两套更新分开确认','发 /检查大厅更新 后用 /升级大厅 更新启动器。游戏内发 /检查更新 后用 /确认升级 更新游戏。检查失败也能继续玩。']
+  ['06　为什么另一个我会变？','你们有共同的过去。分岔后，每个自己只知道亲身经历和收到的传话。各自的经历会慢慢改变他们的判断和说话方式。发 /回顾 2，看看哪些事影响了 2 号联系人的选择。'],
+  ['07　挂断后还会来电吗？','在《异时来电》里，第一次 /挂断 可选联系范围。默认 /仅局内，没选也只在游戏里留消息。/挂断 结束这次聊天，/大厅 只暂停，两者都保留已经约好的回电。用 /来电 查看状态。'],
+  ['08　保持连接','在支持定时任务的 ChatGPT 文字对话里发 /保持连接 或 /允许一次。授权七天内最多一次意外通知。只有对方有事想告诉你时才会联系，不自动续期。约定回电另发 /约好 确认时间和时区。同一局同时只安排一个任务，平台确认后才算约好。'],
+  ['09　怎样接听','来电是消息提示。优先在原对话接听，收到明确的来电可以直接回复，或发 /接听。如果通知打开新对话，回原局，或先发最新私人存档原图。读档不会自动创建任务。'],
+  ['10　切断连接','发 /切断连接 停止本局主动联系，保留进度。只停一人发 /切断连接 2。发 /退出 会暂停联系并退出游戏。两种操作都会尝试取消对应的任务，若未确认，请在 ChatGPT 的 Scheduled（定时任务）里检查并取消。发 /重新连接 或 /重新连接 2 恢复后，通知需重新授权。'],
+  ['11　两套更新分开确认','发 /检查大厅更新 后用 /升级大厅 更新启动器。游戏内发 /检查更新 后用 /确认升级 更新游戏。检查失败也能继续玩。']
 ]
 function lobby(g) {
   const t=g[lang]
@@ -113,7 +115,7 @@ const onUnavailable = () => {
 }
 const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)')
 if(!motion || motion.matches) onUnavailable()
-else import('./boot.mjs?v=0.2.15').then(({startBoot})=>{
+else import('./boot.mjs?v=0.2.16').then(({startBoot})=>{
   const showReplay=()=>visible('replay',true)
   function play(manual) {
     visible('replay',false)

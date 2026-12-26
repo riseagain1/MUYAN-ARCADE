@@ -110,6 +110,22 @@ for (const lang of ['zh','en']) {
       assert(text.includes(token),name+' '+token)
   }
  })
+ test(lang+' checks character rules in order and keeps recaps inside the game',async()=>{
+  const zh=lang==='zh'
+  const [choices,identity,calls]=zh?['分岔','人格演化','连接']:['CHOICES','IDENTITY','CONNECTIONS']
+  const headings=[choices,identity,calls]
+  const route=pass.split('\n').find(line=>line.includes(shelf+'latest.txt'))
+  assert(route.includes(headings.join(zh?'、':', ')))
+  assert(l.sections.join('\n').includes(headings.join('\n')))
+  const recap=zh?'/回顾':'/recap'
+  assert(!pass.includes(recap))
+  for(const path of ['index.html','app.mjs','README.md']) assert(file(path).includes(recap+' 2'),path)
+  // Matching copies of a newer edition still need the complete ordered headings.
+  for(const replacement of [[choices,calls],[identity,choices,calls]]) {
+   const broken=sample.replace(game.known,'99.1').replace(headings.join('\n'),replacement.join('\n'))
+   await assert.rejects(readGame(mockGame,lang,p=>p.endsWith('/version.txt')?'OTHERLINE 99.1':broken))
+  }
+ })
  test(lang+' paused games can stop outreach and the launcher never schedules notifications',()=>{
   const zh=lang==='zh', [boot,commands]=pass.split('\n---\n')
   const stop=commands.split('\n').find(line=>line.includes(zh?'/切断连接':'/disconnect'))
@@ -262,7 +278,7 @@ for(const lang of ['zh','en']) {
   })
   test(lang+' offers an upgrade from every earlier pass, including the embedded video pass',async()=>{
     assert.equal(compare('0.2.10','0.2.9'),1)
-    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5','0.2.6','0.2.7','0.2.8','0.2.9','0.2.10','0.2.11','0.2.12','0.2.13','0.2.14'])
+    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5','0.2.6','0.2.7','0.2.8','0.2.9','0.2.10','0.2.11','0.2.12','0.2.13','0.2.14','0.2.15'])
       assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
   })
 }

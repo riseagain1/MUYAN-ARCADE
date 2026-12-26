@@ -2,7 +2,7 @@
 
 **Your AI is the console.**　·　Muyan Labs
 
-[打开网页大厅](https://riseagain1.github.io/MUYAN-ARCADE/)　·　[保存中文卡带原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.2.15)　·　[开机动画 · 9 秒](https://riseagain1.github.io/MUYAN-ARCADE/inline/)　·　[English](#english)
+[打开网页大厅](https://riseagain1.github.io/MUYAN-ARCADE/)　·　[保存中文卡带原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.2.16)　·　[开机动画 · 9 秒](https://riseagain1.github.io/MUYAN-ARCADE/inline/)　·　[English](#english)
 
 [![001 · 异时来电 OTHERLINE](assets/otherline.svg)](https://riseagain1.github.io/MUYAN-ARCADE/)
 
@@ -27,9 +27,15 @@
 | 检查大厅更新、确认升级 | `/检查大厅更新`、`/升级大厅` |
 | 检查游戏更新、确认升级 | `/检查更新`、`/确认升级` |
 
+### 为什么另一个我会变？
+
+同样问「要不要再试一次？」，一个你可能先算代价，另一个会问「这次谁陪你去？」你们有共同的过去。分岔后，各自的选择和经历会逐渐改变判断和说话方式。你只告诉 2 号联系人的事，其他人不会自动知道。
+
+发 `/回顾 2`，看看哪些事影响了 2 号联系人的选择。把 2 换成想回顾的联系人编号即可。升级游戏不会替旧局编造经历，也不会开启通知。
+
 ### 挂断以后，还会收到消息吗？
 
-每个时间线的自己都有独立的打算，只记得自己经历过或你传给他的事。第一次 `/挂断` 时，你可以决定他们怎样联系你。**默认仅局内。跳过选择也不会开启系统通知。** `/挂断` 结束这次聊天，`/大厅` 只暂停游戏，已确认的回电照常保留。
+第一次 `/挂断` 时，你可以决定他们怎样联系你。**默认仅局内。跳过选择也不会开启系统通知。** `/挂断` 结束这次聊天，`/大厅` 只暂停游戏，已确认的回电照常保留。
 
 | 想做什么 | 在《异时来电》里发 |
 | --- | --- |
@@ -57,7 +63,7 @@
 
 ## English
 
-[Web lobby](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en) · [English pass PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.2.15) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Which AI?](https://riseagain1.github.io/otherline/update/en/models.html)
+[Web lobby](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en) · [English pass PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.2.16) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Which AI?](https://riseagain1.github.io/otherline/update/en/models.html)
 
 Send the original pass PNG in a new AI chat. If no lobby appears, say “Start”. Send `/` followed by the three-digit game number, including leading zeros. For **001 OTHERLINE**, send `/001`. If the AI can’t load the game, send the [original game ticket](https://riseagain1.github.io/otherline/#play-en). Once a future you texts, reply in your own words.
 
@@ -67,9 +73,15 @@ To upgrade an older pass in the same chat, send `/arcade-check` and then `/arcad
 
 **Got a story card?** Send the original image to your AI to open the letter automatically. The reader checks the full edition first and uses Lite only if loading fails. Use `/1` to read, `/4` to watch a short film if available or `/5` to start your story. Use `/lobby` to pause and `/return` to resume.
 
+### Why do my other selves change?
+
+Ask “Should I try again?” One version of you might work out the cost. Another might ask “Who’s going with you this time?” You share a past. Once your paths diverge, each self’s choices and experiences can gradually change their judgment and the way they speak. Other contacts won’t automatically know what you tell contact 2.
+
+Try `/recap 2` to see what shaped contact 2’s decisions. Replace 2 with any contact number. Upgrading the game won’t invent a backstory or enable notifications.
+
 ### Who can reach you after a call?
 
-Each self has independent plans and learns only from their own experience or relays. At your first `/hangup`, choose how they can reach you. **The default is in-game only. Skipping this choice grants no permission.** Both `/hangup` and `/lobby` preserve existing bookings.
+At your first `/hangup`, choose how your other selves can reach you. **The default is in-game only. Skipping this choice grants no permission.** Both `/hangup` and `/lobby` preserve existing bookings.
 
 | What you want | Send in OTHERLINE |
 | --- | --- |
