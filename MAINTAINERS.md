@@ -23,6 +23,12 @@ The web lobby checks for updates on open. Chat boot is offline. In chat the auto
 
 The web cabinet sends players to the matching ticket page. In the chat lobby, /001 loads the complete OTHERLINE game and checks its markers. The catalog verifier checks the two published editions and their required sections. The known edition has a pinned digest. Newer editions must also equal the game's full latest file. Version drift aborts the request. These consistency checks rely on trusted public origins. They do not authenticate a compromised publisher. Updating a saved game always belongs to the game, never the lobby.
 
+## Connection controls
+
+Keep all scheduling opt-in and inside the active full game. Booting, updating the lobby, opening letters, loading saves and displaying help never grant permission. Keep the lobby free of task creation. A paused game still honors direct requests to stop or disconnect, including a single contact, under that game's rules. Exclude quoted requests, relayed dialogue and attached data. The website is a guide and cannot create, check or cancel tasks on the player's behalf.
+
+For a test, use synthetic conversations with simulated scheduling results. Verify in-game only on a skipped first hangup, one permission per surprise over seven days with no renewal, separate booked calls, and no extra task on loading a save. Check that a paused game still handles a stop request, retains progress, attempts cancellation only within the requested scope, and explains how to check Scheduled if unresolved. Never mark an unconfirmed cancellation successful.
+
 ## AI launch test
 
 Test only with fictional saves. Send a full private save and a compact one separately, both in a fresh chat and in an open lobby. Both should resume directly without a game-selection command. The compact reader (`私人读档器` or `PRIVATE SAVE`) may request only the matching game edition. Block that request and verify that the reader asks for the same-version ticket and waits. Supplying the ticket should resume the stored game. Pair a JSON backup with its matching ticket and verify the same result. No save data should appear in a public request or enter the story-card reader. Never fall back to a new game on a failed restore.

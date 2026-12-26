@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.2.15　2026-12-26
+
+**谁还能联系你？**　《异时来电》v20.0 中，每个自己都有独立的打算。默认只在游戏内留言。首次挂断可选 `/保持连接`，七天内最多一次意外通知，或用 `/约好` 确认一次回电。即使暂停在大厅，也可发 `/切断连接` 停止本局联系，保留进度。取消未确认时，请检查平台定时任务。
+
+**Who can reach you?**　Each self in OTHERLINE v20.0 has independent plans. Messages stay in-game by default. Use `/connect` for up to one surprise notification in seven days, or `/book` for one agreed call. Even while paused in the lobby, use `/disconnect` to stop outreach without losing progress. Check Scheduled if cancellation is unconfirmed.
+
+[中文卡带](assets/pass-zh.png?v=0.2.15) · [English pass](assets/pass-en.png?v=0.2.15) · [Manifest](releases/0.2.15/manifest.json)
+
 ## v0.2.14　2026-12-26
 
 **发存档原图直接续玩**　《异时来电》v19.15 的私人存档图会跳过大厅。长局图片可只带进度和读档器。加载同版规则失败时，补发同版主票。使用 JSON 备份时，把 JSON 和同版主票一起发。

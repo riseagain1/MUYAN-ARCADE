@@ -2,7 +2,7 @@
 
 **Your AI is the console.**　·　Muyan Labs
 
-[打开网页大厅](https://riseagain1.github.io/MUYAN-ARCADE/)　·　[保存中文卡带原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.2.14)　·　[开机动画 · 9 秒](https://riseagain1.github.io/MUYAN-ARCADE/inline/)　·　[English](#english)
+[打开网页大厅](https://riseagain1.github.io/MUYAN-ARCADE/)　·　[保存中文卡带原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.2.15)　·　[开机动画 · 9 秒](https://riseagain1.github.io/MUYAN-ARCADE/inline/)　·　[English](#english)
 
 [![001 · 异时来电 OTHERLINE](assets/otherline.svg)](https://riseagain1.github.io/MUYAN-ARCADE/)
 
@@ -27,6 +27,25 @@
 | 检查大厅更新、确认升级 | `/检查大厅更新`、`/升级大厅` |
 | 检查游戏更新、确认升级 | `/检查更新`、`/确认升级` |
 
+### 挂断以后，还会收到消息吗？
+
+每个时间线的自己都有独立的打算，只记得自己经历过或你传给他的事。第一次 `/挂断` 时，你可以决定他们怎样联系你。**默认仅局内。跳过选择也不会开启系统通知。** `/挂断` 结束这次聊天，`/大厅` 只暂停游戏，已确认的回电照常保留。
+
+| 想做什么 | 在《异时来电》里发 |
+| --- | --- |
+| 查看连接、约定和任务状态 | `/来电` |
+| 允许一次意外来电 | `/保持连接` 或 `/允许一次`。未来七天内，有人有事找你才会通知，最多一次，不自动续期 |
+| 按约定的时间回电 | 聊妥后发 `/约好`，确认日期、时间和时区。这次回电单独授权 |
+| 接听 | 原对话收到明确来电时直接回复，或发 `/接听`。不回复也不会催 |
+| 只在游戏里收消息 | `/仅局内`，关闭本局系统提醒 |
+| 停止一人联系 | `/切断连接 2`，将 2 换成联系人编号。用 `/重新连接 2` 恢复 |
+| 停止全局联系 | `/切断连接` 或直接说“以后别联系我了”。保留进度，发 `/重新连接` 恢复。通知需重新授权 |
+| 退出游戏，暂停联系 | `/退出` |
+
+**现实通知需要支持定时任务的 ChatGPT 文字对话。** 同一局同时只安排一个任务。确认创建后才算约好。通知以消息形式出现，可能延迟。若打开新对话，可回原局，或先发最新的私人存档原图。读档不会自动重建任务。
+
+**想彻底停下来？** `/切断连接` 即使暂停在大厅也可发送。切断、退出或改为仅局内时，游戏会尝试取消对应任务。取消未确认时，请在 ChatGPT 的 Scheduled（定时任务）里检查并取消对应的《异时来电》任务。网页大厅无法替你操作账号。
+
 ### 换个对话接着玩
 
 在《异时来电》里发 `/存档`，保存私人 PNG 原图。换到新对话，**单独发这张图**就能续玩，无需再发卡带或 `/001`。
@@ -38,7 +57,7 @@
 
 ## English
 
-[Web lobby](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en) · [English pass PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.2.14) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Which AI?](https://riseagain1.github.io/otherline/update/en/models.html)
+[Web lobby](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en) · [English pass PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.2.15) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Which AI?](https://riseagain1.github.io/otherline/update/en/models.html)
 
 Send the original pass PNG in a new AI chat. If no lobby appears, say “Start”. Send `/` followed by the three-digit game number, including leading zeros. For **001 OTHERLINE**, send `/001`. If the AI can’t load the game, send the [original game ticket](https://riseagain1.github.io/otherline/#play-en). Once a future you texts, reply in your own words.
 
@@ -47,6 +66,25 @@ The web lobby plays a skippable intro on first visit when supported. The text lo
 To upgrade an older pass in the same chat, send `/arcade-check` and then `/arcade-upgrade`. For a new chat use the latest pass above.
 
 **Got a story card?** Send the original image to your AI to open the letter automatically. The reader checks the full edition first and uses Lite only if loading fails. Use `/1` to read, `/4` to watch a short film if available or `/5` to start your story. Use `/lobby` to pause and `/return` to resume.
+
+### Who can reach you after a call?
+
+Each self has independent plans and learns only from their own experience or relays. At your first `/hangup`, choose how they can reach you. **The default is in-game only. Skipping this choice grants no permission.** Both `/hangup` and `/lobby` preserve existing bookings.
+
+| What you want | Send in OTHERLINE |
+| --- | --- |
+| Check connections and bookings | `/calls` |
+| Allow a surprise | Use `/connect` or `/once` to allow at most one unexpected notification over the next seven days, only if a contact has a reason to reach out. It never renews automatically |
+| Book a call | Use `/book` to confirm the date, time and time zone for one agreed call |
+| Answer | Reply directly to a clear incoming message in the original chat, or send `/answer`. No repeat prompts if you miss it |
+| Keep messages in-game | `/local` turns off external reminders for this game |
+| Disconnect one contact | `/disconnect 2` for contact 2. Use `/reconnect 2` to restore contact |
+| Stop all outreach | `/disconnect` or say “Don’t contact me again.” Progress stays intact. Use `/reconnect` to restore contact. Notifications need fresh permission |
+| Leave the game and pause outreach | `/exit` |
+
+**External notices require scheduling in ChatGPT text chat.** Only one task can be active per game. Look for platform confirmation. Calls arrive as messages and can be delayed. If a new chat opens, return to the original game or send your latest private save PNG first. Loading a save never schedules a task.
+
+**To stop contact**, you can also send `/disconnect` while paused in the lobby. Disconnecting, exiting or switching to in-game only attempts to cancel the matching tasks. If cancellation is unconfirmed, check Scheduled in ChatGPT and cancel the matching OTHERLINE task there. The website cannot manage your account.
 
 ### Resume in a new chat
 

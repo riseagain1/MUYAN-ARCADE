@@ -187,6 +187,11 @@ def run(page, origin, fixture, output):
         expect(ui('guide')).to_contain_text('/5')
         expect(ui('guide')).to_contain_text('/配置' if language == 'zh' else '/models')
         expect(ui('guide')).to_contain_text('文字大厅' if language == 'zh' else 'text lobby')
+        call_controls = (['/保持连接', '/允许一次', '/约好', '/接听', '/仅局内', '/来电', '/挂断', '/退出', '/切断连接 2', '/重新连接 2']
+                         if language == 'zh' else
+                         ['/connect', '/once', '/book', '/answer', '/local', '/calls', '/hangup', '/exit', '/disconnect 2', '/reconnect 2'])
+        for command in [*call_controls, 'Scheduled']:
+            expect(ui('guide')).to_contain_text(command)
         page.keyboard.press('Escape')
         expect(ui('guide')).not_to_be_visible()
         ui('pass').click()

@@ -110,6 +110,26 @@ for (const lang of ['zh','en']) {
       assert(text.includes(token),name+' '+token)
   }
  })
+ test(lang+' paused games can stop outreach and the launcher never schedules notifications',()=>{
+  const zh=lang==='zh', [boot,commands]=pass.split('\n---\n')
+  const stop=commands.split('\n').find(line=>line.includes(zh?'/切断连接':'/disconnect'))
+  const required=zh
+    ? ['即使暂停','/仅局内','/退出','本人明确停联要求','只撤对应任务','未核实请查Scheduled','大厅禁建任务']
+    : ['Even paused','/local','/exit','direct stop requests','Cancel matching tasks only','Unsure? Check Scheduled','Never schedule here']
+  for(const word of required) assert(stop?.includes(word),word)
+  assert.doesNotMatch(boot,/\/(?:切断连接|disconnect|来电|calls|约好|book)\s/)
+  assert.doesNotMatch(pass,/\/(?:保持连接|允许一次|约好|connect\b|once\b|book\b)/)
+  const marker=zh?'连接':'CONNECTIONS'
+  assert(l.sections.includes(marker))
+  assert(commands.split('\n').find(line=>line.includes(shelf+'latest.txt')).includes(marker))
+  const tokens=zh
+    ? ['/挂断','/来电','/保持连接','/允许一次','/约好','/接听','/仅局内','/切断连接 2','/重新连接 2','/退出','七天','最多一次','不自动续期','取消','Scheduled']
+    : ['/hangup','/calls','/connect','/once','/book','/answer','/local','/disconnect 2','/reconnect 2','/exit','seven days','at most one','never renews','cancel','Scheduled']
+  for(const path of ['index.html','app.mjs','README.md']) {
+   const help=file(path)
+   for(const token of tokens) assert(help.includes(token),path+' '+token)
+  }
+ })
  test(lang+' letters open automatically, with a hidden manual recovery command',()=>{
   const zh=lang==='zh', cmd=zh?'/拆信':'/letter'
   const marker='【Muyan Arcade · 001 · '+(zh?'来信':'LETTER')+'】'
@@ -242,7 +262,7 @@ for(const lang of ['zh','en']) {
   })
   test(lang+' offers an upgrade from every earlier pass, including the embedded video pass',async()=>{
     assert.equal(compare('0.2.10','0.2.9'),1)
-    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5','0.2.6','0.2.7','0.2.8','0.2.9','0.2.10','0.2.11','0.2.12','0.2.13'])
+    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5','0.2.6','0.2.7','0.2.8','0.2.9','0.2.10','0.2.11','0.2.12','0.2.13','0.2.14'])
       assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
   })
 }
