@@ -1,5 +1,11 @@
 # MUYAN ARCADE · Release notes
 
+## v0.3.1　2026-12-26
+
+启动卡支持《异时来电》v22.1，旧存档与分享卡继续可用。文字大厅仍可离线打开。`/001` 加载公开规则时可匿名计数，读取或校验失败会自动切回 GitHub。网页匿名统计大厅访问、下载点击和手动检查更新，尊重 DNT 与 GPC。统计不记录聊天、存档、IP 或玩家标识。
+
+The launcher supports OTHERLINE v22.1 and earlier saves and story cards. The text lobby still opens offline. Public rule requests from `/001` can be counted anonymously. If retrieval or verification fails, the launcher retries via GitHub. The website counts lobby visits, download clicks and manual update checks unless DNT or GPC is enabled. Counts exclude chats, saves, IP addresses and player IDs.
+
 ## v0.3.0　2026-12-26
 
 **一张启动卡进游戏**　把[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)发到能联网的新对话，发 `/001` 自动加载最新版《异时来电》。v22.0 私人存档图只带进度和读档器，换对话时单独发存档原图。若规则加载失败，保留进度，联网后补发启动卡重试。用备份续玩时，把完整 JSON 和启动卡原图放在同一条消息里发送。

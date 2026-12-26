@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101c23">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://muyan-play.mrdoom.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Muyan Arcade · Your AI is the console.</title>
 <meta name="description" content="Muyan Labs 的 AI 游戏厅。带上启动卡，在你的 AI 里玩《异时来电》。Play OTHERLINE with your own AI.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="arcade.css?v=0.3.0">
-<link rel="stylesheet" href="boot.css?v=0.3.0">
-<script type="module" src="app.mjs?v=0.3.0"></script>
+<link rel="stylesheet" href="arcade.css?v=0.3.1">
+<link rel="stylesheet" href="boot.css?v=0.3.1">
+<script type="module" src="app.mjs?v=0.3.1"></script>
 </head>
 <body class="no-app">
 <header>
@@ -26,7 +26,7 @@
   <div class="kicker">MUYAN LABS　/　001</div>
   <h1>异时来电 · OTHERLINE</h1>
   <p>明年的你发来一条消息。你会回什么？</p>
-  <p>把<a href="assets/pass-zh.png?v=0.3.0" download>中文启动卡原图</a>发到能联网、读二维码的新对话。在文字大厅发 <b>/001</b>，自动加载最新版。没看到大厅就补一句「开机」。若加载失败，联网后重发 <b>/001</b>。</p>
+  <p>把<a href="assets/pass-zh.png?v=0.3.1" download>中文启动卡原图</a>发到能联网、读二维码的新对话。在文字大厅发 <b>/001</b>，自动加载最新版。没看到大厅就补一句「开机」。若加载失败，联网后重发 <b>/001</b>。</p>
   <details><summary>换个对话继续玩</summary>
    <div id="save-zh">
     <p>在游戏里发 <b>/存档</b>。在新对话里单独发私人存档原图。旧存档原图也照常发。私档未加密，请勿转发。</p>
@@ -44,7 +44,7 @@
   <details><summary>为什么另一个我会变？</summary><p>你们有共同的过去。分岔后，每个自己只知道亲身经历和收到的传话。各自的经历会慢慢改变他们的判断和说话方式。发 /回顾 2，看看哪些事影响了 2 号联系人的选择。</p></details>
   <details><summary>来电与连接设置</summary><p><strong>挂断后还会来电吗？</strong>　在《异时来电》里，第一次 /挂断 可选联系范围。默认 /仅局内，没选也只在游戏里留消息。/挂断 结束这次聊天，/大厅 只暂停，两者都保留已经约好的回电。用 /来电 查看状态。</p><p><strong>保持连接</strong>　在支持定时任务的 ChatGPT 文字对话里发 /保持连接 或 /允许一次。授权七天内最多一次意外通知。只有对方有事想告诉你时才会联系，不自动续期。约定回电另发 /约好 确认时间和时区。同一局同时只安排一个任务，平台确认后才算约好。</p><p><strong>怎样接听</strong>　来电是消息提示。优先在原对话接听，收到明确的来电可以直接回复，或发 /接听。如果通知打开新对话，回原局，或先发最新私人存档原图。读档不会自动创建任务。</p><p><strong>切断连接</strong>　发 /切断连接 停止本局主动联系，保留进度。只停一人发 /切断连接 2。发 /退出 会暂停联系并退出游戏。两种操作都会尝试取消对应的任务，若未确认，请在 ChatGPT 的 Scheduled（定时任务）里检查并取消。发 /重新连接 或 /重新连接 2 恢复后，通知需重新授权。</p></details>
   <p><a id="models-zh" href="https://riseagain1.github.io/otherline/update/models.html" target="_blank" rel="noopener noreferrer">选哪个模型？↗</a> <span id="tip-zh">推荐 GPT-6.2（如有档位选 High），免费可试 GPT-6 Luna。请选择能联网、读二维码的对话。</span></p>
-  <p lang="en">Send the <a href="assets/pass-en.png?v=0.3.0" download>English launcher PNG</a> in a new AI chat that can read QR codes and access the web. Reply <b>/001</b> in the text lobby to load the latest game automatically. If you see no lobby, say “Start”. If loading fails, go online and retry <b>/001</b>.</p>
+  <p lang="en">Send the <a href="assets/pass-en.png?v=0.3.1" download>English launcher PNG</a> in a new AI chat that can read QR codes and access the web. Reply <b>/001</b> in the text lobby to load the latest game automatically. If you see no lobby, say “Start”. If loading fails, go online and retry <b>/001</b>.</p>
   <details lang="en"><summary>Resume in a new chat</summary>
    <div id="save-en">
     <p>Use <b>/save</b> in the game. Send just the original private PNG in a new chat. Older save images still work this way. Saves are unencrypted. Keep them private.</p>
@@ -98,6 +98,7 @@
   <div class="actions"><button id="check"></button><a id="notes" href="https://github.com/riseagain1/MUYAN-ARCADE/blob/main/CHANGELOG.md" rel="noreferrer" target="_blank"></a></div>
  </div>
  <div id="status" role="status"></div>
+ <p id="privacy"></p>
 </footer>
 <dialog id="modal" aria-labelledby="dialogTitle">
  <div class="dialogTop"><h2 id="dialogTitle"></h2><a id="passLang" hidden></a><button id="close">×</button></div>

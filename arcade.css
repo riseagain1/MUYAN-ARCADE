@@ -68,7 +68,9 @@ p{line-height:1.6}
 .manual a,.chat-link a,#guide a,#intro{color:var(--teal);text-decoration:underline}
 .bottom{padding:20px 0 8px;border-top:1px solid var(--line);gap:12px;flex-wrap:wrap;letter-spacing:0;font-size:14px}
 .bottom span{color:var(--teal)}
-#status{min-height:50px;color:#415456;font:14px/1.5 Arial,sans-serif;letter-spacing:0}
+#status,#privacy{color:#415456;font:14px/1.5 Arial,sans-serif;letter-spacing:0}
+#status{min-height:30px}
+#privacy{margin:0 0 24px}
 .actions button,.actions a{font:700 14px Arial,sans-serif;text-decoration:underline}
 #intro{font-size:14px;display:inline-flex;align-items:center;gap:8px;min-height:36px}
 #intro::before{content:"";width:0;height:0;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor;border-style:solid}

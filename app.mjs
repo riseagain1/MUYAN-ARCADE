@@ -1,5 +1,5 @@
-import edition from './edition.mjs?v=0.3.0'
-import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog, gameCommand} from './core.mjs?v=0.3.0'
+import edition from './edition.mjs?v=0.3.1'
+import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog, gameCommand} from './core.mjs?v=0.3.1'
 
 const $ = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
@@ -12,6 +12,7 @@ const games = validateCatalog(edition.games)
 let offered = ''
 document.documentElement.lang=tr('zh-Hans','en')
 const labels={
+  privacy:['匿名统计大厅访问、下载点击、手动检查更新和游戏资源请求次数。统计不记录聊天、存档、IP 或玩家标识。网页尊重 DNT 和 GPC。','Anonymous counts cover lobby visits, download clicks, manual update checks and game resource requests. No chats, saves, IP addresses or player IDs in the counts. This page respects DNT and GPC.'],
   lang:['EN','中文'], heading:['游戏大厅','Game lobby'], help:['玩法','Help'],
   chooseLabel:['获取启动卡原图','Get launcher PNG'], question:['在 AI 对话里玩','Play in your AI chat'],
   intro:['播放竖屏开机动画 · 9 秒','Watch the portrait intro · 9s'], replayLabel:['重播动画','Replay intro'],
@@ -138,7 +139,7 @@ const onUnavailable = () => {
 }
 const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)')
 if(!motion || motion.matches) onUnavailable()
-else import('./boot.mjs?v=0.3.0').then(({startBoot})=>{
+else import('./boot.mjs?v=0.3.1').then(({startBoot})=>{
   const showReplay=()=>visible('replay',true)
   function play(manual) {
     visible('replay',false)
@@ -194,3 +195,20 @@ $('upgrade').onclick=async()=>{
   }
 }
 check()
+
+// Fixed public paths only. Never await a counter to open, download or check for updates.
+async function count(path) {
+  try {
+    if (navigator.globalPrivacyControl === true ||
+        [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(v => v === '1' || v === 'yes')) return
+    await fetch('https://muyan-play.mrdoom.chatgpt.site/' + path + '/' + lang, {
+      method:'GET', mode:'no-cors', credentials:'omit', referrerPolicy:'no-referrer',
+      redirect:'error', cache:'no-store', keepalive:true
+    })
+  } catch {
+    // Offline or blocked requests have no effect on the lobby.
+  }
+}
+$('getPass').addEventListener('click', event => { if (event.isTrusted) void count('web/pass') })
+$('check').addEventListener('click', event => { if (event.isTrusted) void count('arcade/update') })
+void count('web/arcade')

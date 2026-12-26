@@ -2,7 +2,7 @@
 
 **Your AI is the console.**　·　Muyan Labs
 
-[获取中文启动卡](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[直接保存 PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.3.0)　·　[开机动画 · 9 秒](https://riseagain1.github.io/MUYAN-ARCADE/inline/)　·　[English](#english)
+[获取中文启动卡](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[直接保存 PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.3.1)　·　[开机动画 · 9 秒](https://riseagain1.github.io/MUYAN-ARCADE/inline/)　·　[English](#english)
 
 [![001 · 异时来电 OTHERLINE](assets/otherline.svg)](https://riseagain1.github.io/MUYAN-ARCADE/)
 
@@ -15,6 +15,8 @@
 3. 收到「明年的我」发来的消息，直接回一句。如果加载失败，先留在大厅。联网后重发 `/001`。
 
 **网页开机，聊天选游戏**　首次打开网页大厅时，支持动画的浏览器会自动播放片头，可随时跳过。已经有启动卡？直接在聊天里发原图就能打开文字大厅。
+
+**匿名统计**　网页只统计大厅访问、点击下载和手动检查更新的次数，启用 DNT 或 GPC 时跳过。文字大厅开机不联网。发 `/001` 时，AI 会请求对应语言的公开游戏规则，请求可计数。规则无法读取或不完整时自动改从 GitHub 加载。统计只反映请求次数，无法识别玩家或确认开局成功。统计中不保存聊天、存档、IP 或玩家标识。
 
 **还在用旧启动卡？**　在原对话的大厅依次发 `/检查大厅更新` 和 `/升级大厅`。下次开新对话请用上方新版启动卡。
 
@@ -64,13 +66,15 @@
 
 ## English
 
-[Get the English launcher](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Save PNG directly](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.3.0) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Which AI?](https://riseagain1.github.io/otherline/update/en/models.html)
+[Get the English launcher](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Save PNG directly](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.3.1) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Which AI?](https://riseagain1.github.io/otherline/update/en/models.html)
 
 1. Send the **original launcher PNG** in a new AI chat that can read QR codes and access the web. If no lobby appears, say “Start”.
 2. Send `/001` on its own to load the latest OTHERLINE automatically. Keep both zeros. If loading fails, stay in the lobby and retry `/001` when the chat can get online.
 3. When your future self texts, reply in your own words. Use `/lobby` to pause and `/return` to resume.
 
 The web lobby plays a skippable intro on first visit when supported. The text lobby opens directly from the PNG in chat. Use `/text` for the menu or `/models` for tips.
+
+**Anonymous counts** cover web lobby visits, download clicks and manual update checks. DNT or GPC turns off these web counts. Opening the text lobby in chat stays offline. When you send `/001`, the AI requests public game rules in your language. That request can be counted. If the rules are unavailable or incomplete, the launcher retries on GitHub. Request counts cannot identify individual players or confirm successful starts. They contain no chats, saves, IP addresses or player IDs.
 
 To update an older launcher in the same chat, send `/arcade-check` and then `/arcade-upgrade`. For a new chat use the latest launcher above. Inside OTHERLINE, use `/check` and then `/upgrade` to update the game separately.
 
