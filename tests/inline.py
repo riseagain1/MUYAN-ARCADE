@@ -79,7 +79,7 @@ def run(browser, origin, mode):
     expect(page.locator('header')).to_contain_text('v' + ARC_RELEASE)
     expect(page.locator('.number')).to_have_text('001')
     expect(page.locator('#game')).to_contain_text('OTHERLINE' if en else '异时来电')
-    expect(page.locator('kbd')).to_have_text('/1')
+    expect(page.locator('kbd')).to_have_text('/001')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     movies = {path for path in requests if path.endswith('.mp4')}
     assert movies <= {'/assets/boot-v1.mp4'}, requests
@@ -99,7 +99,7 @@ def run(browser, origin, mode):
         page.keyboard.press('Escape')
         expect(film).to_be_hidden()
         expect(replay).to_be_enabled()
-        expect(page.locator('kbd')).to_have_text('/1')
+        expect(page.locator('kbd')).to_have_text('/001')
     assert not errors, errors
     page.close()
     print('PASS inline', mode, flush=True)

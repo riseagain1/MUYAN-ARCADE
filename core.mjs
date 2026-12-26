@@ -37,20 +37,46 @@ export async function fetchText(url) {
     return new TextDecoder('utf-8', {fatal:true}).decode(bytes)
   } finally { clearTimeout(timer) }
 }
-export function validateLauncher(text, lang, version) {
+export function gameCommand(number) {
+  requireThat(typeof number==='string' && /^[0-9]{3}$/.test(number) && number!=='000', 'Invalid game number')
+  return '/'+number
+}
+export function validateLauncher(text, lang, version, games) {
   const end = lang === 'zh' ? '【厅规完】' : '【LOBBY END】'
   const lines = text.split('\n')
   requireThat(locales.includes(lang) && semver.test(version))
   requireThat(lines[0] === '【Muyan Arcade ' + version + ' · ' + lang + '】' && lines.at(-1) === end)
-  for(const marker of ['001','OTHERLINE','/1','version.txt','releases/',lang==='zh'?'/检查大厅更新':'/arcade-check', lang==='zh'?'/升级大厅':'/arcade-upgrade']) requireThat(text.includes(marker))
+  for(const marker of ['version.txt','releases/',lang==='zh'?'/检查大厅更新':'/arcade-check', lang==='zh'?'/升级大厅':'/arcade-upgrade']) requireThat(text.includes(marker))
+  // Reader choices below the divider are independent of visible game commands.
+  const [intro,rules] = text.split('\n---\n')
+  const menu = intro.split('**MUYAN ARCADE**')[1]
+  requireThat(rules && menu?.includes('OTHERLINE'))
+  const commands = menu.match(/\/[0-9]+/g) || []
+  requireThat(commands.includes(gameCommand('001')) && new Set(commands).size===commands.length)
+  for(const cmd of commands) requireThat(menu.includes('**'+gameCommand(cmd.slice(1))+'**'))
+  if (games) {
+    requireThat(commands.length===games.length, 'Menu and catalog differ')
+    const entries=menu.split(/(?=^\*\*\d{3}　)/m).slice(1)
+    requireThat(entries.length===games.length, 'Missing game heading')
+    for(const g of games) {
+      const cmd=gameCommand(g.number)
+      const url=g.base+g[lang].folder+'latest.txt'
+      const route=rules.split('\n').find(line=>line.includes(url))
+      const entry=entries.find(block=>block.startsWith('**'+g.number+'　'+g[lang].name))
+      requireThat(entry?.includes('**'+cmd+'**') &&
+        route?.includes(' '+cmd+' '), 'Update '+lang+' lobby for '+g.id)
+    }
+  }
   return text
 }
 export function validateCatalog(games) {
-  requireThat(Array.isArray(games) && games.length && games[0].id==='otherline' && games[0].number==='001')
-  const unique = new Set()
-  for (const [index,g] of games.entries()) {
-    requireThat(/^[a-z0-9-]+$/.test(g.id) && !unique.has(g.id) && g.number === String(index+1).padStart(3,'0'))
-    unique.add(g.id)
+  requireThat(Array.isArray(games) && games.some(g=>g.id==='otherline' && g.number==='001'))
+  const ids = new Set(), commands = new Set()
+  for (const g of games) {
+    const cmd = gameCommand(g.number)
+    requireThat(/^[a-z0-9-]+$/.test(g.id) && !ids.has(g.id) && !commands.has(cmd))
+    ids.add(g.id)
+    commands.add(cmd)
     requireThat(/^[A-Z0-9_-]+$/.test(g.product) && gameVersion.test(g.known))
     requireThat(/^assets\/[\w-]+\.(svg|png|webp)$/.test(g.art))
     requireThat(g.base.startsWith(base) && /^[a-zA-Z0-9_/-]+\/$/.test(g.base.slice(base.length)))

@@ -49,7 +49,7 @@ async function start(manual=false) {
     video.removeAttribute('src')
     video.load()
     $('status').textContent=manual && failed
-      ? tr('暂时无法播放，仍可回原对话发 /1。','Playback unavailable. You can still send /1 in your chat.')
+      ? tr('暂时无法播放，仍可回原对话发 /001。','Playback unavailable. You can still send /001 in your chat.')
       : ''
     busy=false
     replay.disabled=false

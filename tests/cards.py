@@ -11,7 +11,10 @@ for lang in ('zh', 'en'):
         assert image.text['MA_LOBBY'].encode('utf8') == data
         menu, rules = image.text['MA_LOBBY'].split('\n---\n')
         assert all(token not in menu for token in ('/拆信', '/letter', '#receive'))
+        assert '**/001**' in menu and '/1' not in menu
         route = next(line for line in rules.splitlines() if line.startswith('MA1:'))
+        assert '/1' in route and '/5' in route
+        assert ' /001 ' in next(line for line in rules.splitlines() if 'latest.txt' in line)
         assert ('/拆信' if lang == 'zh' else '/letter') in route and '#receive' in route
         assert set(image.text) == {'MA_LOBBY'}, 'Only the lobby may be stored in the PNG'
         assert 'MA_BOOT' not in image.info and b'.mp4' not in data

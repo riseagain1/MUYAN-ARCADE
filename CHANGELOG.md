@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.2.13　2026-12-26
+
+**按游戏编号启动**　大厅里发 `/001` 进入《异时来电》。菜单顺序改变时，游戏的三位编号保持不变。分享卡照常自动打开，读信仍用 `/1`。
+
+**Launch by game number**　Send `/001` in the lobby for OTHERLINE. Each game keeps its three-digit number even when the menu changes. Story cards still open automatically, with `/1` for reading.
+
+[中文卡带](assets/pass-zh.png?v=0.2.13) · [English pass](assets/pass-en.png?v=0.2.13) · [Manifest](releases/0.2.13/manifest.json)
+
 ## v0.2.12　2026-12-26
 
 **卡带用来选游戏**　直接发送卡带原图，看到 001 后发 `/1`。收到朋友的分享卡，直接发原图即可读信。新分享卡可随时暂停并回到这个大厅。

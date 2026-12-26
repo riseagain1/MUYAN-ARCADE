@@ -7,6 +7,7 @@ from base64 import b64encode
 from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
+import json
 import re
 from string import Template
 import subprocess
@@ -18,6 +19,8 @@ import zxingcpp as zx
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / 'assets'
+CATALOG = json.loads((ROOT / 'catalog.json').read_text(encoding='utf8'))
+NUMBER = next(game['number'] for game in CATALOG if game['id'] == 'otherline')
 INK, PAPER, RUBY, TEAL = '#101c23', '#fffcf2', '#ff823c', '#09665e'
 W, H = 2000, 2500
 
@@ -81,7 +84,7 @@ def qr(canvas, message):
 def compose(lang, message, version):
     canvas = shell(version).copy()
     zh = lang == 'zh'
-    label(canvas, '001', 445, 53, 'mono', RUBY, left=356)
+    label(canvas, NUMBER, 445, 53, 'mono', RUBY, left=356)
     label(canvas, 'OTHERLINE' if zh else 'MUYAN LABS', 445, 41, 'mono', PAPER, left=485)
     label(canvas, '异时来电' if zh else 'OTHERLINE', 538, 100,
           'cjk' if zh else 'sans', PAPER, left=354, width=705)
@@ -90,14 +93,14 @@ def compose(lang, message, version):
         label(canvas, 'AI 读取二维码或 PNG 的 MA_LOBBY，读不到也显示下方菜单', 765, 50, 'cjk')
         label(canvas, '开机只回文字大厅，不联网，不附视频、文件或链接。', 824, 46, 'cjk')
         label(canvas, f'MUYAN ARCADE v{version}  ·  /配置 看模型建议', 2012, 55, 'cjk')
-        label(canvas, '001　异时来电　·　发 /1 进入', 2094, 67, 'cjk', TEAL)
+        label(canvas, f'{NUMBER}　异时来电　·　发 /{NUMBER} 进入', 2094, 67, 'cjk', TEAL)
         label(canvas, '/文字 重显大厅　　 ·　　 /检查大厅更新', 2184, 46, 'cjk')
     else:
         label(canvas, 'Send this image to your AI to start', 690, 66, 'sans')
         label(canvas, 'AI: read QR or PNG text MA_LOBBY. If unreadable, use menu below.', 765, 41, 'sans')
         label(canvas, 'Boot offline. Show only text. No media, attachments or links.', 824, 39, 'sans')
         label(canvas, f'MUYAN ARCADE v{version}  ·  /models for tips', 2012, 53, 'sans')
-        label(canvas, '001  OTHERLINE  ·  Send /1 to play', 2094, 61, 'sans', TEAL)
+        label(canvas, f'{NUMBER}  OTHERLINE  ·  Send /{NUMBER} to play', 2094, 61, 'sans', TEAL)
         label(canvas, '/text   Show lobby     ·     /arcade-check', 2184, 39, 'sans')
     label(canvas, 'YOUR AI IS THE CONSOLE.     /     MUYAN LABS',
           2293, 42, 'mono', PAPER, width=1266)

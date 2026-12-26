@@ -128,6 +128,8 @@ def run(page, origin, fixture, output):
         expect(page.locator('a[href*=".txt"], a[href*="?q="]')).to_have_count(0)
         expect(ui('intro')).to_have_attribute('href', 'inline/' + ('?lang=en' if lang == 'en' else ''))
         expect(ui('version')).to_contain_text(ARC_RELEASE)
+        expect(ui('tip')).to_contain_text('/001')
+        expect(ui('tip')).not_to_contain_text('/1')
         expect(ui('models')).to_be_visible()
         expect(ui('models')).to_contain_text('选哪个模型' if lang == 'zh' else 'Which model')
         folder = '' if lang == 'zh' else 'en/'
@@ -168,6 +170,8 @@ def run(page, origin, fixture, output):
         expect(ui('guide')).to_be_visible()
         recovery = '/文字' if language == 'zh' else '/text'
         expect(ui('guide')).to_contain_text(recovery)
+        expect(ui('guide').locator('p').nth(1)).to_contain_text('/001')
+        expect(ui('guide').locator('p').nth(4)).to_contain_text('/1')
         expect(ui('guide')).not_to_contain_text(HIDDEN_COMMANDS)
         expect(ui('guide')).to_contain_text('电台名' if language == 'zh' else 'station name')
         expect(ui('guide')).to_contain_text('已加载的完整版仍可用' if language == 'zh' else 'stays in Full')
@@ -180,7 +184,7 @@ def run(page, origin, fixture, output):
         ui('pass').click()
         expect(ui('getPass')).to_be_visible()
         expect(ui('how')).to_contain_text(recovery)
-        expect(ui('how')).to_contain_text('/1')
+        expect(ui('how')).to_contain_text('/001')
         assert ui('ticket').get_attribute('src') == f'assets/pass-{language}.png?v={ARC_RELEASE}'
         assert ui('getPass').get_attribute('href') == ui('ticket').get_attribute('src')
         expect(ui('chat')).to_have_attribute('href','https://chatgpt.com/')
@@ -324,7 +328,7 @@ def check_modes(browser, origin, output):
                         page.screenshot(path=output/'text-lobby.png', full_page=True)
                 page.locator('#pass').click()
                 expect(page.locator('#how')).to_contain_text('/文字')
-                expect(page.locator('#how')).to_contain_text('/1')
+                expect(page.locator('#how')).to_contain_text('/001')
         assert not errors, (mode, errors)
         page.close()
         print('PASS boot mode', mode)

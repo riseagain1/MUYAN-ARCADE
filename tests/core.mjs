@@ -1,11 +1,11 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {compare, readVersion, validateCatalog, validateLauncher, readGame, verifiedUpdate, sha256} from '../core.mjs'
+import {compare, readVersion, gameCommand, validateCatalog, validateLauncher, readGame, verifiedUpdate, sha256} from '../core.mjs'
 import edition from '../edition.mjs'
 
 const file = name => fs.readFileSync(new URL('../'+name,import.meta.url),'utf8')
-const game = edition.games[0]
+const game = edition.games.find(g=>g.id==='otherline')
 const pub = JSON.parse(file('manifest.json'))
 const {version} = edition
 const old = '0.0.9'
@@ -24,6 +24,16 @@ test('an empty catalog, duplicate game or redirected game URL cannot ship', () =
   assert.throws(()=>validateCatalog([game,{...game,number:'002'}]))
   assert.throws(()=>validateCatalog([{...game, base:'https://example.org/'}]))
   assert.throws(()=>validateCatalog([{...game, base:game.base+'../../elsewhere/'}]))
+})
+test('game numbers remain fixed across reordering and gaps in the catalog',()=>{
+  const two={...game,id:'second',number:'002'}, seven={...game,id:'seventh',number:'007'}
+  const reordered=validateCatalog([seven,game,two])
+  assert.deepEqual(reordered.map(g=>gameCommand(g.number)),['/007','/001','/002'])
+  assert.throws(()=>validateCatalog([game,{...two,number:'001'}]))
+  for(const number of [1,'1','01','000','1000','/01','00a',' 01',null]) {
+    assert.throws(()=>gameCommand(number))
+    assert.throws(()=>validateCatalog([game,{...two,number}]))
+  }
 })
 test('the web shell and assets use the published cache key', () => {
   for(const path of ['index.html','app.mjs']) {
@@ -44,6 +54,30 @@ for (const lang of ['zh','en']) {
  const versionLine=game.product+' '+game.known
  const sample=['【'+l.start+game.known+'】',...l.sections,l.end].join('\n')
  const mockGame = {...game,[lang]:{...l,sha256:await sha256(sample)}}
+ test(lang+' validates launch numbers separately from story choices',()=>{
+  const validate=(s,games=edition.games)=>validateLauncher(s,lang,version,games)
+  const [menu,rules]=pass.split('\n---\n')
+  assert.deepEqual(menu.match(/\/\d+/g),['/001'])
+  assert(rules.includes(lang==='zh'?'缺位或未收录只重显菜单':'short or unknown IDs just redraw'))
+  const route=rules.split('\n').find(line=>line.includes(shelf+'latest.txt'))
+  assert(route.includes(lang==='zh'?'无局单发 /001 取':'Idle lobby /001 loads'))
+  assert.doesNotMatch(route,/\/(?:1\b|异时来电|otherline\s)/i)
+  for(const invalid of ['/1','/01','/002','1','/001** **/001']) {
+    const broken=pass.replace('**/001**','**'+invalid+'**')
+    assert.throws(()=>validate(broken))
+    assert.throws(()=>validateLauncher(broken,lang,version))
+  }
+  assert.throws(()=>validate(pass.replace(route,route.replace('/001','/1'))))
+  const extra={...game,id:'seventh',number:'007',base:'https://riseagain1.github.io/seventh/update/',
+    [lang]:{...l,name:'Seven'}}
+  const secondRoute=route.replace('/001','/007').replace(game.base,extra.base)
+  const expanded=menu+'\n**007　Seven**\n**/007**\n---\n'+rules.replace(route,route+'\n'+secondRoute)
+  assert.equal(validate(expanded,[extra,game]),expanded)
+  assert.throws(()=>validate(expanded))
+  const swapped=expanded.replace('**/001**','**/tmp**').replace('**/007**','**/001**').replace('**/tmp**','**/007**')
+  assert.throws(()=>validate(swapped,[extra,game]))
+  assert.throws(()=>validate(expanded.replace(secondRoute,secondRoute.replace('/007','/001')),[extra,game]))
+ })
  test(lang+' model advice is optional and available from the local pass',()=>{
   const zh=lang==='zh', cmd=zh?'/配置':'/models'
   const [menu,commands]=pass.split('\n---\n')
@@ -94,7 +128,7 @@ for (const lang of ['zh','en']) {
   assert.equal(pass,validateLauncher(pass,lang,version))
   assert.equal(pass,file('releases/'+version+'/'+lang+'.txt'))
   assert.equal(pub.prompts[lang],await sha256(pass))
-  assert(pass.includes('/1') && pass.includes(shelf+'latest.txt'))
+  assert(pass.includes(gameCommand(game.number)) && pass.includes(shelf+'latest.txt'))
   assert(!pass.includes('【'+l.start+game.known+'】'))
   assert(!pass.includes('【SAVE】') && !pass.includes('【私档】'))
   assert.throws(()=>validateLauncher(pass.slice(0,-4),lang,version))
@@ -166,9 +200,9 @@ for(const lang of ['zh','en']) {
     assert(!/https?:|www\.|!\[|<video|<iframe|<img|<script|sandbox:|data:|\.mp4/i.test(startup+menu))
     assert(!/MA_BOOT|boot-v1|\.mp4\b|Base64/.test(pass))
     const models=zh?'/配置':'/models'
-    for(const token of ['001','**/1**',game[lang].name,game[lang].pitch,'v'+edition.version,models,zh?'/检查大厅更新':'/arcade-check']) assert(menu.includes(token),token)
-    assert(menu.indexOf('/1')<menu.indexOf(models))
-    assert(commands.includes(zh?'首次在大厅选 /1':'first lobby /1'))
+    for(const token of ['001','**/001**',game[lang].name,game[lang].pitch,'v'+edition.version,models,zh?'/检查大厅更新':'/arcade-check']) assert(menu.includes(token),token)
+    assert(menu.indexOf('/001')<menu.indexOf(models))
+    assert(commands.includes(zh?'首次在大厅选 /001':'first lobby /001'))
     assert(commands.includes('https://raw.githubusercontent.com/riseagain1/otherline/gh-pages/update/'+game[lang].folder+'latest.txt'))
     const maker=file('tools/pass.py')
     assert(!/MA_BOOT|boot-v1\.mp4|\.add_text\(/.test(maker))
@@ -189,7 +223,7 @@ for(const lang of ['zh','en']) {
   })
   test(lang+' offers an upgrade from every earlier pass, including the embedded video pass',async()=>{
     assert.equal(compare('0.2.10','0.2.9'),1)
-    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5','0.2.6','0.2.7','0.2.8','0.2.9','0.2.10','0.2.11'])
+    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5','0.2.6','0.2.7','0.2.8','0.2.9','0.2.10','0.2.11','0.2.12'])
       assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
   })
 }

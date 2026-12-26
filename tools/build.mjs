@@ -16,9 +16,8 @@ const games = validateCatalog(JSON.parse(read('catalog.json')))
 const manifest = {protocol:1,version,catalog:await sha256(read('catalog.json')),prompts:{},cards:{}}
 const prompts = {}
 for(const lang of locales) {
-  const prompt = validateLauncher(read('launcher/'+lang+'.txt'),lang,version)
-  for(const [index,g] of games.entries()) {
-    requireThat(prompt.includes(g.base+g[lang].folder+'latest.txt') && prompt.includes(g.number) && prompt.includes(g[lang].name) && prompt.includes('/'+(index+1)), 'Update '+lang+' lobby for '+g.id)
+  const prompt = validateLauncher(read('launcher/'+lang+'.txt'),lang,version,games)
+  for(const g of games) {
     requireThat(fs.statSync(g.art).isFile())
   }
   prompts[lang] = prompt
