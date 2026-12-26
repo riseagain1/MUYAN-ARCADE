@@ -203,7 +203,7 @@ async function count(path) {
         [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(v => v === '1' || v === 'yes')) return
     await fetch('https://muyan-play.mrdoom.chatgpt.site/' + path + '/' + lang, {
       method:'GET', mode:'no-cors', credentials:'omit', referrerPolicy:'no-referrer',
-      redirect:'error', cache:'no-store', keepalive:true
+      cache:'no-store', keepalive:true
     })
   } catch {
     // Offline or blocked requests have no effect on the lobby.
