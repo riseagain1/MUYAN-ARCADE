@@ -11,8 +11,7 @@ for lang in ('zh', 'en'):
         assert image.text['MA_LOBBY'].encode('utf8') == data
         assert set(image.text) == {'MA_LOBBY'}, 'Only the lobby may be stored in the PNG'
         assert 'MA_BOOT' not in image.info and b'.mp4' not in data
-        assert b'/inline/' not in data.split(b'\n---\n')[0]
-        assert b'/inline/' in data.split(b'\n---\n')[1]
+        assert all(token.encode() not in data for token in ('/inline/', '/动画', '/intro'))
         assert image.size == (2000, 2500) and image.n_frames == 1
         for w in (image.width,1080,819,800):
             small = image.resize((w, round(w*image.height/image.width)), Image.Resampling.LANCZOS)

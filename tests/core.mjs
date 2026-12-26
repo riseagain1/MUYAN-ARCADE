@@ -154,8 +154,6 @@ for(const lang of ['zh','en']) {
   const pass=edition.prompts[lang]
   const [startup,body]=pass.split('**MUYAN ARCADE**')
   const [menu,commands]=body.split('\n---\n')
-  const intro=zh?'/动画':'/intro'
-  const player='https://riseagain1.github.io/MUYAN-ARCADE/inline/'+(zh?'':'?lang=en')
   test(lang+' boot and return show a text menu before any network or file action',()=>{
     assert.equal(pass.split('**MUYAN ARCADE**').length,2)
     assert.equal(body.split('\n---\n').length,2)
@@ -163,8 +161,9 @@ for(const lang of ['zh','en']) {
       assert(startup.includes(token),token)
     assert(!/https?:|www\.|!\[|<video|<iframe|<img|<script|sandbox:|data:|\.mp4/i.test(startup+menu))
     assert(!/MA_BOOT|boot-v1|\.mp4\b|Base64/.test(pass))
-    for(const token of ['001','/1',game[lang].name,game[lang].pitch,'v'+edition.version,intro]) assert(menu.includes(token),token)
-    assert(menu.indexOf('/1')<menu.indexOf(intro))
+    const letter=zh?'/拆信':'/letter'
+    for(const token of ['001','**/1**',game[lang].name,game[lang].pitch,'v'+edition.version,letter,zh?'/检查大厅更新':'/arcade-check']) assert(menu.includes(token),token)
+    assert(menu.indexOf('/1')<menu.indexOf(letter))
     assert(commands.includes(zh?'首次在大厅选 /1':'first lobby /1'))
     assert(commands.includes('https://raw.githubusercontent.com/riseagain1/otherline/gh-pages/update/'+game[lang].folder+'latest.txt'))
     const maker=file('tools/pass.py')
@@ -174,20 +173,19 @@ for(const lang of ['zh','en']) {
     assert(labels.includes(zh?'只回文字大厅':'Show only text'))
     assert(!/MA_BOOT|attach video|内附的动画|video can return the film/.test(file('app.mjs')+file('README.md')))
   })
-  test(lang+' only the explicit intro command links the web player without an attachment',()=>{
-    const rule=commands.split('\n').find(line=>line.includes(player))
-    assert.equal(pass.split('/inline/').length,2)
-    assert(rule.includes(zh?'仅单发 /动画':'Only /intro alone'))
-    assert(rule.includes(zh?'不附文件':'Never fetch or attach'))
-    assert(rule.includes('/1'))
+  test(lang+' keeps the intro on the website and out of the chat launcher and pass',()=>{
+    assert(!pass.includes('/inline/'))
+    for(const source of [pass,file('tools/pass.py'),file('app.mjs'),file('index.html'),file('README.md')])
+      assert.doesNotMatch(source,/\/(?:动画|intro\b)/i)
+    assert(file('app.mjs').includes('startBoot('))
+    assert(file('index.html').includes('href="inline/"'))
     assert(file('inline/index.html').includes('playsinline muted'))
     assert(file('inline/player.js').includes("video.src='../assets/boot-v1.mp4'"))
-    assert(file('README.md').includes(player))
     assert(file('README.md').includes('/assets/pass-'+lang+'.png?v='+version))
   })
   test(lang+' offers an upgrade from every earlier pass, including the embedded video pass',async()=>{
     assert.equal(compare('0.2.10','0.2.9'),1)
-    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5','0.2.6','0.2.7','0.2.8','0.2.9'])
+    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5','0.2.6','0.2.7','0.2.8','0.2.9','0.2.10'])
       assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
   })
 }

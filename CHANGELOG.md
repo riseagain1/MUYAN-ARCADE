@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.2.11　2026-12-26
+
+**发图进大厅**　将卡带原图发给 AI，看到 001 就发 `/1`。聊天菜单不再提供开机动画指令。网页大厅保留自动播放和跳过。分享卡的 `/4 看短片` 保持不变。
+
+**Send the pass to start**　The chat lobby opens with the game menu. The intro plays on the website, with a skip button. Letter readers keep the separate `/4` film option.
+
+[中文卡带](assets/pass-zh.png?v=0.2.11) · [English pass](assets/pass-en.png?v=0.2.11) · [Manifest](releases/0.2.11/manifest.json)
+
 ## v0.2.10　2026-12-26
 
 **开机先到大厅**　卡带不再携带视频。聊天首屏只显示文字菜单，发 `/1` 就能选游戏。单独发 `/动画` 可在线点播官方开机片，无需下载。旧版遇到视频重试框也能直接选游戏。大厅自动查版移到首次选游戏时，手动查版和确认升级照常。

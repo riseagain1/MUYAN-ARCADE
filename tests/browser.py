@@ -169,6 +169,7 @@ def run(page, origin, fixture, output):
         expect(ui('guide')).to_be_visible()
         recovery = '/文字' if language == 'zh' else '/text'
         expect(ui('guide')).to_contain_text(recovery)
+        expect(ui('guide')).not_to_contain_text(re.compile(r'/(动画|intro\b)', re.I))
         expect(ui('guide')).to_contain_text('/拆信' if language == 'zh' else '/letter')
         expect(ui('guide')).to_contain_text('电台名' if language == 'zh' else 'station name')
         expect(ui('guide')).to_contain_text('已加载的完整版仍可用' if language == 'zh' else 'stays in Full')
@@ -185,7 +186,7 @@ def run(page, origin, fixture, output):
         assert ui('ticket').get_attribute('src') == f'assets/pass-{language}.png?v={ARC_RELEASE}'
         assert ui('getPass').get_attribute('href') == ui('ticket').get_attribute('src')
         expect(ui('chat')).to_have_attribute('href','https://chatgpt.com/')
-        expect(ui('how')).to_contain_text('/动画' if language == 'zh' else '/intro')
+        expect(ui('how')).not_to_contain_text(re.compile(r'/(动画|intro\b)', re.I))
         widths('pass-' + language)
         image = download('getPass')
         assert image == (SITE / 'assets' / f'pass-{language}.png').read_bytes()
