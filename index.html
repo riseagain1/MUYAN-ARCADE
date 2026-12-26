@@ -7,11 +7,11 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://muyan-play.mrdoom.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Muyan Arcade · Your AI is the console.</title>
-<meta name="description" content="Muyan Labs 的 AI 游戏厅。带上启动卡，在你的 AI 里玩《异时来电》和《人生观众席》。Play OTHERLINE and The Audience with your own AI.">
+<meta name="description" content="Muyan Labs 的 AI 游戏厅。带上启动卡，在你的 AI 里玩《异时来电》。Play OTHERLINE with your own AI.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="arcade.css?v=0.3.2">
-<link rel="stylesheet" href="boot.css?v=0.3.2">
-<script type="module" src="app.mjs?v=0.3.2&amp;web=2"></script>
+<link rel="stylesheet" href="arcade.css?v=0.3.3">
+<link rel="stylesheet" href="boot.css?v=0.3.3">
+<script type="module" src="app.mjs?v=0.3.3&amp;web=2"></script>
 </head>
 <body class="no-app">
 <header>
@@ -23,13 +23,10 @@
 </header>
 <main class="shell">
  <section id="plain" aria-label="Muyan Arcade">
-  <div class="kicker">MUYAN LABS　/　001 + 002</div>
-  <h1>MUYAN Arcade</h1>
-  <h2>/001 异时来电 · OTHERLINE</h2>
+  <div class="kicker">MUYAN LABS　/　001</div>
+  <h1>异时来电 · OTHERLINE</h1>
   <p>明年的你发来一条消息。你会回什么？</p>
-  <h2>/002 人生观众席 · The Audience</h2>
-  <p>你的一天上映了，听听后排怎么说。<br><span lang="en">Your day on screen. Listen to the back row.</span></p>
-  <p>把<a href="assets/pass-zh.png?v=0.3.2" download>中文启动卡原图</a>发到能联网、读二维码的新对话。在文字大厅发 <b>/001</b> 或 <b>/002</b>，换号暂停，重选继续。没看到大厅就补一句「开机」。若加载失败，联网后重发编号。</p>
+  <p>把<a href="assets/pass-zh.png?v=0.3.3" download>中文启动卡原图</a>发到能联网、读二维码的新对话。在文字大厅发 <b>/001</b>，自动加载最新版。没看到大厅就补一句「开机」。若加载失败，联网后重发 <b>/001</b>。</p>
   <details><summary>换个对话继续玩</summary>
    <div id="save-zh">
     <p>在游戏里发 <b>/存档</b>。在新对话里单独发私人存档原图。旧存档原图也照常发。私档未加密，请勿转发。</p>
@@ -47,7 +44,7 @@
   <details><summary>为什么另一个我会变？</summary><p>你们有共同的过去。分岔后，每个自己只知道亲身经历和收到的传话。各自的经历会慢慢改变他们的判断和说话方式。发 /回顾 2，看看哪些事影响了 2 号联系人的选择。</p></details>
   <details><summary>来电与连接设置</summary><p><strong>挂断后还会来电吗？</strong>　在《异时来电》里，第一次 /挂断 可选联系范围。默认 /仅局内，没选也只在游戏里留消息。/挂断 结束这次聊天，/大厅 只暂停，两者都保留已经约好的回电。用 /来电 查看状态。</p><p><strong>保持连接</strong>　在支持定时任务的 ChatGPT 文字对话里发 /保持连接 或 /允许一次。授权七天内最多一次意外通知。只有对方有事想告诉你时才会联系，不自动续期。约定回电另发 /约好 确认时间和时区。同一局同时只安排一个任务，平台确认后才算约好。</p><p><strong>怎样接听</strong>　来电是消息提示。优先在原对话接听，收到明确的来电可以直接回复，或发 /接听。如果通知打开新对话，回原局，或先发最新私人存档原图。读档不会自动创建任务。</p><p><strong>切断连接</strong>　发 /切断连接 停止本局主动联系，保留进度。只停一人发 /切断连接 2。发 /退出 会暂停联系并退出游戏。两种操作都会尝试取消对应的任务，若未确认，请在 ChatGPT 的 Scheduled（定时任务）里检查并取消。发 /重新连接 或 /重新连接 2 恢复后，通知需重新授权。</p></details>
   <p><a id="models-zh" href="https://riseagain1.github.io/otherline/update/models.html" target="_blank" rel="noopener noreferrer">选哪个模型？↗</a> <span id="tip-zh">推荐 GPT-6.2（如有档位选 High），免费可试 GPT-6 Luna。请选择能联网、读二维码的对话。</span></p>
-  <p lang="en">Send the <a href="assets/pass-en.png?v=0.3.2" download>English launcher PNG</a> in a new AI chat that can read QR codes and access the web. Reply <b>/001</b> or <b>/002</b> in the lobby. Switch numbers to pause, pick the same number to resume. If you see no lobby, say “Start”. If loading fails, go online and retry your number.</p>
+  <p lang="en">Send the <a href="assets/pass-en.png?v=0.3.3" download>English launcher PNG</a> in a new AI chat that can read QR codes and access the web. Reply <b>/001</b> in the text lobby to load the latest game automatically. If you see no lobby, say “Start”. If loading fails, go online and retry <b>/001</b>.</p>
   <details lang="en"><summary>Resume in a new chat</summary>
    <div id="save-en">
     <p>Use <b>/save</b> in the game. Send just the original private PNG in a new chat. Older save images still work this way. Saves are unencrypted. Keep them private.</p>
@@ -72,7 +69,6 @@
   <span class="slogan">Your AI is<br>the console<span>.</span></span>
  </div>
  <div class="announcement" hidden id="notice"><span id="noticeText"></span><button id="upgrade" hidden></button></div>
- <div id="more" hidden role="group"></div>
  <section class="cabinet" aria-labelledby="name" id="panel">
   <div class="screen">
    <img id="art" src="assets/otherline.svg" alt="">
@@ -82,13 +78,14 @@
   </div>
   <div class="side">
    <div class="caption"><span id="caption"></span><span class="bars"><i></i><i></i><i></i></span></div>
-   <div class="title" aria-live="polite"><h2 id="name">异时来电</h2><span id="latin"></span></div>
+   <div class="title"><h2 id="name">异时来电</h2><span id="latin"></span></div>
    <div id="browse">
     <p id="pitch"></p>
     <button id="pass" type="button" class="primary" aria-haspopup="dialog" aria-controls="modal"><span class="play"></span><span id="chooseLabel"></span></button>
    </div>
   </div>
  </section>
+ <div id="more" hidden></div>
  <div id="transfer">
   <div class="slot"><img src="assets/mark.svg" alt=""></div>
   <div class="transfer-text"><strong id="question"></strong><p id="tip"></p><a id="intro" href="inline/"></a></div>

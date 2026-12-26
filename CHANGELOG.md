@@ -1,10 +1,16 @@
 # MUYAN ARCADE · Release notes
 
+## v0.3.3　2026-12-26
+
+游戏厅只保留 `/001`《异时来电》。启动卡沿用电话亭原画，标明了 PNG 读取方式。旧存档和来信照常使用。
+
+The lobby now opens OTHERLINE with `/001` as its only game. The phone booth artwork returns with clearer instructions for reading the PNG. Existing saves and letters still work.
+
 ## v0.3.2　2026-12-26
 
-**002 · 人生观众席**　发 `/002`，让自己的一天在影院上映。`/001` 仍是《异时来电》。两个游戏共用一张启动卡，在同一段对话里分别保留进度。游戏厅只在选中后读取对应规则。《人生观众席》固定读取 Muyan Labs 发行的 1.0.0 版，原有存档和来信仍交给《异时来电》。
+双语启动卡、游戏切换及目录更新。这个版本已归档。
 
-**002 · The Audience**　Send `/002` to put your day on the big screen. Send `/001` for OTHERLINE. One pass opens both games with separate progress in the current chat. Pick a number to load the rules. The Audience uses edition 1.0.0 from Muyan Labs. Existing saves and letters still open in OTHERLINE.
+Bilingual launcher cards, game switching and catalog updates. This edition has been archived.
 
 ## v0.3.1　2026-12-26
 

@@ -98,12 +98,8 @@ dialog p{margin:12px 0 18px}
 #guide h3{font-size:18px;margin:20px 0 0;color:var(--teal)}
 #guide p{margin-top:5px}
 .chat-link{text-align:center;margin:20px 0 0;font-size:15px}
-#plain h2{margin:1.25em 0 0}#plain h2+p{margin-top:.5em}
-#more{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
-#more button:hover{border-color:var(--coral)}
-#more button{display:flex;align-items:center;gap:.7em;padding:11px 17px;border:2px solid var(--ink);border-radius:8px;min-height:46px;background:var(--paper)}
-#more button::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:#c5c1af}#more [aria-pressed=true]::before{background:var(--sun)}
-@media(max-width:530px){#more button{justify-content:center;gap:.38em;flex:auto;font-size:clamp(12px,3.25vw,15px);padding:8px 4px;min-height:44px}}
+#more{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+#more button{padding:5px 9px;border:1px solid}
 #more [aria-pressed=true]{background:var(--ink);color:var(--paper)}
 @media(hover:hover){.primary:hover{transform:translateY(-2px);box-shadow:0 6px var(--ink)}.primary:hover{background:#ff6c3e}.links button:hover{color:var(--sun)}}
 .primary:active{box-shadow:none;transform:translateY(3px)}
