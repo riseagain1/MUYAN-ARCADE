@@ -32,6 +32,12 @@ test('the web shell and assets use the published cache key', () => {
     for(const v of versions) assert.equal(v,version)
   }
 })
+test('the manual letter shortcut is absent from print, website and player instructions',()=>{
+  for(const name of ['tools/pass.py','tools/cartridge.svg','index.html','app.mjs','README.md'])
+    assert.doesNotMatch(file(name),/\/(?:拆信|letter\b)/i,name)
+  for(const name of ['index.html','app.mjs'])
+    assert.doesNotMatch(file(name),/#receive|id="receive(?:-\w+)?"/i,name)
+})
 for (const lang of ['zh','en']) {
  const l=game[lang], pass=edition.prompts[lang]
  const shelf=game.base+l.folder
@@ -51,11 +57,11 @@ for (const lang of ['zh','en']) {
   assert(file('index.html').includes('href="'+shelf+'models.html"'))
   assert(file('README.md').includes(shelf+'models.html'))
  })
- test(lang+' letters go straight to the reader, retaining an independent lobby and a static fallback',()=>{
+ test(lang+' letters open automatically, with a hidden manual recovery command',()=>{
   const zh=lang==='zh', cmd=zh?'/拆信':'/letter'
   const marker='【Muyan Arcade · 001 · '+(zh?'来信':'LETTER')+'】'
   const [menu,commands]=pass.split('\n---\n')
-  assert(menu.includes(cmd))
+  assert.doesNotMatch(menu,/\/(?:拆信|letter\b)/i)
   assert(!menu.includes('MA1:') && !menu.includes('#receive'))
   const rule=commands.split('\n').find(line=>line.includes(marker))
   for(const token of ['MA1:','Base32','zlib','UTF-8',cmd,shelf+'#receive','/1','/5',zh?'跳过大厅':'straight to the reader']) assert(rule.includes(token),token)
@@ -63,8 +69,6 @@ for (const lang of ['zh','en']) {
   assert(resume.includes(zh?'/大厅':'/lobby') && resume.includes(zh?'读信':'letter'))
   assert(!/TXT|索全文|link full rules/.test(pass))
   assert(Buffer.byteLength(pass)<=2953)
-  assert(file('index.html').includes('id="receive-'+lang+'" href="'+shelf+'#receive"'))
-  assert(file('README.md').includes(shelf+'#receive'))
  })
  test(lang+' checks full game before showing letters, keeps /4 visible and marks unavailable video',()=>{
   const zh=lang==='zh'
@@ -161,9 +165,9 @@ for(const lang of ['zh','en']) {
       assert(startup.includes(token),token)
     assert(!/https?:|www\.|!\[|<video|<iframe|<img|<script|sandbox:|data:|\.mp4/i.test(startup+menu))
     assert(!/MA_BOOT|boot-v1|\.mp4\b|Base64/.test(pass))
-    const letter=zh?'/拆信':'/letter'
-    for(const token of ['001','**/1**',game[lang].name,game[lang].pitch,'v'+edition.version,letter,zh?'/检查大厅更新':'/arcade-check']) assert(menu.includes(token),token)
-    assert(menu.indexOf('/1')<menu.indexOf(letter))
+    const models=zh?'/配置':'/models'
+    for(const token of ['001','**/1**',game[lang].name,game[lang].pitch,'v'+edition.version,models,zh?'/检查大厅更新':'/arcade-check']) assert(menu.includes(token),token)
+    assert(menu.indexOf('/1')<menu.indexOf(models))
     assert(commands.includes(zh?'首次在大厅选 /1':'first lobby /1'))
     assert(commands.includes('https://raw.githubusercontent.com/riseagain1/otherline/gh-pages/update/'+game[lang].folder+'latest.txt'))
     const maker=file('tools/pass.py')
@@ -185,7 +189,7 @@ for(const lang of ['zh','en']) {
   })
   test(lang+' offers an upgrade from every earlier pass, including the embedded video pass',async()=>{
     assert.equal(compare('0.2.10','0.2.9'),1)
-    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5','0.2.6','0.2.7','0.2.8','0.2.9','0.2.10'])
+    for (const previous of ['0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5','0.2.6','0.2.7','0.2.8','0.2.9','0.2.10','0.2.11'])
       assert.equal((await verifiedUpdate(previous,version,lang,file)).version,pub.version)
   })
 }

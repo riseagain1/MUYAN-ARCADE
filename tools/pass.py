@@ -91,14 +91,14 @@ def compose(lang, message, version):
         label(canvas, '开机只回文字大厅，不联网，不附视频、文件或链接。', 824, 46, 'cjk')
         label(canvas, f'MUYAN ARCADE v{version}  ·  /配置 看模型建议', 2012, 55, 'cjk')
         label(canvas, '001　异时来电　·　发 /1 进入', 2094, 67, 'cjk', TEAL)
-        label(canvas, '/拆信　　/文字 重显大厅　　/检查大厅更新', 2184, 46, 'cjk')
+        label(canvas, '/文字 重显大厅　　 ·　　 /检查大厅更新', 2184, 46, 'cjk')
     else:
         label(canvas, 'Send this image to your AI to start', 690, 66, 'sans')
         label(canvas, 'AI: read QR or PNG text MA_LOBBY. If unreadable, use menu below.', 765, 41, 'sans')
         label(canvas, 'Boot offline. Show only text. No media, attachments or links.', 824, 39, 'sans')
         label(canvas, f'MUYAN ARCADE v{version}  ·  /models for tips', 2012, 53, 'sans')
         label(canvas, '001  OTHERLINE  ·  Send /1 to play', 2094, 61, 'sans', TEAL)
-        label(canvas, '/letter     /text   Show lobby     /arcade-check', 2184, 39, 'sans')
+        label(canvas, '/text   Show lobby     ·     /arcade-check', 2184, 39, 'sans')
     label(canvas, 'YOUR AI IS THE CONSOLE.     /     MUYAN LABS',
           2293, 42, 'mono', PAPER, width=1266)
     qr(canvas, message)

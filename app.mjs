@@ -1,5 +1,5 @@
-import edition from './edition.mjs?v=0.2.11'
-import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog} from './core.mjs?v=0.2.11'
+import edition from './edition.mjs?v=0.2.12'
+import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog} from './core.mjs?v=0.2.12'
 
 const $ = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
@@ -22,9 +22,6 @@ const labels={
   getPass:['保存启动卡原图','Download pass image'], upgrade:['确认升级','Update lobby']
 }
 for(const [id,values] of Object.entries(labels)) set(id,tr(...values))
-const letterLink=$('receive-'+lang)
-$('receive').href=letterLink.href
-set('receiveLabel',letterLink.textContent)
 const modelLink=$('models-'+lang)
 $('models').href=modelLink.href
 set('models',modelLink.textContent)
@@ -56,14 +53,14 @@ const help = en ? [
   ['02   Choose a game','Type /1 in chat. If your AI cannot load the full game, select Get game ticket here and send the original ticket image in the same chat.'],
   ['03   Stay in the same chat','Reply normally. Send /lobby on its own to pause, then /return to resume. The website does not read your chat or hold your progress.'],
   ['04   Save privately','In OTHERLINE use /save for a private PNG. If that fails, use /export for a personal backup. Turn it into an image under Manage saves. Keep unencrypted saves private. Use /share for a public story.'],
-  ['05   Open a letter','Send the original card, then “Open letter” if needed. The launcher opens the full game first and shows its station name. If loading fails, you get Lite. /1 reads, /5 starts fresh. /4 stays visible but requires the full game and MP4 tools. The game stays in Full even if the film is unavailable. /lobby pauses, /return resumes. If the code fails, use /letter in the lobby or ask your friend to resend the original image.'],
+  ['05   Story cards','Send the original image to your AI. The letter opens automatically. The launcher opens the full game first and shows its station name. If loading fails, you get Lite. /1 reads, /5 starts fresh. /4 stays visible but requires the full game and MP4 tools. The game stays in Full even if the film is unavailable. /lobby pauses, /return resumes. If the code is unreadable, ask your friend to resend the original image.'],
   ['06   Two separate updates','Use /arcade-check then /arcade-upgrade for the lobby. In OTHERLINE use /check then /upgrade for the game. If a check fails you can keep playing.']
 ] : [
   ['01　开机','把卡带原图发到新对话。没出现文字大厅就补一句「开机」。发 /1 进入游戏，发 /文字 重显菜单，发 /配置 查看模型建议。'],
   ['02　选游戏','在聊天框发 /1。若 AI 读不到完整版，回到本页点「获取游戏主票」，把主票原图发回原对话。'],
   ['03　在同一对话里玩','像平常一样回复。单独发 /大厅 暂停，发 /继续游戏 返回原局。网页读不到你的对话，也不保存游戏进度。'],
   ['04　把进度留给自己','在《异时来电》里发 /存档 保存私人 PNG。出不了图就发 /导出 备份进度，再到「存档管理」制卡。存档未加密，请勿转发。公开故事用 /分享。'],
-  ['05　收到分享卡','发原图给 AI，必要时补发「拆信」。先加载完整版，首屏显示游戏正文里的电台名。加载失败才进轻量版。/1 读信，/5 开新局。/4 看短片始终显示，轻量版或缺少 MP4 工具时标注不可用。看不了短片时，已加载的完整版仍可用。/大厅 暂停，/继续游戏 返回。读不出图可在大厅发 /拆信，或请朋友重发原图。'],
+  ['05　收到分享卡','直接把分享卡原图发给 AI，来信会自动打开。先加载完整版，首屏显示游戏正文里的电台名。加载失败才进轻量版。/1 读信，/5 开新局。/4 看短片始终显示，轻量版或缺少 MP4 工具时标注不可用。看不了短片时，已加载的完整版仍可用。/大厅 暂停，/继续游戏 返回。如果无法识别，请朋友重发原图。'],
   ['06　两套更新分开确认','发 /检查大厅更新 后用 /升级大厅 更新启动器。游戏内发 /检查更新 后用 /确认升级 更新游戏。检查失败也能继续玩。']
 ]
 for (const [title,body] of help) {
@@ -85,7 +82,6 @@ function lobby(g) {
   visible('latin',!en)
   set('caption',tr('Muyan Labs 出品','MUYAN LABS ORIGINAL'))
   set('pitch',t.pitch)
-  visible('receive',g.id==='otherline')
   $('saves').href=g.base+t.folder
   visible('more',games.length>1)
   for(const node of $('more').children) node.setAttribute('aria-pressed',String(node.dataset.game===g.id))
@@ -106,7 +102,7 @@ const onUnavailable = () => {
 }
 const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)')
 if(!motion || motion.matches) onUnavailable()
-else import('./boot.mjs?v=0.2.11').then(({startBoot})=>{
+else import('./boot.mjs?v=0.2.12').then(({startBoot})=>{
   const showReplay=()=>visible('replay',true)
   function play(manual) {
     visible('replay',false)

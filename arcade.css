@@ -57,8 +57,6 @@ p{line-height:1.6}
 .primary{background:var(--coral);color:#10191e;box-shadow:0 4px var(--ink);width:100%;padding:16px 12px;font-size:18px}
 .outline{background:var(--paper);padding:14px 22px;box-shadow:0 3px var(--ink);font-size:16px}
 .play{width:0;height:0;border-width:8px 0 8px 13px;border-style:solid;border-color:transparent transparent transparent currentColor}
-#receive{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px auto -8px;min-height:44px;width:fit-content;color:var(--teal);font-size:15px;line-height:1.4}
-#receive svg{flex:none}
 #modelGuide{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-top:25px;color:#3f514d;font-size:15px}
 #models{color:var(--teal);font-size:16px}
 #transfer{margin:26px 0 22px;display:flex;align-items:center;gap:22px}

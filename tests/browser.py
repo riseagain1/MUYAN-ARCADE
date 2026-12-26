@@ -27,6 +27,7 @@ GAME_ROOT = GAME_SITE + 'update/'
 GAME_RELEASE = json.loads((SITE / 'catalog.json').read_bytes())[0]['known']
 ARCADE_VERSION = (SITE / 'version.txt').read_text(encoding='utf8').strip()
 ARC_RELEASE = ARCADE_VERSION.split()[-1]
+HIDDEN_COMMANDS = re.compile(r'/(拆信|letter\b|动画|intro\b)', re.I)
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -131,9 +132,8 @@ def run(page, origin, fixture, output):
         expect(ui('models')).to_contain_text('选哪个模型' if lang == 'zh' else 'Which model')
         folder = '' if lang == 'zh' else 'en/'
         expect(ui('models')).to_have_attribute('href', GAME_ROOT + folder + 'models.html')
-        expect(ui('receive')).to_be_visible()
-        expect(ui('receive')).to_contain_text('拆信' if lang == 'zh' else 'Open letter')
-        expect(ui('receive')).to_have_attribute('href', GAME_ROOT + folder + '#receive')
+        expect(page.locator('#receive, a[href*="#receive"]')).to_have_count(0)
+        expect(page.locator('body')).not_to_contain_text(HIDDEN_COMMANDS)
         expect(ui('modelTip')).to_contain_text('GPT-6.2')
         expect(ui('modelTip')).to_contain_text('GPT-6 Luna')
         assert '/version.txt' in seen, 'No automatic arcade version check'
@@ -145,7 +145,6 @@ def run(page, origin, fixture, output):
         assert not any(path.startswith('/otherline/') for path in seen), seen
         expect(ui('choose')).to_have_attribute('href', GAME_SITE + ('#play' if lang == 'zh' else '#play-en'))
         expect(ui('choose')).to_have_text('获取游戏主票' if lang == 'zh' else 'Get game ticket')
-        expect(ui('receive')).to_be_visible()
 
     def check():
         start = len(seen)
@@ -169,8 +168,7 @@ def run(page, origin, fixture, output):
         expect(ui('guide')).to_be_visible()
         recovery = '/文字' if language == 'zh' else '/text'
         expect(ui('guide')).to_contain_text(recovery)
-        expect(ui('guide')).not_to_contain_text(re.compile(r'/(动画|intro\b)', re.I))
-        expect(ui('guide')).to_contain_text('/拆信' if language == 'zh' else '/letter')
+        expect(ui('guide')).not_to_contain_text(HIDDEN_COMMANDS)
         expect(ui('guide')).to_contain_text('电台名' if language == 'zh' else 'station name')
         expect(ui('guide')).to_contain_text('已加载的完整版仍可用' if language == 'zh' else 'stays in Full')
         expect(ui('guide')).to_contain_text('/4 看短片' if language == 'zh' else '/4 stays visible')
@@ -186,7 +184,7 @@ def run(page, origin, fixture, output):
         assert ui('ticket').get_attribute('src') == f'assets/pass-{language}.png?v={ARC_RELEASE}'
         assert ui('getPass').get_attribute('href') == ui('ticket').get_attribute('src')
         expect(ui('chat')).to_have_attribute('href','https://chatgpt.com/')
-        expect(ui('how')).not_to_contain_text(re.compile(r'/(动画|intro\b)', re.I))
+        expect(ui('how')).not_to_contain_text(HIDDEN_COMMANDS)
         widths('pass-' + language)
         image = download('getPass')
         assert image == (SITE / 'assets' / f'pass-{language}.png').read_bytes()
@@ -275,11 +273,11 @@ def check_modes(browser, origin, output):
         page.goto(origin + ('/?from=intro' if mode == 'back' else '/'), wait_until='networkidle')
         if mode == 'no-js':
             expect(page.locator('#plain')).to_be_visible()
+            expect(page.locator('#plain a[href*=".txt"], #plain a[href*="#receive"]')).to_have_count(0)
+            expect(page.locator('#plain')).not_to_contain_text(HIDDEN_COMMANDS)
             for lang, folder in [('zh', ''), ('en', 'en/')]:
                 expect(page.locator(f'#plain a[href="assets/pass-{lang}.png?v={ARC_RELEASE}"]')).to_be_visible()
-                expect(page.locator('#plain a[href*=".txt"]')).to_have_count(0)
-                for resource in ['models.html', '#receive']:
-                    expect(page.locator(f'#plain a[href="{GAME_ROOT}{folder}{resource}"]')).to_be_visible()
+                expect(page.locator(f'#plain a[href="{GAME_ROOT}{folder}models.html"]')).to_be_visible()
             expect(page.locator('#choose')).to_be_hidden()
         else:
             expect(page.locator('#plain')).to_be_hidden()

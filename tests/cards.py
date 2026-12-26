@@ -9,6 +9,10 @@ for lang in ('zh', 'en'):
     data = (root/'launcher'/(lang+'.txt')).read_bytes()
     with Image.open(root/'assets'/('pass-'+lang+'.png')) as image:
         assert image.text['MA_LOBBY'].encode('utf8') == data
+        menu, rules = image.text['MA_LOBBY'].split('\n---\n')
+        assert all(token not in menu for token in ('/拆信', '/letter', '#receive'))
+        route = next(line for line in rules.splitlines() if line.startswith('MA1:'))
+        assert ('/拆信' if lang == 'zh' else '/letter') in route and '#receive' in route
         assert set(image.text) == {'MA_LOBBY'}, 'Only the lobby may be stored in the PNG'
         assert 'MA_BOOT' not in image.info and b'.mp4' not in data
         assert all(token.encode() not in data for token in ('/inline/', '/动画', '/intro'))

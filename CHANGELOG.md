@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.2.12　2026-12-26
+
+**卡带用来选游戏**　直接发送卡带原图，看到 001 后发 `/1`。收到朋友的分享卡，直接发原图即可读信。新分享卡可随时暂停并回到这个大厅。
+
+**Choose a game from the pass**　Send the pass image to choose a game, or a friend’s card to open a story automatically. New story cards return to the same streamlined lobby.
+
+[中文卡带](assets/pass-zh.png?v=0.2.12) · [English pass](assets/pass-en.png?v=0.2.12) · [Manifest](releases/0.2.12/manifest.json)
+
 ## v0.2.11　2026-12-26
 
 **发图进大厅**　将卡带原图发给 AI，看到 001 就发 `/1`。聊天菜单不再提供开机动画指令。网页大厅保留自动播放和跳过。分享卡的 `/4 看短片` 保持不变。
