@@ -1,5 +1,5 @@
-import edition from './edition.mjs?v=0.3.1'
-import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog, gameCommand} from './core.mjs?v=0.3.1'
+import edition from './edition.mjs?v=0.3.2'
+import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog, gameCommand} from './core.mjs?v=0.3.2'
 
 const $ = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
@@ -20,7 +20,7 @@ const labels={
   saves:['存档管理 ↗','Manage saves ↗'], check:['检查大厅更新','Check for updates'], notes:['版本记录','Release notes'],
   getPass:['保存启动卡原图 · PNG','Download launcher PNG'], upgrade:['确认升级','Update lobby'],
   send:['把启动卡原图发到一个能联网的新对话。','Send the original PNG in a new AI chat with web access.'],
-  recovery:['没看到大厅？补一句「开机」。发 /文字 可重显菜单。','No lobby? Say “Start”. Use /text to see the menu again.']
+  recovery:['没看到大厅？发 /文字 重显菜单。','No lobby? Send /text to show the menu.']
 }
 for(const [id,values] of Object.entries(labels)) set(id,tr(...values))
 const modelLink=$('models-'+lang)
@@ -33,7 +33,9 @@ $('lang').lang=tr('en','zh')
 $('passLang').lang=$('lang').lang
 $('passLang').href=tr('?lang=en#pass','./#pass')
 set('passLang',$('lang').textContent)
-$('lang').onclick=()=>location.assign('?lang='+tr('en','zh'))
+let selected
+const gameQuery=()=>selected?.number==='002'?'&game=002':''
+$('lang').onclick=()=>location.assign('?lang='+tr('en','zh')+gameQuery())
 $('intro').href=tr('inline/','inline/?lang=en')
 $('close').setAttribute('aria-label',tr('关闭','Close'))
 $('close').onclick=()=>$('modal').close()
@@ -66,7 +68,7 @@ $('pass').onclick=()=>{
 window.addEventListener('hashchange',syncPass)
 $('help').onclick=()=>openDialog(false)
 const help = command => en ? [
-  ['01   Start the arcade','Download the launcher PNG. Send the original in a new AI chat that can read QR codes and access the web. If the text lobby does not appear, say “Start”. Use /text to show the menu again or /models for tips.'],
+  ['01   Start the arcade','Download the launcher PNG. Send the original in a new AI chat that can read QR codes and access the web. Send /text to show the text lobby again or /models for tips.'],
   ['02   Choose a game',`Send ${command} on its own, including both zeros. The launcher loads the latest game automatically. If loading fails, stay in the lobby and retry ${command} when the chat can get online.`],
   ['03   Stay in the same chat','Reply normally. Send /lobby on its own to pause, then /return to resume. The website does not read your chat or hold your progress.'],
   ['04   Resume in a new chat',$('save-en')],
@@ -78,7 +80,7 @@ const help = command => en ? [
   ['10   Disconnect','Use /disconnect to stop all outreach in this game and keep progress, or /disconnect 2 for contact 2 alone. /exit pauses outreach and ends play. Both try to cancel matching tasks. If cancellation is unconfirmed, check Scheduled in ChatGPT and cancel there. Use /reconnect or /reconnect 2 to resume. Notifications need fresh permission.'],
   ['11   Two separate updates','Use /arcade-check then /arcade-upgrade for the lobby. In OTHERLINE use /check then /upgrade for the game. If a check fails you can keep playing.']
 ] : [
-  ['01　开机','保存启动卡原图，把原图发到能联网、读二维码的新对话。没出现文字大厅就补一句「开机」。发 /文字 重显菜单，发 /配置 查看模型建议。'],
+  ['01　开机','保存启动卡原图，把原图发到能联网、读二维码的新对话。发 /文字 重显文字大厅，发 /配置 查看模型建议。'],
   ['02　选游戏',`单独发 ${command}，保留前面的零。启动器会自动加载最新版。加载失败时，先留在大厅，联网后重发 ${command}。`],
   ['03　在同一对话里玩','像平常一样回复。单独发 /大厅 暂停，发 /继续游戏 返回原局。网页读不到你的对话，也不保存游戏进度。'],
   ['04　换个对话继续玩',$('save-zh')],
@@ -91,12 +93,26 @@ const help = command => en ? [
   ['11　两套更新分开确认','发 /检查大厅更新 后用 /升级大厅 更新启动器。游戏内发 /检查更新 后用 /确认升级 更新游戏。检查失败也能继续玩。']
 ]
 function lobby(g) {
+  selected=g
+  const film=g.id==='the-audience'
   const t=g[lang]
+  $('passLang').href=film ? tr('?lang=en&game=002#pass','?game=002#pass') : tr('?lang=en#pass','./#pass')
+  $('more').setAttribute('aria-label', tr('选择游戏','Choose a game'))
   const command=gameCommand(g.number)
   set('tip',tr(`把启动卡原图发到能联网的新对话。看到 ${g.number} 后发 ${command}，自动加载最新版。`,`Send the launcher PNG in a new chat with web access. When you see ${g.number}, reply ${command} to load the latest game automatically.`))
   set('start',tr(`看到 ${g.number} 后发 ${command}，自动加载最新版。`,`When ${g.number} appears, send ${command} to load the latest game automatically.`))
+  if (film) {
+    set('tip',tr('把启动卡原图发给能联网的 AI，再发 /002。讲讲你刚才做了什么。','Send the launcher PNG to an AI with web access, then send /002. Tell the audience what you just did.'))
+    set('start',tr('在大厅发 /002，银幕上的主角就是你。','Send /002 in the lobby. You’re on the big screen.'))
+  }
   $('guide').replaceChildren()
-  for (const [title,body] of help(command)) {
+  const sections=film?[
+    help(command)[0],
+    [tr('02　入场','02   Take your seat'),tr('单独发 /002，然后讲一件最近的小事。可以叫停，补一段他们没看见的戏。','Send /002 by itself and describe a recent moment. Pause the scene or add something they missed.')],
+    [tr('03　切换游戏','03   Switch games'),tr('发 /大厅 暂停，/继续游戏 回到刚才的镜头。也可以发 /001 接电话，发 /002 接着放。进度只在当前对话里。','Use /lobby to pause and /return to resume. Send /001 to take the call or /002 to return to the film. Progress stays in this chat.')],
+    [tr('04　打不开？','04   Trouble opening?'),tr('原卡只有 /001 时，先发 /检查大厅更新，再发 /升级大厅。载入不完整时请联网重试。','If the old pass shows only /001, send /arcade-check then /arcade-upgrade. Retry online if loading fails.')]
+  ]:help(command)
+  for (const [title,body] of sections) {
     const h=document.createElement('h3')
     h.textContent=title
     $('guide').append(h)
@@ -114,11 +130,18 @@ function lobby(g) {
   $('art').alt=t.alt
   set('number','Nº '+g.number)
   set('name',t.name)
-  set('latin',en?'':g.product)
+  set('latin',en?'':g.product.replaceAll('_',' '))
   visible('latin',!en)
   set('caption',tr('Muyan Labs 出品','MUYAN LABS ORIGINAL'))
   set('pitch',t.pitch)
-  $('saves').href=g.base+t.folder+'#pick'
+  if (film) {
+    set('record',tr('两款游戏共用一张启动卡。换回 /001 接着玩《异时来电》。','One launcher for both games. Send /001 to return to OTHERLINE.'))
+    set('saves',tr('看创作手记 ↗','Behind the game ↗'))
+    $('saves').href='https://muyanlabs.com/'+(en?'en/':'')+'works/the-audience/#share'
+  } else {
+    for (const id of ['record','saves']) set(id,tr(...labels[id]))
+    $('saves').href=g.base+t.folder+'#pick'
+  }
   visible('more',games.length>1)
   for(const node of $('more').children) node.setAttribute('aria-pressed',String(node.dataset.game===g.id))
 }
@@ -126,10 +149,17 @@ for (const g of games) {
   const b=document.createElement('button')
   b.textContent=g.number+'　'+g[lang].name
   b.dataset.game=g.id
-  b.onclick=()=>lobby(g)
+  b.setAttribute('aria-controls','panel')
+  b.onclick=()=>{
+    lobby(g)
+    const here=new URL(location.href)
+    if(g.number==='001')here.searchParams.delete('game')
+    else here.searchParams.set('game',g.number)
+    history.replaceState(null,'',here)
+  }
   $('more').append(b)
 }
-lobby(games[0])
+lobby(games.find(g=>g.number===params.get('game'))||games[0])
 document.body.classList.remove('no-app')
 syncPass()
 // The lobby remains usable while the decorative animation loads.
@@ -139,7 +169,7 @@ const onUnavailable = () => {
 }
 const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)')
 if(!motion || motion.matches) onUnavailable()
-else import('./boot.mjs?v=0.3.1').then(({startBoot})=>{
+else import('./boot.mjs?v=0.3.2').then(({startBoot})=>{
   const showReplay=()=>visible('replay',true)
   function play(manual) {
     visible('replay',false)

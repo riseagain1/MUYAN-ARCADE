@@ -13,7 +13,16 @@
       "folder": "",
       "start": "异时来电",
       "end": "【正文完】",
-      "sections": ["文字操作", "联系人", "分岔", "人格演化", "连接", "【来信台标】", "私档", "制图"],
+      "sections": [
+        "文字操作",
+        "联系人",
+        "分岔",
+        "人格演化",
+        "连接",
+        "【来信台标】",
+        "私档",
+        "制图"
+      ],
       "sha256": "d2cf1fa83492c0dd88268577c4ff9c7b9de3aac58a3005ad8e41cd90cb2c71ed"
     },
     "en": {
@@ -23,8 +32,41 @@
       "folder": "en/",
       "start": "OTHERLINE ",
       "end": "【END】",
-      "sections": ["TEXT", "CONTACTS", "CHOICES", "IDENTITY", "CONNECTIONS", "【READER ID】", "PRIVATE SAVES", "CARDS"],
+      "sections": [
+        "TEXT",
+        "CONTACTS",
+        "CHOICES",
+        "IDENTITY",
+        "CONNECTIONS",
+        "【READER ID】",
+        "PRIVATE SAVES",
+        "CARDS"
+      ],
       "sha256": "cd650aa1c30aeaa8b77dcc767a5c88fe5284d17d4068a591d68926d404f001cc"
+    }
+  },
+  {
+    "id": "the-audience",
+    "number": "002",
+    "art": "assets/audience.svg",
+    "base": "https://muyanlabs.com/works/muyan.the-audience/",
+    "product": "THE_AUDIENCE",
+    "known": "1.0.0",
+    "format": "muyan.yan/0.1",
+    "workId": "muyan.the-audience",
+    "zh": {
+      "name": "人生观众席",
+      "pitch": "你的一天上映了，听听后排怎么说。",
+      "alt": "金色银幕前，一盏放映灯亮起。",
+      "folder": "",
+      "sha256": "3ba8ef459768d3c344c60def33e42254ccef942ec6ad23b11eb1dbc26cd02985"
+    },
+    "en": {
+      "name": "The Audience",
+      "pitch": "Your day on screen. Listen to the back row.",
+      "alt": "A projector comes to life above rows of cinema seats.",
+      "folder": "",
+      "sha256": "3ba8ef459768d3c344c60def33e42254ccef942ec6ad23b11eb1dbc26cd02985"
     }
   }
 ]

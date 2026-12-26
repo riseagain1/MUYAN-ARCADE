@@ -4,19 +4,22 @@
 
 把一张图发给 AI，打开游戏厅。用三位编号选游戏，接下来想说什么，由你决定。
 
-[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.3.1)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
+[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.3.2)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
 
 ## 三步开机
 
 1. 保存启动卡 **PNG 原图**。请勿截图或压缩。
-2. 新开一个能联网、读二维码的 [AI 对话](https://riseagain1.github.io/otherline/update/models.html)，单独发这张图。没看到大厅时，补一句「开机」。
-3. 在同一对话里单独发 `/` 加三位游戏编号，例如 `/001`，保留前面的零。大厅会加载最新版游戏，失败时请联网重试。
+2. 新开一个能联网、读二维码的 [AI 对话](https://riseagain1.github.io/otherline/update/models.html)，单独发这张图。没看到大厅时，发 /文字 重显菜单。
+3. 在同一对话里单独发 `/` 加三位游戏编号，例如 `/001` 或 `/002`，保留前面的零。大厅会加载对应游戏，失败时请联网重试。
 
 ## 游戏目录
 
 | 开始 | 游戏 | 故事 |
 | --- | --- | --- |
 | `/001` | [异时来电 OTHERLINE](https://riseagain1.github.io/otherline/) | 明年的你发来一条消息。你会回什么？ |
+| `/002` | [人生观众席](https://muyanlabs.com/works/the-audience/) | 你的一天上映了，听听后排怎么说。 |
+
+在同一段对话里换编号，上一局就会暂停。再发原来的编号，回到刚才那一幕。已有旧卡可发 `/检查大厅更新` 再发 `/升级大厅`，也可保存新版原图。
 
 ## 大厅指令
 
@@ -38,19 +41,22 @@
 
 Send one image to your AI to open the arcade. Pick a game by its three-digit number, then play in your own words.
 
-[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.3.1) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
+[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.3.2) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
 
 ### Start in three steps
 
 1. Save the **original launcher PNG**. Screenshots and compression can break the QR code.
-2. Send just the image in a new [AI chat](https://riseagain1.github.io/otherline/update/en/models.html) with QR recognition and web access. If the lobby doesn’t appear, say “Start”.
-3. In the same chat, send `/` plus the three-digit game number on its own, such as `/001`. Keep the leading zeros. The lobby loads the latest game. If it fails, retry online.
+2. Send just the image in a new [AI chat](https://riseagain1.github.io/otherline/update/en/models.html) with QR recognition and web access. Send /text if the lobby doesn’t appear.
+3. In the same chat, send `/` plus the three-digit game number on its own, such as `/001` or `/002`. Keep the leading zeros. The lobby loads the game you chose. If it fails, retry online.
 
 ### Games
 
 | Play | Game | Story |
 | --- | --- | --- |
 | `/001` | [OTHERLINE](https://riseagain1.github.io/otherline/?lang=en) | You just got a text from yourself a year from now. What will you say? |
+| `/002` | [The Audience](https://muyanlabs.com/en/works/the-audience/) | Your day on screen. Listen to the back row. |
+
+Switch numbers in the same chat to pause a game. Send its number again to resume. On an old pass, send `/arcade-check` then `/arcade-upgrade`, or get a new PNG. The Audience opens in English on the English pass.
 
 ### Lobby commands
 

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="768" height="384" viewBox="0 0 384 192" shape-rendering="crispEdges">
+ <title>The Audience</title>
+ <defs>
+  <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#221428"/><stop offset="1" stop-color="#bc5428"/></linearGradient>
+  <linearGradient id="velvet" x2="0" y2="1"><stop stop-color="#a43127"/><stop offset="1" stop-color="#390e25"/></linearGradient>
+  <radialGradient id="light" r=".7"><stop stop-color="#fffedf"/><stop offset="1" stop-color="#ffc371"/></radialGradient>
+  <g id="side">
+   <path fill="#4a1126" d="M0 0h97v130H0z"/>
+   <path fill="url(#velvet)" d="M0 0h92v8h-2v11h-4v12h-4v7h-5v6h-5v5h-5v4h-6v5h-8v5h-7v4H31v4h-5v9h15v13h8v12h7v8h7v9H0z"/>
+   <path fill="#d65632" d="M6 0h8v66H6zM24 0h6v58h-6zM63 0h6v15h-3v8h-3v7h-3v5h-4v5h-5v5h-8v-5h5v-4h5v-6h4v-6h3v-8h3z"/>
+   <path fill="#291128" d="M16 0h6v64h-6zM44 0h7v15h-4v13h-5v6h-5V21h4v-7h3zM94 11h6v108h-6z"/>
+   <path stroke="#ffa441" stroke-width="2" fill="none" d="M0 77h23v-4h13v-4h14v-5h11v-7h9v-6h8v-7h5v-8h5v-8h5V17"/>
+   <path fill="#8e2a27" d="M66 61h4v47h-4zM74 59h5v53h-5zM84 46h5v69h-5z"/>
+   <path fill="#fecf65" d="M74 81h8v7h-8zM88 33h3v4h-3zM86 89h3v4h-3zM71 95h2v2h-2z"/>
+  </g>
+  <g id="seat"><path fill="#210f22" d="M0 7h2V4h4V2h14v2h4v3h2v21H0z"/>
+   <path fill="#80242c" d="M2 8h2V6h3V4h12v2h3v2h2v20H2z"/>
+   <path fill="#ed6e37" d="M4 6h3V4h12v2H7v2H4z"/>
+   <path fill="#501928" d="M17 13h5v15H4v-5h9v-4h4z"/></g>
+  <g id="row"><use xlink:href="#seat"/><use xlink:href="#seat" x="26"/><use xlink:href="#seat" x="52"/><use xlink:href="#seat" x="78"/><use xlink:href="#seat" x="104"/><use xlink:href="#seat" x="130"/><use xlink:href="#seat" x="156"/><use xlink:href="#seat" x="182"/></g>
+  <g id="person"><path fill="#1e0f20" d="M0 28v-7h4v-3h5v-4H6V4h3V1h10v3h3v10h-3v4h5v3h4v7z"/>
+  <path fill="#e95a34" d="M6 4h3V1h10v2H9v2H8v6H6z"/></g>
+ </defs>
+ <path fill="url(#wall)" d="M0 0h384v192H0z"/>
+ <use xlink:href="#side"/><use xlink:href="#side" transform="translate(384) scale(-1 1)"/>
+ <path fill="#ec7d31" d="M100 17h184v100H100z"/>
+ <path fill="#381323" d="M100 20h184v97H100z"/>
+ <rect x="104" y="24" width="176" height="86" rx="2" fill="url(#light)"/>
+ <path fill="#ffdd82" d="M110 93h22V81h9v10h12v9h76v-7h14V80h15v13h14v11H110z"/>
+ <path fill="#e9824a" d="M174 98h8v-5h6v-5h-3v-6h-2V71h3v-4h10v3h4v12h-2v5h-3v6h7v4h8v13h-36z"/>
+ <path fill="#ffe09a" opacity=".24" d="M109 24h166l55 145H55z"/>
+ <path fill="#ffcd65" d="M41 109h29v-2h3v2h3v3h14v2H42zM294 112h29v2h-29zM144 13h3v3h-3zM254 12h3v2h-3zM28 88h2v2h-2z"/>
+ <path fill="#2c0c1d" d="M0 125h384v69H0z"/>
+ <use xlink:href="#row" x="-18" y="118"/><use xlink:href="#row" x="190" y="118"/>
+ <use xlink:href="#person" x="108" y="111"/><use xlink:href="#person" x="236" y="107"/>
+ <g transform="translate(-18 134) scale(1.18)"><use xlink:href="#row"/><use xlink:href="#row" x="208"/></g>
+ <use xlink:href="#person" x="70" y="120"/><use xlink:href="#person" x="255" y="124"/><use xlink:href="#person" x="290" y="119"/>
+ <g transform="translate(-12 153) scale(1.55)"><use xlink:href="#row"/><use xlink:href="#row" x="208"/></g>
+ <g transform="translate(96 132) scale(1.5)"><use xlink:href="#person"/><use xlink:href="#person" x="91"/></g>
+ <g transform="translate(-2 170) scale(2)"><use xlink:href="#row"/></g>
+</svg>

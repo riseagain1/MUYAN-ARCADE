@@ -1,6 +1,8 @@
 // Small, data-only release protocol shared by the browser and tests.
 export const locales = ['zh', 'en']
 const base = 'https://riseagain1.github.io/'
+const audienceRoot = 'https://muyanlabs.com/works/muyan.the-audience/'
+const audienceURL = g => audienceRoot + g.known + '.yan.json'
 const maxBytes = 256 * 1024
 const semver = /^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/
 const gameVersion = /^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/
@@ -60,7 +62,7 @@ export function validateLauncher(text, lang, version, games) {
     requireThat(entries.length===games.length, 'Missing game heading')
     for(const g of games) {
       const cmd=gameCommand(g.number)
-      const url=g.base+g[lang].folder+'latest.txt'
+      const url=g.id==='the-audience' ? audienceURL(g) : g.base+g[lang].folder+'latest.txt'
       const route=rules.split('\n').find(line=>line.includes(url))
       const entry=entries.find(block=>block.startsWith('**'+g.number+'　'+g[lang].name))
       requireThat(entry?.includes('**'+cmd+'**') &&
@@ -77,6 +79,16 @@ export function validateCatalog(games) {
     requireThat(/^[a-z0-9-]+$/.test(g.id) && !ids.has(g.id) && !commands.has(cmd))
     ids.add(g.id)
     commands.add(cmd)
+    if (g.id==='the-audience') {
+      requireThat(g.number==='002' && g.base===audienceRoot && g.product==='THE_AUDIENCE')
+      requireThat(g.format==='muyan.yan/0.1' && g.workId==='muyan.the-audience' && semver.test(g.known))
+      requireThat(g.art==='assets/audience.svg' && g.zh.sha256===g.en.sha256)
+      for(const lang of locales){
+        const l=g[lang]
+        requireThat(l.name && l.pitch && l.alt && l.folder==='' && /^[a-f0-9]{64}$/.test(l.sha256))
+      }
+      continue
+    }
     requireThat(/^[A-Z0-9_-]+$/.test(g.product) && gameVersion.test(g.known))
     requireThat(/^assets\/[\w-]+\.(svg|png|webp)$/.test(g.art))
     requireThat(g.base.startsWith(base) && /^[a-zA-Z0-9_/-]+\/$/.test(g.base.slice(base.length)))
@@ -90,6 +102,16 @@ export function validateCatalog(games) {
 }
 export async function readGame(game, lang, get=fetchText) {
   // Each new selection loads one immutable edition. No private data leaves the page.
+  if (game.id==='the-audience') {
+    requireThat(locales.includes(lang) && game.base===audienceRoot && semver.test(game.known))
+    const url=audienceURL(game)
+    const rules=await get(url)
+    requireThat(await sha256(rules)===game[lang].sha256,'Wrong Audience file')
+    const data=JSON.parse(rules)
+    requireThat(data.id==='muyan.the-audience' && data.version===game.known && data.format==='muyan.yan/0.1')
+    requireThat(data.entry.opening && data.entry.instructions.endsWith('上传资料。'))
+    return {version:data.version, url, rules}
+  }
   const t = game[lang], folder = game.base + t.folder
   const version = readVersion(await get(game.base+'version.txt'), game.product)
   const relation = compare(version, game.known)
