@@ -4,7 +4,7 @@
 
 把启动卡发给 AI，在同一段对话里接起《异时来电》。
 
-[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.3.3)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
+[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.3.4)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
 
 ## 三步开机
 
@@ -38,7 +38,7 @@
 
 Send the launcher PNG to your AI and play OTHERLINE in the same chat.
 
-[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.3.3) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
+[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.3.4) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
 
 ### Start in three steps
 

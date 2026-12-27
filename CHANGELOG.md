@@ -1,5 +1,11 @@
 # MUYAN ARCADE · Release notes
 
+## v0.3.4　2026-12-27
+
+游戏 001 载入《异时来电》v23.0。启动器可识别 23.0 的私人存档和新互动卡，猜题前保留悬念。旧卡和游戏编号继续有效。
+
+Game 001 loads OTHERLINE v23.0. The launcher recognizes v23.0 saves and playable cards, keeping the answer hidden until a guess. Older cards and game numbers still work.
+
 ## v0.3.3　2026-12-26
 
 游戏厅只保留 `/001`《异时来电》。启动卡沿用电话亭原画，标明了 PNG 读取方式。旧存档和来信照常使用。

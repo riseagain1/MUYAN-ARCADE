@@ -9,9 +9,9 @@
 <title>Muyan Arcade · Your AI is the console.</title>
 <meta name="description" content="Muyan Labs 的 AI 游戏厅。带上启动卡，在你的 AI 里玩《异时来电》。Play OTHERLINE with your own AI.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="arcade.css?v=0.3.3">
-<link rel="stylesheet" href="boot.css?v=0.3.3">
-<script type="module" src="app.mjs?v=0.3.3&amp;web=2"></script>
+<link rel="stylesheet" href="arcade.css?v=0.3.4">
+<link rel="stylesheet" href="boot.css?v=0.3.4">
+<script type="module" src="app.mjs?v=0.3.4&amp;web=2"></script>
 </head>
 <body class="no-app">
 <header>
@@ -26,7 +26,7 @@
   <div class="kicker">MUYAN LABS　/　001</div>
   <h1>异时来电 · OTHERLINE</h1>
   <p>明年的你发来一条消息。你会回什么？</p>
-  <p>把<a href="assets/pass-zh.png?v=0.3.3" download>中文启动卡原图</a>发到能联网、读二维码的新对话。在文字大厅发 <b>/001</b>，自动加载最新版。没看到大厅就补一句「开机」。若加载失败，联网后重发 <b>/001</b>。</p>
+  <p>把<a href="assets/pass-zh.png?v=0.3.4" download>中文启动卡原图</a>发到能联网、读二维码的新对话。在文字大厅发 <b>/001</b>，自动加载最新版。没看到大厅就补一句「开机」。若加载失败，联网后重发 <b>/001</b>。</p>
   <details><summary>换个对话继续玩</summary>
    <div id="save-zh">
     <p>在游戏里发 <b>/存档</b>。在新对话里单独发私人存档原图。旧存档原图也照常发。私档未加密，请勿转发。</p>
@@ -36,7 +36,7 @@
   </details>
   <details><summary>收到朋友的分享卡</summary>
    <div id="mail-zh">
-    <p>把分享卡原图发给 AI，来信会自动打开。<b>/1</b> 读原信，离线也可读。新旧卡都能用。读不到时，请朋友重发原图。</p>
+    <p>把互动卡原图发给 AI，来信会自动打开。遇到题先选 A 或 B。<b>/1</b> 读原信，离线也可读。联网后可用 <b>/2</b> 换你来选，<b>/3</b> 问角色。新旧卡都能用。读不到时，请朋友重发原图。</p>
     <p>看到电台名说明已载入完整版。<b>/4 看短片</b> 需要完整版和能制作、验播并交付 MP4 的工具。短片不可用时仍可读信。</p>
     <p><b>/5</b> 让启动器通过 <b>/001</b> 联网开始你自己的故事。加载失败会保留原信，联网后可重试。旧卡请配合当前启动卡使用。要给朋友寄信，在游戏里发 <b>/分享</b>。</p>
    </div>
@@ -44,7 +44,7 @@
   <details><summary>为什么另一个我会变？</summary><p>你们有共同的过去。分岔后，每个自己只知道亲身经历和收到的传话。各自的经历会慢慢改变他们的判断和说话方式。发 /回顾 2，看看哪些事影响了 2 号联系人的选择。</p></details>
   <details><summary>来电与连接设置</summary><p><strong>挂断后还会来电吗？</strong>　在《异时来电》里，第一次 /挂断 可选联系范围。默认 /仅局内，没选也只在游戏里留消息。/挂断 结束这次聊天，/大厅 只暂停，两者都保留已经约好的回电。用 /来电 查看状态。</p><p><strong>保持连接</strong>　在支持定时任务的 ChatGPT 文字对话里发 /保持连接 或 /允许一次。授权七天内最多一次意外通知。只有对方有事想告诉你时才会联系，不自动续期。约定回电另发 /约好 确认时间和时区。同一局同时只安排一个任务，平台确认后才算约好。</p><p><strong>怎样接听</strong>　来电是消息提示。优先在原对话接听，收到明确的来电可以直接回复，或发 /接听。如果通知打开新对话，回原局，或先发最新私人存档原图。读档不会自动创建任务。</p><p><strong>切断连接</strong>　发 /切断连接 停止本局主动联系，保留进度。只停一人发 /切断连接 2。发 /退出 会暂停联系并退出游戏。两种操作都会尝试取消对应的任务，若未确认，请在 ChatGPT 的 Scheduled（定时任务）里检查并取消。发 /重新连接 或 /重新连接 2 恢复后，通知需重新授权。</p></details>
   <p><a id="models-zh" href="https://riseagain1.github.io/otherline/update/models.html" target="_blank" rel="noopener noreferrer">选哪个模型？↗</a> <span id="tip-zh">推荐 GPT-6.2（如有档位选 High），免费可试 GPT-6 Luna。请选择能联网、读二维码的对话。</span></p>
-  <p lang="en">Send the <a href="assets/pass-en.png?v=0.3.3" download>English launcher PNG</a> in a new AI chat that can read QR codes and access the web. Reply <b>/001</b> in the text lobby to load the latest game automatically. If you see no lobby, say “Start”. If loading fails, go online and retry <b>/001</b>.</p>
+  <p lang="en">Send the <a href="assets/pass-en.png?v=0.3.4" download>English launcher PNG</a> in a new AI chat that can read QR codes and access the web. Reply <b>/001</b> in the text lobby to load the latest game automatically. If you see no lobby, say “Start”. If loading fails, go online and retry <b>/001</b>.</p>
   <details lang="en"><summary>Resume in a new chat</summary>
    <div id="save-en">
     <p>Use <b>/save</b> in the game. Send just the original private PNG in a new chat. Older save images still work this way. Saves are unencrypted. Keep them private.</p>
@@ -54,7 +54,7 @@
   </details>
   <details lang="en"><summary>Open a friend’s story card</summary>
    <div id="mail-en">
-    <p>Send the original image to your AI. The letter opens automatically. Use <b>/1</b> to read it, even offline. Older cards work too. If the code is unreadable, ask for the original image.</p>
+    <p>Send the original playable card to your AI. If it asks a question, pick A or B. Use <b>/1</b> to read it, even offline. Online, try <b>/2</b> to choose or <b>/3</b> to talk to a character. Older cards work too. If the code is unreadable, ask for the original image.</p>
     <p>A station name means the full game loaded. <b>/4 Watch a short film</b> requires the full game and tools to create, verify and deliver an MP4. You can still read the letter without them.</p>
     <p><b>/5</b> asks the launcher to start your own story online via <b>/001</b>. If loading fails, keep the letter and retry online. Use the current launcher with older cards. In the game, use <b>/share</b> to send a story to friends.</p>
    </div>
