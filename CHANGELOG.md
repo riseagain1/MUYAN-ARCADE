@@ -1,5 +1,11 @@
 # MUYAN ARCADE · Release notes
 
+## v0.3.5　2026-12-27
+
+游戏 001 升至《异时来电》v24.0。进游戏发 `/精彩瞬间` 选一段你参与过的对话，发 `/拍短片` 看分镜。支持 v24.0 私档续玩，旧卡仍可使用。
+
+Game 001 loads OTHERLINE v24.0. Enter `/highlights` in the game to choose an exchange you took part in and `/film` to preview your cut. The launcher accepts v24.0 saves and older cards.
+
 ## v0.3.4　2026-12-27
 
 游戏 001 载入《异时来电》v23.0。启动器可识别 23.0 的私人存档和新互动卡，猜题前保留悬念。旧卡和游戏编号继续有效。
