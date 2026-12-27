@@ -4,13 +4,15 @@
 
 把启动卡发给 AI，在同一段对话里接起《异时来电》。
 
-[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.3.5)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
+[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.3.6)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
 
 ## 三步开机
 
 1. 保存启动卡 **PNG 原图**。请勿截图或压缩。
 2. 新开一个能联网、读二维码的 [AI 对话](https://riseagain1.github.io/otherline/update/models.html)，单独发这张图。如果 AI 只描述了图片，请它用工具读取 PNG 的 `MA_LOBBY` 字段或解码二维码。
 3. 看到大厅后，单独发 `/001` 加载《异时来电》。载入不完整时请联网重试。
+
+**收到《异时来电》的短片？** 把最后四秒的启动卡截清楚，单独发给能联网读码的 AI。看到大厅后再发 `/001`。视频用的是短网址码，读不出时可换上面的启动卡原图。片尾只开新局，若要问片中人物，请朋友另发互动卡原图。
 
 ## 游戏目录
 
@@ -38,13 +40,15 @@
 
 Send the launcher PNG to your AI and play OTHERLINE in the same chat.
 
-[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.3.5) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
+[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.3.6) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
 
 ### Start in three steps
 
 1. Save the **original launcher PNG**. Screenshots and compression can break the QR code.
 2. Send just the image in a new [AI chat](https://riseagain1.github.io/otherline/update/en/models.html) with QR recognition and web access. If your AI only describes the image, ask it to use a tool to read the PNG’s `MA_LOBBY` field or decode the QR.
 3. When the lobby appears, send `/001` by itself to load OTHERLINE. Retry online if the game fails to load.
+
+**Got an OTHERLINE film?** Send a clear screenshot of the final four seconds to a QR-capable AI with web access. Type `/001` once the lobby appears. The video uses a short QR link. If the code is unclear, use the original launcher PNG above. To ask a character a question, ask for the separate playable card.
 
 ### Games
 
