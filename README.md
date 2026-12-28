@@ -4,7 +4,7 @@
 
 把启动卡发给 AI，在同一段对话里接起《异时来电》。
 
-[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.3.7)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
+[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.3.8)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
 
 ## 三步开机
 
@@ -28,7 +28,13 @@
 | 暂停、返回原处 | `/大厅`、`/继续游戏` |
 | 检查大厅更新、确认升级 | `/检查大厅更新`、`/升级大厅` |
 
-升级只对当前对话生效。下次开机请保存新版启动卡。在游戏里收到来电邀请，直接回复即可。暂停不会取消已约好的提醒。[来电与取消方式](https://riseagain1.github.io/otherline/update/#calls) · [版本记录](CHANGELOG.md)
+**同一段对话玩了很久？** 大厅在首次选择游戏时尝试静默查新。此后距上次检查满 72 小时，再操作大厅时才会重查。时间不可靠时改按 50 条玩家消息估算。联网和记忆能力会影响结果，离开对话后不会后台推送。
+
+看到版本提示可以回「现在更新大厅」「稍后」或「跳过本版」。稍后等 3 天，忽略则 7 天后最多再提醒一次。说「关闭大厅更新提醒」即可停用自动检查，也可以说「恢复大厅更新提醒」。手动检查始终可用。只有明确确认、再次核验通过才会更新大厅，游戏进度保留。旧会话可先手动检查一次。
+
+**保留哪张卡？** [Muyan Labs 的 Arcade 08](https://muyanlabs.com/products/arcade/) 每次在新对话联网读取当前大厅。这里下载的 PNG 自带离线菜单，更新只在当前对话生效，原图不会改变。开新对话时可重新保存这里的 PNG。
+
+在游戏里收到来电邀请，直接回复即可。暂停不会取消已约好的提醒。[来电与取消方式](https://riseagain1.github.io/otherline/update/#calls) · [版本记录](CHANGELOG.md)
 
 **续玩与读信**　新旧私人存档 PNG 原图都可单独发送。完整 JSON 和启动卡原图放在同一条消息里。私档未加密，请勿转发。分享卡单发即可读信，旧卡可配合当前启动卡使用。[存档工具](https://riseagain1.github.io/otherline/update/#pick) · [读信帮助](https://riseagain1.github.io/otherline/update/#receive)
 
@@ -40,7 +46,7 @@
 
 Send the launcher PNG to your AI and play OTHERLINE in the same chat.
 
-[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.3.7) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
+[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.3.8) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
 
 ### Start in three steps
 
@@ -64,7 +70,13 @@ Send the launcher PNG to your AI and play OTHERLINE in the same chat.
 | Pause · Resume | `/lobby` · `/return` |
 | Check for a lobby update · Confirm | `/arcade-check` · `/arcade-upgrade` |
 
-Upgrades apply to the current chat. Get the latest PNG for new chats. Reply to call invitations in your own words. Pausing keeps scheduled reminders active. [Calls and cancellations](https://riseagain1.github.io/otherline/update/en/#calls) · [Release notes](CHANGELOG.md)
+**Playing in one chat for a long time?** The lobby tries a quiet check when you first select a game. It can check again on lobby input 72 hours after the last attempt. If time is unreliable, it uses 50 player messages instead. Checks depend on the AI’s web access and memory. Leaving the chat never triggers a background notification.
+
+When an offer appears, reply “Update lobby now”, “Later” or “Skip this version”. Later waits 3 days. An ignored offer can return once after 7 days. Say “Turn off lobby update reminders” to stop automatic checks or “Resume lobby update reminders” to enable them again. Manual checks remain available, including in older chats. The lobby updates only after explicit confirmation and successful verification. Play resumes with your progress intact.
+
+**Which pass should I keep?** [Arcade 08 from Muyan Labs](https://muyanlabs.com/en/products/arcade/) reads the current online lobby in each new chat. The PNG here includes an offline menu. Updating this chat leaves the saved image unchanged. Download a fresh PNG here for the latest offline menu.
+
+Reply to call invitations in your own words. Pausing keeps scheduled reminders active. [Calls and cancellations](https://riseagain1.github.io/otherline/update/en/#calls) · [Release notes](CHANGELOG.md)
 
 **Saves and letters** Send the original private save PNG alone, including older saves. For backups, send the complete JSON and launcher PNG in one message. Saves are unencrypted. Keep them private. Send a story card alone to read it, or pair an older card with the current launcher. [Save tools](https://riseagain1.github.io/otherline/update/en/#pick) · [Letter help](https://riseagain1.github.io/otherline/update/en/#receive)
 

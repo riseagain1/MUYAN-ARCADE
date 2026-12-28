@@ -1,13 +1,13 @@
 {
   "protocol": 1,
-  "version": "0.3.7",
-  "catalog": "e817542d911b29c7d4bd0b55eed288f192c7bc38237a254c8ee2b883592645ff",
+  "version": "0.3.8",
+  "catalog": "0b2c4561c6a69ded1d46bc83a56f61a111267a89aa0a9294f85b95c805742c83",
   "prompts": {
-    "zh": "65483ee3b3a483151b5d271c5ade46f0d6cc97fe3d1408191baa4126c2658fc7",
-    "en": "2d7c6331ae7aca2901892c390fa6ac60a582f303e916bbba04aec66b9e5663cb"
+    "zh": "55992b91bd6761826a388b24cb7c9ef9c5624b42f3e2fc80ee12b8ed73a74966",
+    "en": "031aa273f6c451e1d98028adab90c9bc0ac3bbbebc9b4a472340057b9ec9126c"
   },
   "cards": {
-    "zh": "313ea5b8f6a238da02e07fed3232907be9db8fb5c3ad7ace09e791b21f4eff88",
-    "en": "52cd84eafba59bb5a9cf496c648e68953c4095f55c0720937da22710db3eb4d6"
+    "zh": "86200bd7384dcefa978abd84054091453d9b4b5df7a2e4ae4a119af024e48396",
+    "en": "d3ecb3d3f1c0c9f177a8f9246f3868cff455abe2aa3c78a7bc4ab6636d26dbab"
   }
 }

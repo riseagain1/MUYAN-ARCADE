@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.3.8　2026-12-28
+
+长期留在同一个对话里，大厅会在你回来操作时尝试检查更新。你可以立即更新、稍后再看或跳过本版。只有你确认且核验成功才换大厅。从旧游戏返回时保留已核验的较新大厅。游戏 001 支持《异时来电》v26.1、新旧存档与来信。
+
+在同一段對話玩了一段時間，再操作大廳時會嘗試檢查更新。你可以立即更新、稍後再看或略過此版本。只有你確認並通過核實才更新大廳。從舊遊戲返回時會保留已核實的較新大廳。遊戲 001 支援《異時來電》v26.1、新舊存檔及來信。
+
+The lobby can check for updates when you return in a long-running chat. Update now, ask again later or skip this version. An update needs your confirmation and a successful check. Returning from an older game keeps the newer verified lobby. Game 001 supports OTHERLINE v26.1, previous saves and letters.
+
 ## v0.3.7　2026-12-28
 
 游戏 001 载入《异时来电》v26.0。对方可能约你再聊，也可能问能否有消息再联系。直接回复即可，明确接受后才会尝试安排通知。旧版启动卡、私人存档和来信继续可用。
