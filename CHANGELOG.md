@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.3.7　2026-12-28
+
+游戏 001 载入《异时来电》v26.0。对方可能约你再聊，也可能问能否有消息再联系。直接回复即可，明确接受后才会尝试安排通知。旧版启动卡、私人存档和来信继续可用。
+
+遊戲 001 載入《異時來電》v26.0。對方可能約你再傾，亦可能問有消息時可否再聯絡你。直接回覆即可，明確接受後才會嘗試安排通知。舊版啟動卡、私人存檔和來信仍然適用。
+
+Game 001 loads OTHERLINE v26.0. Your other self may suggest a time to call or ask to stay in touch. Reply in your own words. The game will only try to schedule a notification after you clearly accept. Older launchers, saves and letters still work.
+
 ## v0.3.6　2026-12-27
 
 游戏 001 载入《异时来电》v25.0。新短片最后四秒有启动卡。把清晰截图单独发给能联网读码的 AI，看到大厅后再发 `/001`。继续支持旧卡和旧档，v25.0 私档可用启动器协助读档。

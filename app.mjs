@@ -1,5 +1,5 @@
-import edition from './edition.mjs?v=0.3.6'
-import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog, gameCommand} from './core.mjs?v=0.3.6'
+import edition from './edition.mjs?v=0.3.7'
+import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog, gameCommand} from './core.mjs?v=0.3.7'
 
 const $ = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
@@ -79,11 +79,8 @@ const help = command => en ? [
   ['04   Resume in a new chat',$('save-en')],
   ['05   Open a friend’s story card',$('mail-en')],
   ['06   Why do my other selves change?','You share a past. Once your paths diverge, each self knows only what they experience or what you pass on. Those experiences can change their judgment and how they speak. Try /recap 2 to see what shaped contact 2’s choices.'],
-  ['07   What happens after a call?','On your first /hangup in OTHERLINE, choose how your other selves can reach you. Skip the choice or use /local for in-game messages only. /hangup ends this exchange and /lobby pauses play. Both keep existing bookings. Check /calls for status.'],
-  ['08   Stay connected','In a ChatGPT text chat with scheduling, use /connect or /once to allow at most one surprise notification in seven days. A contact needs a reason to reach out. Permission never renews automatically. For a planned call, confirm the time and time zone with /book. Only one task can be active per game. Check for platform confirmation.'],
-  ['09   Answer a call','Calls arrive as messages. Use the original chat when possible. Reply directly to a clear incoming message or use /answer. If a new chat opens, return to your game or send the latest private save PNG first. Loading a save never schedules a task.'],
-  ['10   Disconnect','Use /disconnect to stop all outreach in this game and keep progress, or /disconnect 2 for contact 2 alone. /exit pauses outreach and ends play. Both try to cancel matching tasks. If cancellation is unconfirmed, check Scheduled in ChatGPT and cancel there. Use /reconnect or /reconnect 2 to resume. Notifications need fresh permission.'],
-  ['11   Two separate updates','Use /arcade-check then /arcade-upgrade for the lobby. In OTHERLINE use /check then /upgrade for the game. If a check fails you can keep playing.']
+  ['07   Calls and connection settings',$('calls-en')],
+  ['08   Two separate updates','Use /arcade-check then /arcade-upgrade for the lobby. In OTHERLINE use /check then /upgrade for the game. If a check fails you can keep playing.']
 ] : [
   ['01　开机','保存启动卡原图，把原图发到能联网、读二维码的新对话。只看到图片说明时，请 AI 用工具读取 PNG 的 MA_LOBBY 字段或解码二维码。发 /文字 重显文字大厅，发 /配置 查看模型建议。'],
   ['02　选游戏',`单独发 ${command}，保留前面的零。启动器会自动加载最新版。加载失败时，先留在大厅，联网后重发 ${command}。`],
@@ -91,11 +88,8 @@ const help = command => en ? [
   ['04　换个对话继续玩',$('save-zh')],
   ['05　收到朋友的分享卡',$('mail-zh')],
   ['06　为什么另一个我会变？','你们有共同的过去。分岔后，每个自己只知道亲身经历和收到的传话。各自的经历会慢慢改变他们的判断和说话方式。发 /回顾 2，看看哪些事影响了 2 号联系人的选择。'],
-  ['07　挂断后还会来电吗？','在《异时来电》里，第一次 /挂断 可选联系范围。默认 /仅局内，没选也只在游戏里留消息。/挂断 结束这次聊天，/大厅 只暂停，两者都保留已经约好的回电。用 /来电 查看状态。'],
-  ['08　保持连接','在支持定时任务的 ChatGPT 文字对话里发 /保持连接 或 /允许一次。授权七天内最多一次意外通知。只有对方有事想告诉你时才会联系，不自动续期。约定回电另发 /约好 确认时间和时区。同一局同时只安排一个任务，平台确认后才算约好。'],
-  ['09　怎样接听','来电是消息提示。优先在原对话接听，收到明确的来电可以直接回复，或发 /接听。如果通知打开新对话，回原局，或先发最新私人存档原图。读档不会自动创建任务。'],
-  ['10　切断连接','发 /切断连接 停止本局主动联系，保留进度。只停一人发 /切断连接 2。发 /退出 会暂停联系并退出游戏。两种操作都会尝试取消对应的任务，若未确认，请在 ChatGPT 的 Scheduled（定时任务）里检查并取消。发 /重新连接 或 /重新连接 2 恢复后，通知需重新授权。'],
-  ['11　两套更新分开确认','发 /检查大厅更新 后用 /升级大厅 更新启动器。游戏内发 /检查更新 后用 /确认升级 更新游戏。检查失败也能继续玩。']
+  ['07　来电与连接设置',$('calls-zh')],
+  ['08　两套更新分开确认','发 /检查大厅更新 后用 /升级大厅 更新启动器。游戏内发 /检查更新 后用 /确认升级 更新游戏。检查失败也能继续玩。']
 ]
 function lobby(g) {
   const t=g[lang]
@@ -112,7 +106,7 @@ function lobby(g) {
       p.textContent=body
       $('guide').append(p)
     } else {
-      // The static and enhanced pages share the same recovery instructions.
+      // The static and enhanced pages share the same localized help.
       for(const child of body.children) $('guide').append(child.cloneNode(true))
     }
   }
@@ -146,7 +140,7 @@ const onUnavailable = () => {
 }
 const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)')
 if(!motion || motion.matches) onUnavailable()
-else import('./boot.mjs?v=0.3.6').then(({startBoot})=>{
+else import('./boot.mjs?v=0.3.7').then(({startBoot})=>{
   const showReplay=()=>visible('replay',true)
   function play(manual) {
     visible('replay',false)

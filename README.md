@@ -4,7 +4,7 @@
 
 把启动卡发给 AI，在同一段对话里接起《异时来电》。
 
-[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.3.6)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
+[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.3.7)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
 
 ## 三步开机
 
@@ -28,7 +28,7 @@
 | 暂停、返回原处 | `/大厅`、`/继续游戏` |
 | 检查大厅更新、确认升级 | `/检查大厅更新`、`/升级大厅` |
 
-升级只对当前对话生效。下次开机请保存新版启动卡。暂停不会取消已约好的提醒。[关闭提醒](https://riseagain1.github.io/otherline/update/#calls) · [版本记录](CHANGELOG.md)
+升级只对当前对话生效。下次开机请保存新版启动卡。在游戏里收到来电邀请，直接回复即可。暂停不会取消已约好的提醒。[来电与取消方式](https://riseagain1.github.io/otherline/update/#calls) · [版本记录](CHANGELOG.md)
 
 **续玩与读信**　新旧私人存档 PNG 原图都可单独发送。完整 JSON 和启动卡原图放在同一条消息里。私档未加密，请勿转发。分享卡单发即可读信，旧卡可配合当前启动卡使用。[存档工具](https://riseagain1.github.io/otherline/update/#pick) · [读信帮助](https://riseagain1.github.io/otherline/update/#receive)
 
@@ -40,7 +40,7 @@
 
 Send the launcher PNG to your AI and play OTHERLINE in the same chat.
 
-[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.3.6) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
+[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.3.7) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
 
 ### Start in three steps
 
@@ -64,7 +64,7 @@ Send the launcher PNG to your AI and play OTHERLINE in the same chat.
 | Pause · Resume | `/lobby` · `/return` |
 | Check for a lobby update · Confirm | `/arcade-check` · `/arcade-upgrade` |
 
-Upgrades apply to the current chat. Get the latest PNG for new chats. Pausing keeps scheduled reminders active. [Stop reminders](https://riseagain1.github.io/otherline/update/en/#calls) · [Release notes](CHANGELOG.md)
+Upgrades apply to the current chat. Get the latest PNG for new chats. Reply to call invitations in your own words. Pausing keeps scheduled reminders active. [Calls and cancellations](https://riseagain1.github.io/otherline/update/en/#calls) · [Release notes](CHANGELOG.md)
 
 **Saves and letters** Send the original private save PNG alone, including older saves. For backups, send the complete JSON and launcher PNG in one message. Saves are unencrypted. Keep them private. Send a story card alone to read it, or pair an older card with the current launcher. [Save tools](https://riseagain1.github.io/otherline/update/en/#pick) · [Letter help](https://riseagain1.github.io/otherline/update/en/#receive)
 
