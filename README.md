@@ -4,13 +4,13 @@
 
 把启动卡发给 AI，在同一段对话里接起《异时来电》。
 
-[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.4.0)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
+[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.4.1)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
 
 ## 新对话里直接打开
 
-[添加游戏厅](https://muyanlabs.com/play/arcade/) · [香港繁體](https://muyanlabs.com/hk/play/arcade/)。也可以在大厅发 `/配置`，再说「添加游戏厅」。只添加 Arcade，不会同时添加沐衍。让支持跨对话偏好的 AI 保存入口，或把设置页的短句放进自定义指令。新开联网对话，说「打开游戏厅」只会看到菜单。说「我想玩异时来电」可直接选中游戏。若 AI 没有记住，照下面三步用卡开机。
+[添加游戏厅](https://muyanlabs.com/play/arcade/) · [香港繁體](https://muyanlabs.com/hk/play/arcade/)。第一次打开大厅即可用底部的 `/添加游戏厅`（香港繁體 `/加入遊戲廳`）。原来的 `/配置` 和「添加游戏厅」仍然可用。只添加 Arcade，不会同时添加沐衍。让支持跨对话偏好的 AI 保存入口，或把设置页的短句放进自定义指令。新开联网对话，说「打开游戏厅」只会看到菜单。说「我想玩异时来电」可直接选中游戏。若 AI 没有记住，照下面三步用卡开机。
 
-默认只在点名时打开。另行开启推荐后，明确找游戏时，AI 可以推荐一款合适的游戏，等你选中再加载。说「关闭游戏厅推荐」保留入口，或说「移除游戏厅」。请核对 AI 的保存或删除结果。手动添加的短句也可自行替换或删除。续玩仍要保留私人存档。
+选 **1 快捷启动** 仅在点名时打开，选 **2 快捷启动＋智能推荐** 则在你主动找游戏时也可推荐一款，等你选择才加载。先选再确认保存，也可以取消。不会在游戏、来信或读档时插入添加提示。说「关闭游戏厅推荐」保留入口，或说「移除游戏厅」。请核对 AI 的保存或删除结果。手动添加的短句也可自行替换或删除。续玩仍要保留私人存档。
 
 ## 三步开机
 
@@ -52,13 +52,13 @@
 
 Send the launcher PNG to your AI and play OTHERLINE in the same chat.
 
-[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.4.0) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
+[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.4.1) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
 
 ### Open Arcade in a new chat
 
-[Add Arcade](https://muyanlabs.com/en/play/arcade/) or send `/models` in the lobby and say “Add Arcade”. This adds only Arcade. Ask a compatible AI to save the shortcut across chats or put the setup sentence in custom instructions. In a new online chat, “Open MUYAN Arcade” shows just the menu. “Play OTHERLINE” selects the game directly. If your AI forgets the shortcut, use the pass below.
+[Add Arcade](https://muyanlabs.com/en/play/arcade/) or send `/addarcade` at the bottom of the first lobby. `/models` and “Add Arcade” still work. This adds only Arcade. Ask a compatible AI to save the shortcut across chats or put the setup sentence in custom instructions. In a new online chat, “Open MUYAN Arcade” shows just the menu. “Play OTHERLINE” selects the game directly. If your AI forgets the shortcut, use the pass below.
 
-By default Arcade responds only when named. Opt in separately to get a suggestion when you ask for a game. You still choose before it loads. Say “Turn off Arcade recommendations” to keep just the shortcut, or “Remove Arcade”. Check for confirmation from your AI. You can also edit or delete a sentence you added manually. Keep a private save for your progress.
+Pick **1 Quick launch** to open by name or **2 Quick launch + smart suggestions** to also get a suggestion when you ask for a game. Confirm to save your choice or cancel. You still choose before a game loads. There are no shortcut prompts during games, letters or save recovery. Say “Turn off Arcade recommendations” to keep just the shortcut, or “Remove Arcade”. Check for confirmation from your AI. You can also edit or delete a sentence you added manually. Keep a private save for your progress.
 
 ### Start in three steps
 

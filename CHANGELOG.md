@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.4.1　2026-12-29　首次开厅即可添加 · Add from the first lobby
+
+首次开厅时，直接用底部的 `/添加游戏厅` 选择「快捷启动」或「快捷启动＋智能推荐」。确认后才保存，随时可以取消。[设置游戏厅](https://muyanlabs.com/play/arcade/)。
+
+首次開啟大廳時，直接用底部的 `/加入遊戲廳` 選擇「快捷啟動」或「快捷啟動＋智能推薦」。確認後才儲存，隨時可以取消。[設定遊戲廳](https://muyanlabs.com/hk/play/arcade/)。
+
+Use `/addarcade` at the bottom of the first lobby to choose Quick launch or Quick launch + smart suggestions. Confirm to save or cancel. [Set up Arcade](https://muyanlabs.com/en/play/arcade/).
+
 ## v0.4.0　2026-12-29　下次直接打开游戏厅 · Open Arcade in a new chat
 
 [添加游戏厅](https://muyanlabs.com/play/arcade/)后，在能记住偏好并联网的 AI 里说「打开游戏厅」。默认点名才开，找游戏时推荐需另外开启。也可以在大厅发 `/配置` 查看入口。进度仍用私人存档，旧卡、来信和《异时来电》v26.2 保持原样。
