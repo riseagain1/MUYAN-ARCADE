@@ -4,7 +4,7 @@
 
 把启动卡发给 AI，在同一段对话里接起《异时来电》。
 
-[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.4.2)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
+[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.4.3)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
 
 ## 新对话里直接打开
 
@@ -32,9 +32,11 @@
 | --- | --- |
 | 重显菜单、查看配置建议 | `/文字`、`/配置` |
 | 暂停、返回原处 | `/Arcade`、`/继续游戏` |
-| 检查 Arcade 更新、确认升级 | `/检查Arcade更新`、`/升级Arcade` |
+| 检查当前应用、确认升级 | `/检查更新`、`/确认升级` |
 
 **同一段对话玩了很久？** 大厅在首次选择游戏时尝试静默查新。此后距上次检查满 72 小时，再操作大厅时才会重查。时间不可靠时改按 50 条玩家消息估算。联网和记忆能力会影响结果，离开对话后不会后台推送。
+
+在大厅检查 Arcade，在游戏里检查《异时来电》。核对应用名和版本后，单独发 `/确认升级`。用 `/大厅` 暂停游戏后，请重新检查。指定大厅仍可用 `/检查Arcade更新`、`/升级Arcade`。
 
 看到版本提示可以回「现在更新 Arcade」「稍后」或「跳过本版」。稍后等 3 天，忽略则 7 天后最多再提醒一次。说「关闭 Arcade 更新提醒」即可停用自动检查，也可以说「恢复 Arcade 更新提醒」。手动检查始终可用。只有明确确认、再次核验通过才会更新 Arcade，游戏进度保留。旧对话如不认识新命令，请用原有的 `/检查大厅更新` 和 `/升级大厅`。
 
@@ -52,7 +54,7 @@
 
 Send the launcher PNG to your AI and play OTHERLINE in the same chat.
 
-[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.4.2) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
+[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.4.3) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
 
 ### Open Arcade in a new chat
 
@@ -80,9 +82,11 @@ Pick **1 Quick launch** to open by name or **2 Quick launch + smart suggestions*
 | --- | --- |
 | Show menu · Check compatibility | `/text` · `/models` |
 | Pause · Resume | `/Arcade` · `/return` |
-| Check for a lobby update · Confirm | `/arcade-check` · `/arcade-upgrade` |
+| Check the current app · Confirm | `/check-update` · `/confirm-upgrade` |
 
 **Playing in one chat for a long time?** The lobby tries a quiet check when you first select a game. It can check again on lobby input 72 hours after the last attempt. If time is unreliable, it uses 50 player messages instead. Checks depend on the AI’s web access and memory. Leaving the chat never triggers a background notification.
+
+Check Arcade in the lobby and OTHERLINE during play. Verify the name and version, then send `/confirm-upgrade` on its own. Check again after switching, including when you pause with `/lobby`. Older cards still accept `/arcade-check` and `/arcade-upgrade` for the lobby, and `/check` and `/upgrade` in game.
 
 When an offer appears, reply “Update lobby now”, “Later” or “Skip this version”. Later waits 3 days. An ignored offer can return once after 7 days. Say “Turn off lobby update reminders” to stop automatic checks or “Resume lobby update reminders” to enable them again. Manual checks remain available, including in older chats. The lobby updates only after explicit confirmation and successful verification. Play resumes with your progress intact.
 

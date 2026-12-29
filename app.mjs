@@ -1,5 +1,5 @@
-import edition from './edition.mjs?v=0.4.2'
-import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog, gameCommand} from './core.mjs?v=0.4.2'
+import edition from './edition.mjs?v=0.4.3'
+import {readVersion, compare, fetchText, lobbyOffer, confirmLobby, validateCatalog, gameCommand} from './core.mjs?v=0.4.3'
 
 const $ = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
@@ -16,7 +16,7 @@ const tr = (zh,eng) => en ? eng : zh
 const set = (id,value) => { $(id).textContent=value }
 const visible = (id,on) => { $(id).hidden=!on }
 const games = validateCatalog(edition.games)
-let offered = ''
+let offered = null
 document.documentElement.lang=tr('zh-Hans','en')
 if(en){
   document.title='MUYAN Arcade · Your AI is the console.'
@@ -30,8 +30,8 @@ const labels={
   chooseLabel:['获取启动卡原图','Get launcher PNG'], question:['在 AI 对话里玩','Play in your AI chat'],
   intro:['播放竖屏开机动画 · 9 秒','Watch the portrait intro · 9s'], replayLabel:['重播动画','Replay intro'],
   record:['有存档？在新对话里单独发私人存档原图续玩。','Have a save? Send just the original private PNG in a new chat.'],
-  saves:['存档管理 ↗','Manage saves ↗'], check:['检查 Arcade 更新','Check for updates'], notes:['版本记录','Release notes'],
-  getPass:['保存启动卡原图 · PNG','Download launcher PNG'], upgrade:['确认升级','Update lobby'],
+  saves:['存档管理 ↗','Manage saves ↗'], check:['检查更新','Check for updates'], notes:['版本记录','Release notes'],
+  getPass:['保存启动卡原图 · PNG','Download launcher PNG'], upgrade:['确认升级','Confirm upgrade'],
   send:['把启动卡原图发到一个能联网的新对话。','Send the original PNG in a new AI chat with web access.'],
   recovery:['只看到图片说明？请 AI 读取 PNG 的 MA_LOBBY 或解码二维码。用 /文字 重显菜单。','Only seeing an image description? Ask your AI to read the PNG’s MA_LOBBY field or decode the QR. Use /text to show the menu again.']
 }
@@ -90,7 +90,7 @@ const help = command => en ? [
   ['05   Open a friend’s story card',$('mail-en')],
   ['06   Why do my other selves change?','You share a past. Once your paths diverge, each self knows only what they experience or what you pass on. Those experiences can change their judgment and how they speak. Try /recap 2 to see what shaped contact 2’s choices.'],
   ['07   Calls and connection settings',$('calls-en')],
-  ['08   Update the lobby or the game','For the lobby, use /arcade-check and confirm with /arcade-upgrade. For OTHERLINE, use /check and /upgrade. Updating the lobby keeps your progress and leaves the original PNG unchanged. The Arcade 08 pass from Muyan Labs reads the online lobby in each new chat.'],
+  ['08   Update the lobby or the game','Send /check-update to check Arcade in the lobby or OTHERLINE during play. Verify the name and version, then send /confirm-upgrade. Check again after switching. Older cards accept /arcade-check and /arcade-upgrade for the lobby and /check and /upgrade for the game. Updating the lobby keeps your progress and leaves the original PNG unchanged. The Arcade 08 pass from Muyan Labs reads the online lobby in each new chat.'],
   ['09   Reminders in this chat','The lobby checks when you first select a game and on later lobby input after 72 hours, or 50 player messages when time is unreliable. Reply “Update lobby now”, “Later” for 3 days or “Skip this version”. Ignore the offer for at most one repeat after 7 days. Say “Turn off lobby update reminders” or “Resume lobby update reminders”. No background notifications.'],
   ['10   Open in a new chat','Send /addarcade from the first lobby. Pick 1 Quick launch or 2 Quick launch + smart suggestions, then confirm. With a compatible AI, say “Open MUYAN Arcade” in a new online chat. You can turn them off or remove Arcade. Keep your private save for progress.']
 ] : [
@@ -101,7 +101,7 @@ const help = command => en ? [
   ['05　收到朋友的分享卡',$('mail-zh')],
   ['06　为什么另一个我会变？','你们有共同的过去。分岔后，每个自己只知道亲身经历和收到的传话。各自的经历会慢慢改变他们的判断和说话方式。发 /回顾 2，看看哪些事影响了 2 号联系人的选择。'],
   ['07　来电与连接设置',$('calls-zh')],
-  ['08　更新 Arcade 或游戏','发 /检查Arcade更新 后用 /升级Arcade 确认。游戏内发 /检查更新 后用 /确认升级 更新游戏。升级 Arcade 保留游戏进度，不会改变已保存的图片。Muyan Labs 的 Arcade 08 卡在新对话中联网读取当前大厅。'],
+  ['08　更新 Arcade 或游戏','发 /检查更新，在大厅查 Arcade，游戏里查《异时来电》。核对名称和版本后单发 /确认升级。返回大厅或继续游戏后请重查。旧卡如不识别新指令，请用 /检查大厅更新 和 /升级大厅。升级 Arcade 保留游戏进度，不会改变已保存的图片。Muyan Labs 的 Arcade 08 卡在新对话中联网读取当前大厅。'],
   ['09　同一对话里的提醒','首次选游戏时大厅尝试查新。满 72 小时后再操作大厅才会重查，时间不可靠时按 50 条玩家消息估算。看到提示可回「现在更新 Arcade」「稍后」或「跳过本版」。稍后等 3 天，忽略则 7 天后最多再提一次。可以说「关闭 Arcade 更新提醒」或「恢复 Arcade 更新提醒」。离开后不会后台推送。'],
   ['10　新对话里直接打开','首次打开 Arcade 即可发 /添加Arcade。选 1 快捷启动或 2 快捷启动＋智能推荐，确认后请支持跨对话偏好的 AI 保存入口，下次在新的联网对话说「打开 Arcade」。随时可以关闭推荐或移除 Arcade。进度仍用私人存档。']
 ]
@@ -154,7 +154,7 @@ const onUnavailable = () => {
 }
 const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)')
 if(!motion || motion.matches) onUnavailable()
-else import('./boot.mjs?v=0.4.2').then(({startBoot})=>{
+else import('./boot.mjs?v=0.4.3').then(({startBoot})=>{
   const showReplay=()=>visible('replay',true)
   function play(manual) {
     visible('replay',false)
@@ -171,19 +171,21 @@ function busy(state) {
   $('check').disabled=state
   $('upgrade').disabled=state
 }
-async function check() {
+async function check(manual=false) {
   busy(true)
   visible('notice',false)
-  offered=''
+  offered=null
   set('status',tr('正在检查 Arcade 版本…','Checking lobby version…'))
   try {
     const v=readVersion(await fetchText('version.txt'))
     const relation=compare(v,edition.version)
     if(relation>0) {
-      offered=v
-      set('noticeText',tr('Arcade v'+v+' 已发布。升级会刷新网页，AI 对话不受影响。','Lobby v'+v+' is available. This reloads the page and leaves AI chats alone.'))
+      if(manual) offered=await lobbyOffer(edition.version,v,lang)
+      const change='Arcade v'+edition.version+' → v'+v
+      set('noticeText',change+tr(manual?'。升级会刷新网页，AI 对话不受影响。':'。请点击「检查更新」核对版本。',
+                                manual?'. This reloads the page and leaves AI chats alone.':'. Select “Check for updates” to verify.'))
       visible('notice',true)
-      visible('upgrade',true)
+      visible('upgrade',manual)
       set('status',tr('可升级到 v','Update available · v')+v)
     } else if(relation===0) set('status',tr('Arcade 已是最新版','Lobby is up to date'))
     else throw Error('Older server')
@@ -191,18 +193,20 @@ async function check() {
     set('status',tr('暂时无法核对 Arcade 版本，可继续使用当前版。','Could not verify the lobby. You can keep using this version.'))
   } finally {busy(false)}
 }
-$('check').onclick=check
+$('check').onclick=()=>check(true)
 $('upgrade').onclick=async()=>{
   if(!offered) return
+  const pending=offered
+  offered=null
   busy(true)
   try {
     set('noticeText',tr('正在核实新版 Arcade…','Verifying the new lobby…'))
-    await verifiedUpdate(edition.version,offered,lang)
+    await confirmLobby(edition.version,pending,lang)
     const next=new URL(location.href)
-    next.searchParams.set('release',offered)
+    next.searchParams.set('release',pending.offered)
     location.replace(next.href)
   } catch {
-    offered=''
+    offered=null
     visible('upgrade',false)
     set('noticeText',tr('新版未通过核对，仍使用当前版本。请稍后重新检查。','Update not verified. Your current lobby is still available. Check again later.'))
     set('status',tr('未升级','No update installed'))

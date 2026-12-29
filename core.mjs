@@ -108,6 +108,25 @@ export async function readGame(game, lang, get=fetchText) {
   requireThat(readVersion(await get(game.base+'version.txt'), game.product)===version, 'Game changed during load')
   return {version, url, rules}
 }
+// Manual checks bind the displayed offer to the public manifest, without
+// downloading a numbered launcher or replacing anything before consent.
+export async function lobbyOffer(current, offered, lang, get=fetchText) {
+  requireThat(locales.includes(lang) && semver.test(current) && semver.test(offered) && compare(offered,current)>0)
+  const manifest = JSON.parse(await get('manifest.json'))
+  requireThat(manifest.protocol===1 && manifest.version===offered)
+  const digest=manifest.prompts[lang], catalog=manifest.catalog, card=manifest.cards[lang]
+  requireThat([digest,catalog,card].every(v=>typeof v==='string' && /^[0-9a-f]{64}$/.test(v)))
+  return Object.freeze({app:'MUYAN ARCADE',current,offered,lang,digest,catalog,card})
+}
+
+export async function confirmLobby(current, pending, lang, get=fetchText) {
+  requireThat(pending?.app==='MUYAN ARCADE' && pending.current===current && pending.lang===lang)
+  const release=await verifiedUpdate(current,pending.offered,lang,get)
+  requireThat(release.prompts[lang]===pending.digest && release.catalog===pending.catalog &&
+              release.cards[lang]===pending.card, 'Changed release')
+  return release
+}
+
 export async function verifiedUpdate(current, offered, lang, get=fetchText) {
   requireThat(locales.includes(lang) && compare(offered,current)>0)
   const check = async () => requireThat(readVersion(await get('version.txt'))===offered, 'Changed offer')
@@ -118,7 +137,8 @@ export async function verifiedUpdate(current, offered, lang, get=fetchText) {
   const prompt = validateLauncher(await get(path+lang+'.txt'), lang, offered)
   requireThat(await sha256(prompt)===release.prompts[lang])
   const fresh = JSON.parse(await get('manifest.json'))
-  requireThat(fresh.version===offered && fresh.prompts[lang]===release.prompts[lang] && fresh.catalog===release.catalog)
+  requireThat(fresh.protocol===1 && fresh.version===offered && fresh.prompts[lang]===release.prompts[lang] &&
+              fresh.catalog===release.catalog && fresh.cards[lang]===release.cards[lang])
   await check()
   return release
 }

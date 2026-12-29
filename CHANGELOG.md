@@ -1,5 +1,13 @@
 # MUYAN Arcade · Release notes
 
+## v0.4.3　2026-12-29　MUYAN Arcade
+
+[打开 Arcade](https://muyanlabs.com/play/arcade/) · `/检查更新` 在大厅查 Arcade，在游戏中查《异时来电》。核对名称和版本后单发 `/确认升级`。切换后请重查。旧卡和原指令继续可用。
+
+[開啟 Arcade](https://muyanlabs.com/hk/play/arcade/) · `/檢查更新` 在大廳查 Arcade，在遊戲內查《異時來電》。核對名稱及版本後單獨傳送 `/確認升級`。切換後請重新檢查。舊卡及原有指令繼續適用。
+
+[Open Arcade](https://muyanlabs.com/en/play/arcade/) · Use `/check-update` for Arcade in the lobby or OTHERLINE during play. Check the name and version, then send `/confirm-upgrade` on its own. Check again after switching. Earlier cards and commands still work.
+
 ## v0.4.2　2026-12-29　MUYAN Arcade
 
 [添加 MUYAN Arcade](https://muyanlabs.com/play/arcade/) · 首次打开时发 `/添加Arcade`。确认保存后，新对话说「打开 Arcade」。旧卡、中文说法和指令仍然有效。
