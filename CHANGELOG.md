@@ -1,5 +1,13 @@
 # MUYAN Arcade · Release notes
 
+## v0.4.5　2026-12-29　MUYAN Arcade
+
+[简体中文](https://muyanlabs.com/play/arcade/) · 打开 Arcade 仍直接进大厅。启用智能推荐后，主动找游戏时先读小目录，选中后才按需读取完整入口。旧卡仍可用，更新智能推荐设置即可采用新流程。
+
+[香港繁體](https://muyanlabs.com/hk/play/arcade/) · 打開 Arcade 仍直接進入大廳。啟用智能推薦後，主動找遊戲時先讀取小目錄，選擇後才按需要讀取完整入口。舊卡仍可使用，更新智能推薦設定即可採用新流程。
+
+[English](https://muyanlabs.com/en/play/arcade/) · Opening Arcade still takes you to the lobby. With smart suggestions enabled, asking for a game checks a small catalog first. After you choose, Arcade loads the full entry only if needed. Existing cards work. Update older smart preferences for this flow.
+
 ## v0.4.4　2026-12-29　MUYAN Arcade
 
 [简体中文](https://muyanlabs.com/play/arcade/) · 在线入口支持可选匿名统计，区分收到推荐、明确选择和实际启动。离线卡仍为 0.4.3，原卡继续可用。无需重新保存偏好。

@@ -4,13 +4,15 @@
 
 把启动卡发给 AI，在同一段对话里接起《异时来电》。
 
-[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.4.4)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
+[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.4.5)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
 
 ## 新对话里直接打开
 
 [添加 MUYAN Arcade](https://muyanlabs.com/play/arcade/) · [香港繁體](https://muyanlabs.com/hk/play/arcade/)。第一次打开 Arcade 即可用底部的 `/添加Arcade`（香港繁體 `/加入Arcade`）。`/配置` 和原有中文指令仍然可用。只添加 Arcade，不会同时添加 MUYAN。让支持跨对话偏好的 AI 保存入口，或把设置页的短句放进自定义指令。新开联网对话，说「打开 Arcade」只会看到菜单。说「我想玩异时来电」可直接选中游戏。若 AI 没有记住，照下面三步用卡开机。
 
 选 **1 快捷启动** 仅在点名时打开，选 **2 快捷启动＋智能推荐** 则在你主动找游戏时也可推荐一款，等你选择才加载。先选再确认保存，也可以取消。不会在游戏、来信或读档时插入添加提示。说「关闭 Arcade 推荐」保留入口，或说「移除 Arcade」。请核对 AI 的保存或删除结果。手动添加的短句也可自行替换或删除。续玩仍要保留私人存档。
+
+智能推荐会先查小目录，等你明确选中游戏后才按需读取完整入口。已有完整入口时会复用。旧设置仍可用。要采用分步读取的方式，请更新之前保存的智能推荐设置。
 
 ## 三步开机
 
@@ -46,7 +48,7 @@
 
 **续玩与读信**　新旧私人存档 PNG 原图都可单独发送。完整 JSON 和启动卡原图放在同一条消息里。私档未加密，请勿转发。分享卡单发即可读信，旧卡可配合当前启动卡使用。[存档工具](https://riseagain1.github.io/otherline/update/#pick) · [读信帮助](https://riseagain1.github.io/otherline/update/#receive)
 
-**匿名统计**　网页统计访问、下载点击和手动查新，尊重 DNT 与 GPC。文字大厅离线开机，选游戏时可统计规则请求次数。支持此功能并已获匿名统计授权的 AI 还可报告添加入口展示、模式选择、保存结果、快捷唤起、推荐展示与选择、实际启动、开关及移除。统计不影响运行。这些次数不等于玩家人数。统计不保存对话、存档、IP 或玩家标识。
+**匿名统计**　网页统计访问、下载点击和手动查新，尊重 DNT 与 GPC。官网可分别汇总快捷入口、小目录和选中后的入口读取次数。拒绝统计时可改读 GitHub 备用入口。读取次数无法确认游戏是否成功启动。文字大厅离线开机，选游戏时可统计规则请求次数。支持此功能并已获匿名统计授权的 AI 还可报告添加入口展示、模式选择、保存结果、快捷唤起、推荐展示与选择、实际启动、开关及移除。统计不影响运行。这些次数不等于玩家人数。统计不保存对话、存档、IP 或玩家标识。
 
 ---
 
@@ -54,13 +56,15 @@
 
 Send the launcher PNG to your AI and play OTHERLINE in the same chat.
 
-[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.4.4) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
+[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.4.5) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
 
 ### Open Arcade in a new chat
 
 [Add MUYAN Arcade](https://muyanlabs.com/en/play/arcade/) or send `/addarcade` at the bottom of the first lobby. `/models` and “Add Arcade” still work. This adds only Arcade. Ask a compatible AI to save the shortcut across chats or put the setup sentence in custom instructions. In a new online chat, “Open MUYAN Arcade” shows just the menu. “Play OTHERLINE” selects the game directly. If your AI forgets the shortcut, use the pass below.
 
 Pick **1 Quick launch** to open by name or **2 Quick launch + smart suggestions** to also get a suggestion when you ask for a game. Confirm to save your choice or cancel. You still choose before a game loads. There are no shortcut prompts during games, letters or save recovery. Say “Turn off Arcade recommendations” to keep just the shortcut, or “Remove Arcade”. Check for confirmation from your AI. You can also edit or delete a sentence you added manually. Keep a private save for your progress.
+
+Smart suggestions look up a small catalog first. After you choose a game, Arcade loads the full entry only if it needs it. Existing shortcuts still work. Replace an older smart preference to use this two-step flow.
 
 ### Start in three steps
 
@@ -96,4 +100,4 @@ Reply to call invitations in your own words. Pausing keeps scheduled reminders a
 
 **Saves and letters** Send the original private save PNG alone, including older saves. For backups, send the complete JSON and launcher PNG in one message. Saves are unencrypted. Keep them private. Send a story card alone to read it, or pair an older card with the current launcher. [Save tools](https://riseagain1.github.io/otherline/update/en/#pick) · [Letter help](https://riseagain1.github.io/otherline/update/en/#receive)
 
-**Anonymous counts** Web visits, download clicks and manual update checks respect DNT and GPC. The text lobby opens offline. Selecting a game may register a request for its rules. With permission, compatible hosts may also report shortcut offers, choices, save results, launches, suggestions, selections, confirmed starts and settings changes. Play works without reports. These counts cannot tell us how many people played. Analytics store no chats, saves, IP addresses or player IDs.
+**Anonymous counts** Web visits, download clicks and manual update checks respect DNT and GPC. The site can count separate reads of the shortcut, the catalog and the entry after selection. The shortcut uses a GitHub fallback on opt-out. A read alone cannot confirm a successful launch. The text lobby opens offline. Selecting a game may register a request for its rules. With permission, compatible hosts may also report shortcut offers, choices, save results, launches, suggestions, selections, confirmed starts and settings changes. Play works without reports. These counts cannot tell us how many people played. Analytics store no chats, saves, IP addresses or player IDs.
