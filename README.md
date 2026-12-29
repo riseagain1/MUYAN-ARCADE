@@ -4,7 +4,7 @@
 
 把启动卡发给 AI，在同一段对话里接起《异时来电》。
 
-[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.4.3)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
+[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.4.4)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
 
 ## 新对话里直接打开
 
@@ -46,7 +46,7 @@
 
 **续玩与读信**　新旧私人存档 PNG 原图都可单独发送。完整 JSON 和启动卡原图放在同一条消息里。私档未加密，请勿转发。分享卡单发即可读信，旧卡可配合当前启动卡使用。[存档工具](https://riseagain1.github.io/otherline/update/#pick) · [读信帮助](https://riseagain1.github.io/otherline/update/#receive)
 
-**匿名统计**　网页统计访问、下载点击和手动查新，尊重 DNT 与 GPC。文字大厅离线开机，选游戏时可统计规则请求次数。这些次数不等于玩家人数。统计不保存对话、存档、IP 或玩家标识。
+**匿名统计**　网页统计访问、下载点击和手动查新，尊重 DNT 与 GPC。文字大厅离线开机，选游戏时可统计规则请求次数。支持此功能并已获匿名统计授权的 AI 还可报告添加入口展示、模式选择、保存结果、快捷唤起、推荐展示与选择、实际启动、开关及移除。统计不影响运行。这些次数不等于玩家人数。统计不保存对话、存档、IP 或玩家标识。
 
 ---
 
@@ -54,7 +54,7 @@
 
 Send the launcher PNG to your AI and play OTHERLINE in the same chat.
 
-[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.4.3) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
+[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.4.4) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
 
 ### Open Arcade in a new chat
 
@@ -96,4 +96,4 @@ Reply to call invitations in your own words. Pausing keeps scheduled reminders a
 
 **Saves and letters** Send the original private save PNG alone, including older saves. For backups, send the complete JSON and launcher PNG in one message. Saves are unencrypted. Keep them private. Send a story card alone to read it, or pair an older card with the current launcher. [Save tools](https://riseagain1.github.io/otherline/update/en/#pick) · [Letter help](https://riseagain1.github.io/otherline/update/en/#receive)
 
-**Anonymous counts** Web visits, download clicks and manual update checks respect DNT and GPC. The text lobby opens offline. Selecting a game may register a request for its rules. These counts cannot tell us how many people played. Analytics store no chats, saves, IP addresses or player IDs.
+**Anonymous counts** Web visits, download clicks and manual update checks respect DNT and GPC. The text lobby opens offline. Selecting a game may register a request for its rules. With permission, compatible hosts may also report shortcut offers, choices, save results, launches, suggestions, selections, confirmed starts and settings changes. Play works without reports. These counts cannot tell us how many people played. Analytics store no chats, saves, IP addresses or player IDs.

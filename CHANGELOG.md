@@ -1,5 +1,13 @@
 # MUYAN Arcade · Release notes
 
+## v0.4.4　2026-12-29　MUYAN Arcade
+
+[简体中文](https://muyanlabs.com/play/arcade/) · 在线入口支持可选匿名统计，区分收到推荐、明确选择和实际启动。离线卡仍为 0.4.3，原卡继续可用。无需重新保存偏好。
+
+[香港繁體](https://muyanlabs.com/hk/play/arcade/) · 網上入口支援可選的匿名統計，分開計算收到推薦、明確選擇和實際啟動。離線卡維持 0.4.3，原卡仍可使用。毋須重新儲存偏好。
+
+[English](https://muyanlabs.com/en/play/arcade/) · The online entry supports optional anonymous reports that distinguish suggestions, selections and confirmed starts. The offline pass remains at 0.4.3. Existing cards and preferences still work.
+
 ## v0.4.3　2026-12-29　MUYAN Arcade
 
 [打开 Arcade](https://muyanlabs.com/play/arcade/) · `/检查更新` 在大厅查 Arcade，在游戏中查《异时来电》。核对名称和版本后单发 `/确认升级`。切换后请重查。旧卡和原指令继续可用。
