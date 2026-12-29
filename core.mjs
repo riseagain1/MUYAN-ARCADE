@@ -60,7 +60,8 @@ export function validateLauncher(text, lang, version, games) {
     requireThat(entries.length===games.length, 'Missing game heading')
     for(const g of games) {
       const cmd=gameCommand(g.number)
-      const url=g.base+g[lang].folder+'latest.txt'
+      const file=compare(version,'0.4.6')>=0?'v'+g.known+'.txt':'latest.txt'
+      const url=g.base+g[lang].folder+file
       const route=rules.split('\n').find(line=>line.includes(url))
       const entry=entries.find(block=>block.startsWith('**'+g.number+'　'+g[lang].name))
       requireThat(entry?.includes('**'+cmd+'**') &&
