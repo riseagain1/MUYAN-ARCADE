@@ -1,5 +1,5 @@
-import edition from './edition.mjs?v=0.3.9'
-import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog, gameCommand} from './core.mjs?v=0.3.9'
+import edition from './edition.mjs?v=0.4.0'
+import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog, gameCommand} from './core.mjs?v=0.4.0'
 
 const $ = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
@@ -42,6 +42,10 @@ $('passLang').href=tr('?lang=en#pass','./#pass')
 set('passLang',$('lang').textContent)
 $('lang').onclick=()=>location.assign('?lang='+tr('en','zh'))
 $('intro').href=tr('inline/','inline/?lang=en')
+for (const id of ['addArcade','passSetup']) {
+  $(id).href=tr('https://muyanlabs.com/play/arcade/','https://muyanlabs.com/en/play/arcade/')
+  set(id,tr('添加游戏厅到 AI ↗','Add Arcade to your AI ↗'))
+}
 $('close').setAttribute('aria-label',tr('关闭','Close'))
 $('close').onclick=()=>$('modal').close()
 $('modal').addEventListener('close',()=>{
@@ -81,7 +85,8 @@ const help = command => en ? [
   ['06   Why do my other selves change?','You share a past. Once your paths diverge, each self knows only what they experience or what you pass on. Those experiences can change their judgment and how they speak. Try /recap 2 to see what shaped contact 2’s choices.'],
   ['07   Calls and connection settings',$('calls-en')],
   ['08   Update the lobby or the game','For the lobby, use /arcade-check and confirm with /arcade-upgrade. For OTHERLINE, use /check and /upgrade. Updating the lobby keeps your progress and leaves the original PNG unchanged. The Arcade 08 pass from Muyan Labs reads the online lobby in each new chat.'],
-  ['09   Reminders in this chat','The lobby checks when you first select a game and on later lobby input after 72 hours, or 50 player messages when time is unreliable. Reply “Update lobby now”, “Later” for 3 days or “Skip this version”. Ignore the offer for at most one repeat after 7 days. Say “Turn off lobby update reminders” or “Resume lobby update reminders”. No background notifications.']
+  ['09   Reminders in this chat','The lobby checks when you first select a game and on later lobby input after 72 hours, or 50 player messages when time is unreliable. Reply “Update lobby now”, “Later” for 3 days or “Skip this version”. Ignore the offer for at most one repeat after 7 days. Say “Turn off lobby update reminders” or “Resume lobby update reminders”. No background notifications.'],
+  ['10   Open in a new chat','Say “Add Arcade” or use /models in the lobby. Save the shortcut in a compatible AI, then say “Open MUYAN Arcade” in a new chat with web access. Game suggestions are a separate opt-in. You can turn them off or remove Arcade. Keep your private save for progress.']
 ] : [
   ['01　开机','保存启动卡原图，把原图发到能联网、读二维码的新对话。只看到图片说明时，请 AI 用工具读取 PNG 的 MA_LOBBY 字段或解码二维码。发 /文字 重显文字大厅，发 /配置 查看模型建议。'],
   ['02　选游戏',`单独发 ${command}，保留前面的零。启动器会自动加载最新版。加载失败时，先留在大厅，联网后重发 ${command}。`],
@@ -91,7 +96,8 @@ const help = command => en ? [
   ['06　为什么另一个我会变？','你们有共同的过去。分岔后，每个自己只知道亲身经历和收到的传话。各自的经历会慢慢改变他们的判断和说话方式。发 /回顾 2，看看哪些事影响了 2 号联系人的选择。'],
   ['07　来电与连接设置',$('calls-zh')],
   ['08　更新大厅或游戏','发 /检查大厅更新 后用 /升级大厅 确认。游戏内发 /检查更新 后用 /确认升级 更新游戏。升级大厅保留游戏进度，不会改变已保存的图片。Muyan Labs 的 Arcade 08 卡在新对话中联网读取当前大厅。'],
-  ['09　同一对话里的提醒','首次选游戏时大厅尝试查新。满 72 小时后再操作大厅才会重查，时间不可靠时按 50 条玩家消息估算。看到提示可回「现在更新大厅」「稍后」或「跳过本版」。稍后等 3 天，忽略则 7 天后最多再提一次。可以说「关闭大厅更新提醒」或「恢复大厅更新提醒」。离开后不会后台推送。']
+  ['09　同一对话里的提醒','首次选游戏时大厅尝试查新。满 72 小时后再操作大厅才会重查，时间不可靠时按 50 条玩家消息估算。看到提示可回「现在更新大厅」「稍后」或「跳过本版」。稍后等 3 天，忽略则 7 天后最多再提一次。可以说「关闭大厅更新提醒」或「恢复大厅更新提醒」。离开后不会后台推送。'],
+  ['10　新对话里直接打开','在大厅发 /配置 或说「添加游戏厅」。请支持跨对话偏好的 AI 保存入口，再到新的联网对话说「打开游戏厅」。找游戏时推荐需另行开启。随时可以关闭推荐或移除游戏厅。进度仍用私人存档。']
 ]
 function lobby(g) {
   const t=g[lang]
@@ -142,7 +148,7 @@ const onUnavailable = () => {
 }
 const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)')
 if(!motion || motion.matches) onUnavailable()
-else import('./boot.mjs?v=0.3.9').then(({startBoot})=>{
+else import('./boot.mjs?v=0.4.0').then(({startBoot})=>{
   const showReplay=()=>visible('replay',true)
   function play(manual) {
     visible('replay',false)

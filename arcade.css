@@ -65,14 +65,15 @@ p{line-height:1.6}
 .slot{background:var(--ink);width:76px;height:52px;display:grid;place-items:center;border-radius:6px;border-bottom:5px solid var(--teal);transform:rotate(-7deg);position:relative;box-shadow:0 3px var(--sun),0 6px var(--coral)}
 .slot img{width:32px}
 .manual{margin:10px 0 26px;gap:12px;flex-wrap:wrap;justify-content:start}
-.manual a,.chat-link a,#guide a,#intro{color:var(--teal);text-decoration:underline}
+.manual a,.chat-link a,#guide a,#intro,#addArcade{color:var(--teal);text-decoration:underline}
 .bottom{padding:20px 0 8px;border-top:1px solid var(--line);gap:12px;flex-wrap:wrap;letter-spacing:0;font-size:14px}
 .bottom span{color:var(--teal)}
 #status,#privacy{color:#415456;font:14px/1.5 Arial,sans-serif;letter-spacing:0}
 #status{min-height:30px}
 #privacy{margin:0 0 24px}
 .actions button,.actions a{font:700 14px Arial,sans-serif;text-decoration:underline}
-#intro{font-size:14px;display:inline-flex;align-items:center;gap:8px;min-height:36px}
+#addArcade{margin-inline-start:16px}
+#intro,#addArcade{font-size:14px;display:inline-flex;align-items:center;gap:8px;min-height:36px}
 #intro::before{content:"";width:0;height:0;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor;border-style:solid}
 dialog{max-height:92dvh;max-width:min(94vw,480px);width:100%;background:var(--paper);color:var(--ink);border:3px solid;border-radius:14px;padding:24px;box-shadow:0 5px var(--ink);overscroll-behavior:contain}
 dialog::backdrop{background:#071619b5}

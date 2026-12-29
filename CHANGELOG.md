@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.4.0　2026-12-29　下次直接打开游戏厅 · Open Arcade in a new chat
+
+[添加游戏厅](https://muyanlabs.com/play/arcade/)后，在能记住偏好并联网的 AI 里说「打开游戏厅」。默认点名才开，找游戏时推荐需另外开启。也可以在大厅发 `/配置` 查看入口。进度仍用私人存档，旧卡、来信和《异时来电》v26.2 保持原样。
+
+[加入遊戲廳](https://muyanlabs.com/hk/play/arcade/)後，在支援儲存偏好和上網的 AI 說「打開遊戲廳」。預設只在點名時開啟，找遊戲時的推薦要另行啟用。亦可在大廳輸入 `/配置` 查看入口。進度仍用私人存檔，舊卡、來信和《異時來電》v26.2 維持原樣。
+
+[Add Arcade](https://muyanlabs.com/en/play/arcade/) and say “Open MUYAN Arcade” in a new chat with web access and saved preferences. Game suggestions are a separate opt-in. Find setup under `/models` in the lobby. Keep using private saves for progress. Existing cards, letters and OTHERLINE v26.2 are unchanged.
+
 ## v0.3.9　2026-12-29　像熟人一样聊天 · Texting like old friends
 
 游戏 001 载入《异时来电》v26.2。聊天时只加粗发言人的昵称。有人一句话就回完，有人会接着补一句。熟悉的打字习惯会随各自的经历慢慢变化，群里的人也会互相接话。旧启动卡、私人存档和来信继续可用。
