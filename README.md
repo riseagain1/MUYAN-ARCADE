@@ -1,16 +1,16 @@
-# MUYAN ARCADE
+# MUYAN Arcade
 
 **Your AI is the console.**　·　[Muyan Labs](https://muyanlabs.com/products/arcade/)　·　[English](#english)
 
 把启动卡发给 AI，在同一段对话里接起《异时来电》。
 
-[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.4.1)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
+[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.4.2)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
 
 ## 新对话里直接打开
 
-[添加游戏厅](https://muyanlabs.com/play/arcade/) · [香港繁體](https://muyanlabs.com/hk/play/arcade/)。第一次打开大厅即可用底部的 `/添加游戏厅`（香港繁體 `/加入遊戲廳`）。原来的 `/配置` 和「添加游戏厅」仍然可用。只添加 Arcade，不会同时添加沐衍。让支持跨对话偏好的 AI 保存入口，或把设置页的短句放进自定义指令。新开联网对话，说「打开游戏厅」只会看到菜单。说「我想玩异时来电」可直接选中游戏。若 AI 没有记住，照下面三步用卡开机。
+[添加 MUYAN Arcade](https://muyanlabs.com/play/arcade/) · [香港繁體](https://muyanlabs.com/hk/play/arcade/)。第一次打开 Arcade 即可用底部的 `/添加Arcade`（香港繁體 `/加入Arcade`）。`/配置` 和原有中文指令仍然可用。只添加 Arcade，不会同时添加 MUYAN。让支持跨对话偏好的 AI 保存入口，或把设置页的短句放进自定义指令。新开联网对话，说「打开 Arcade」只会看到菜单。说「我想玩异时来电」可直接选中游戏。若 AI 没有记住，照下面三步用卡开机。
 
-选 **1 快捷启动** 仅在点名时打开，选 **2 快捷启动＋智能推荐** 则在你主动找游戏时也可推荐一款，等你选择才加载。先选再确认保存，也可以取消。不会在游戏、来信或读档时插入添加提示。说「关闭游戏厅推荐」保留入口，或说「移除游戏厅」。请核对 AI 的保存或删除结果。手动添加的短句也可自行替换或删除。续玩仍要保留私人存档。
+选 **1 快捷启动** 仅在点名时打开，选 **2 快捷启动＋智能推荐** 则在你主动找游戏时也可推荐一款，等你选择才加载。先选再确认保存，也可以取消。不会在游戏、来信或读档时插入添加提示。说「关闭 Arcade 推荐」保留入口，或说「移除 Arcade」。请核对 AI 的保存或删除结果。手动添加的短句也可自行替换或删除。续玩仍要保留私人存档。
 
 ## 三步开机
 
@@ -26,17 +26,17 @@
 | --- | --- | --- |
 | `/001` | [异时来电 OTHERLINE](https://riseagain1.github.io/otherline/) | 明年的你发来一条消息。你会回什么？ |
 
-## 大厅指令
+## Arcade 指令
 
 | 想做什么 | 在对话里发送 |
 | --- | --- |
 | 重显菜单、查看配置建议 | `/文字`、`/配置` |
-| 暂停、返回原处 | `/大厅`、`/继续游戏` |
-| 检查大厅更新、确认升级 | `/检查大厅更新`、`/升级大厅` |
+| 暂停、返回原处 | `/Arcade`、`/继续游戏` |
+| 检查 Arcade 更新、确认升级 | `/检查Arcade更新`、`/升级Arcade` |
 
 **同一段对话玩了很久？** 大厅在首次选择游戏时尝试静默查新。此后距上次检查满 72 小时，再操作大厅时才会重查。时间不可靠时改按 50 条玩家消息估算。联网和记忆能力会影响结果，离开对话后不会后台推送。
 
-看到版本提示可以回「现在更新大厅」「稍后」或「跳过本版」。稍后等 3 天，忽略则 7 天后最多再提醒一次。说「关闭大厅更新提醒」即可停用自动检查，也可以说「恢复大厅更新提醒」。手动检查始终可用。只有明确确认、再次核验通过才会更新大厅，游戏进度保留。旧会话可先手动检查一次。
+看到版本提示可以回「现在更新 Arcade」「稍后」或「跳过本版」。稍后等 3 天，忽略则 7 天后最多再提醒一次。说「关闭 Arcade 更新提醒」即可停用自动检查，也可以说「恢复 Arcade 更新提醒」。手动检查始终可用。只有明确确认、再次核验通过才会更新 Arcade，游戏进度保留。旧对话如不认识新命令，请用原有的 `/检查大厅更新` 和 `/升级大厅`。
 
 **保留哪张卡？** [Muyan Labs 的 Arcade 08](https://muyanlabs.com/products/arcade/) 每次在新对话联网读取当前大厅。这里下载的 PNG 自带离线菜单，更新只在当前对话生效，原图不会改变。开新对话时可重新保存这里的 PNG。
 
@@ -52,11 +52,11 @@
 
 Send the launcher PNG to your AI and play OTHERLINE in the same chat.
 
-[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.4.1) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
+[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.4.2) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
 
 ### Open Arcade in a new chat
 
-[Add Arcade](https://muyanlabs.com/en/play/arcade/) or send `/addarcade` at the bottom of the first lobby. `/models` and “Add Arcade” still work. This adds only Arcade. Ask a compatible AI to save the shortcut across chats or put the setup sentence in custom instructions. In a new online chat, “Open MUYAN Arcade” shows just the menu. “Play OTHERLINE” selects the game directly. If your AI forgets the shortcut, use the pass below.
+[Add MUYAN Arcade](https://muyanlabs.com/en/play/arcade/) or send `/addarcade` at the bottom of the first lobby. `/models` and “Add Arcade” still work. This adds only Arcade. Ask a compatible AI to save the shortcut across chats or put the setup sentence in custom instructions. In a new online chat, “Open MUYAN Arcade” shows just the menu. “Play OTHERLINE” selects the game directly. If your AI forgets the shortcut, use the pass below.
 
 Pick **1 Quick launch** to open by name or **2 Quick launch + smart suggestions** to also get a suggestion when you ask for a game. Confirm to save your choice or cancel. You still choose before a game loads. There are no shortcut prompts during games, letters or save recovery. Say “Turn off Arcade recommendations” to keep just the shortcut, or “Remove Arcade”. Check for confirmation from your AI. You can also edit or delete a sentence you added manually. Keep a private save for your progress.
 
@@ -74,12 +74,12 @@ Pick **1 Quick launch** to open by name or **2 Quick launch + smart suggestions*
 | --- | --- | --- |
 | `/001` | [OTHERLINE](https://riseagain1.github.io/otherline/?lang=en) | You just got a text from yourself a year from now. What will you say? |
 
-### Lobby commands
+### Arcade commands
 
 | Action | Send in chat |
 | --- | --- |
 | Show menu · Check compatibility | `/text` · `/models` |
-| Pause · Resume | `/lobby` · `/return` |
+| Pause · Resume | `/Arcade` · `/return` |
 | Check for a lobby update · Confirm | `/arcade-check` · `/arcade-upgrade` |
 
 **Playing in one chat for a long time?** The lobby tries a quiet check when you first select a game. It can check again on lobby input 72 hours after the last attempt. If time is unreliable, it uses 50 player messages instead. Checks depend on the AI’s web access and memory. Leaving the chat never triggers a background notification.

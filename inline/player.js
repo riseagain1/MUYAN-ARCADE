@@ -10,7 +10,7 @@ if(en) {
   $('game').textContent='OTHERLINE'
   $('pitch').textContent='You just got a text from yourself a year from now. What will you say?'
   $('send').textContent='Back in your chat, send'
-  $('lobby').textContent='Web lobby'
+  $('lobby').textContent='Back to Arcade'
   $('lobby').href='../?lang=en&from=intro'
   replay.textContent='Play intro'
   skip.textContent='Skip ›'

@@ -25,13 +25,14 @@ button:disabled{opacity:.65;cursor:wait}
 button:focus-visible,a:focus-visible{outline:3px solid #3278d8;outline-offset:4px}
 #lang{border:1px solid #b6b69f;padding:7px 11px;font:bold 14px var(--mono);border-radius:4px}
 #help{font-size:15px;min-height:40px}
-.heading{margin:54px 0 27px;align-items:end}
+.heading{margin:54px 0 27px;align-items:end;gap:12px;flex-wrap:wrap}
 h1,h2,p{margin:0}
 .kicker,.caption,.badge,.bottom,#status,.bars,#latin{font:700 13px/1.2 var(--mono);letter-spacing:1.5px}
 .kicker{color:var(--teal);display:flex;gap:9px;align-items:center}
 .kicker b,.badge i{height:8px;width:8px;background:var(--coral);display:inline-block}
 h1{font-size:clamp(34px,4.6vw,62px);letter-spacing:-.045em;line-height:1.18;margin-top:10px;font-weight:900}
-.slogan{font-weight:900;font-size:clamp(22px,2.55vw,38px);line-height:.96;letter-spacing:-.05em}
+.slogan{white-space:pre;font-weight:900;font-size:clamp(22px,2.55vw,38px);line-height:.96;letter-spacing:-.05em}
+.slogan:lang(zh){line-height:1.15;letter-spacing:0}
 .slogan span{color:var(--coral)}
 .announcement{margin-bottom:20px;padding:14px 18px;background:var(--ink);color:var(--paper);font-size:15px;gap:14px}
 .announcement button{color:#ffbf55;text-decoration:underline;flex:none}
@@ -122,8 +123,8 @@ dialog p{margin:12px 0 18px}
  .shell{width:90%}.nav{height:62px}.brand{width:56%;gap:5%}.links{gap:13px}
  #help{font-size:14px}#lang{padding:6px 8px}
  .stripe{height:6px}
- .heading{margin:25px 0 17px}h1{font-size:34px;margin-top:7px}
- .slogan{font-size:19px}.kicker{font-size:10px}
+ .heading{margin:25px 0 17px}h1{font-size:clamp(25px,7.8vw,34px);margin-top:7px}
+ .slogan{font-size:min(4.5vw,19px)}.kicker{font-size:10px}
  .cabinet{border-width:2px;box-shadow:0 4px var(--ink)}
  .screen{border-bottom-width:2px}.badge{left:12px;top:auto;bottom:11px;font-size:11px;padding:5px 8px}
  .side{padding:20px 18px 23px}.caption{font-size:11px}.bars i{width:8px;height:14px}
@@ -133,7 +134,7 @@ dialog p{margin:12px 0 18px}
  .bottom{font-size:13px;row-gap:16px}#status{padding-top:6px}
 }
 @media(max-width:360px){
- .slogan{font-size:16px}.kicker{letter-spacing:.6px}.links{gap:8px}
+ .kicker{letter-spacing:.6px}.links{gap:8px}
  .title{gap:6px}#latin{letter-spacing:1px}.slot{display:none}
  #transfer{grid-template-columns:1fr}
  .side{padding:18px 15px}dialog{padding:15px}.dialogTop{gap:6px}.dialogTop h2{font-size:17px}

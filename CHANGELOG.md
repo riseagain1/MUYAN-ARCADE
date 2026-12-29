@@ -1,4 +1,12 @@
-# MUYAN ARCADE · Release notes
+# MUYAN Arcade · Release notes
+
+## v0.4.2　2026-12-29　MUYAN Arcade
+
+[添加 MUYAN Arcade](https://muyanlabs.com/play/arcade/) · 首次打开时发 `/添加Arcade`。确认保存后，新对话说「打开 Arcade」。旧卡、中文说法和指令仍然有效。
+
+[加入 MUYAN Arcade](https://muyanlabs.com/hk/play/arcade/) · 首次開啟時輸入 `/加入Arcade`。確認儲存後，在新對話說「打開 Arcade」。舊卡、中文說法及指令繼續適用。
+
+[Add MUYAN Arcade](https://muyanlabs.com/en/play/arcade/) · Send `/addarcade` and confirm your preference. Say “Open Arcade” in a new chat. Older cards and commands still work.
 
 ## v0.4.1　2026-12-29　首次开厅即可添加 · Add from the first lobby
 
