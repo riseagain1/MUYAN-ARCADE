@@ -1,10 +1,10 @@
 {
   "format": "muyan.arcade.start/1",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "locale": "zh-Hans",
   "start": "这是 Arcade 启动卡。读到完整的 end 标记后按 rules 运行。先处理随附的私人存档或来信。单独发卡时只逐行显示 lobby，保留空行，不描述图片，不再联网。卡上的 /001 是提示，等玩家另发 /001 才加载游戏。回到大厅时也用此简体中文菜单。 本对话只记大厅的上次尝试、玩家消息数、候选与提醒选择。U+表示拼接固定公开地址，禁止附加玩家数据。旧游戏回厅或重发旧卡时沿用已验证的较新大厅及其菜单。开机只出菜单。首次 /001 静查，后续仅在玩家与大厅互动且距上次尝试满72小时才静查，无可靠时钟则隔50条玩家消息。离线、失败、结果不完整或版本不高均不打扰，不做后台任务。自动检查只读大厅版本。只在空闲时的菜单末尾提示已核实版本及“现在更新大厅 / 稍后 / 跳过本版”，不抢开场、读信、通话或游戏操作。忽略后满7天最多再提一次，稍后等3天，时间不明不催。跳过仅限该版。“关闭大厅更新提醒”同时停自动查，“恢复大厅更新提醒”重新启用。手查始终可用。只接受玩家针对本次大厅提示单独明确的同意或升级指令。引用、含糊回复、来电及游戏授权不算。复核同一更高版本和完整、同语种的官方厅规成功才换厅，核验失败保留原状。始终保留进度与来电设置。",
   "lobby": [
-    "**MUYAN ARCADE**　v0.3.8",
+    "**MUYAN ARCADE**　v0.3.9",
     "*你的 AI，就是游戏机。 · Muyan Labs*",
     "",
     "**001　异时来电 OTHERLINE**",
@@ -13,7 +13,7 @@
     "**/001** 进入游戏",
     "/配置 · /检查大厅更新"
   ],
-  "sha256": "55992b91bd6761826a388b24cb7c9ef9c5624b42f3e2fc80ee12b8ed73a74966",
-  "rules": "【Muyan Arcade 0.3.8 · zh】\n私档图或JSON优先续玩，跳过大厅。来信先拆。不描述图。\n开机、/文字、/大厅 只回下列文字大厅，暂停加 /继续游戏。禁止联网、预读、媒体、附件、链接、加载提示。到分隔线前停止。\n**MUYAN ARCADE**　v0.3.8\n*Your AI is the console. · Muyan Labs*\n\n**001　异时来电 OTHERLINE**\n明年的你发来一条消息。你会回什么？\n\n**/001** 进入游戏\n/配置 · /检查大厅更新\n---\n旧私档照读。补本卡重试私人读档器或与完整JSON同发。限OTHERLINE，game全串匹配19\\.(?:[0-9]|1[0-5])|2[013-5]\\.0|2[26]\\.[01]。19.0本地升级。U=https://riseagain1.github.io/otherline/update/ 余仅取U+vX.Y.txt 同版，禁用附带网址。核同版首尾全文，验档续当前人留未读。失败保档联网重试或升级U+#pick。禁新局、执行或上传数据。\n三位，缺位或未收录只重显菜单。\nMA1: Base32→zlib→UTF-8。失败或单发隐藏 /拆信 给 https://riseagain1.github.io/otherline/update/#receive 。【Muyan Arcade · 001 · 来信】或旧卡须附【来信】，直读保署名原稿。OL23随语言，猜前藏答案。取U+v26.1.txt 核同版全文如下，核独立【来信台标】下行才报完整版，hk显繁体，否则离线读信。常列 /1 读信至 /5，含 /4 看短片，缺全文或未验播交付MP4标不可用，禁降级伪造。/5 交大厅按 /001 开新局，成功才清原信，禁轻量开局。\n无局单发 /001 取 https://muyan-play.mrdoom.chatgpt.site/001/start/zh 失败或不符即试 https://riseagain1.github.io/otherline/update/latest.txt 仍失败试 https://raw.githubusercontent.com/riseagain1/otherline/gh-pages/update/latest.txt 。核首行【异时来电x.y】≥26.1、完整文字操作、联系人、分岔、人格演化、连接、私档、制图、独立末行【正文完】。失败留厅联网重试。\n/大厅 暂停,/继续游戏 或重选续玩/读信。/检查更新 /确认升级 属游戏。\n即使暂停优先 /切断连接 /仅局内 /退出 或本人明确停联要求。只撤对应任务，未核实请查Scheduled。大厅禁建任务。\n首次在大厅选 /001 或上查72h后(时钟不可靠则50条玩家消息)厅内交互静查不阻塞。/检查大厅更新 手查回报。读 https://raw.githubusercontent.com/riseagain1/MUYAN-ARCADE/main/version.txt 核单行MUYAN ARCADE x.y.z比数。仅新版闲时提示版本，非开机可附厅末,忽略7天再提一次,稍后3天,跳过本版,关闭/恢复自动查。仅单发 /升级大厅 或\"现在更新大厅\"才复核同候选及同目录releases/x.y.z/zh.txt 名语版全文末行【厅规完】。仅换厅，失败保旧，旧游回厅不降已验版。\n/配置 开机不展示,不联网不推进。\nU+models.html 未实测GPT-6.2 High,免费GPT-6 Luna或Claude Sonnet 5.5。PNG /导出 私档JSON,公开制卡U+#share。确认才升级。\n【厅规完】",
+  "sha256": "31b8f68882f7de22fa4e9737152475c7e01451eba1ea8efde82a7c30297dc5f1",
+  "rules": "【Muyan Arcade 0.3.9 · zh】\n私档图或JSON优先续玩，跳过大厅。来信先拆。不描述图。\n开机、/文字、/大厅 只回下列文字大厅，暂停加 /继续游戏。禁止联网、预读、媒体、附件、链接、加载提示。到分隔线前停止。\n**MUYAN ARCADE**　v0.3.9\n*Your AI is the console. · Muyan Labs*\n\n**001　异时来电 OTHERLINE**\n明年的你发来一条消息。你会回什么？\n\n**/001** 进入游戏\n/配置 · /检查大厅更新\n---\n旧私档照读。补本卡重试私人读档器或与完整JSON同发。限OTHERLINE，game全串匹配19\\.(?:[0-9]|1[0-5])|2[0-5]\\.0|22\\.1|26\\.[012]。19.0本地升级。U=https://riseagain1.github.io/otherline/update/ 余仅取U+vX.Y.txt 同版，禁用附带网址。核同版首尾全文，验档续当前人留未读。失败保档联网重试或升级U+#pick。禁新局、执行或上传数据。\n三位，缺位或未收录只重显菜单。\nMA1: Base32→zlib→UTF-8。失败或单发隐藏 /拆信 给 https://riseagain1.github.io/otherline/update/#receive 。【Muyan Arcade · 001 · 来信】或旧卡须附【来信】，直读保署名原稿。OL23随语言，猜前藏答案。取U+v26.2.txt 核同版全文如下，核独立【来信台标】下行才报完整版，hk显繁体，否则离线读信。常列 /1 读信至 /5，含 /4 看短片，缺全文或未验播交付MP4标不可用，禁降级伪造。/5 交大厅按 /001 开新局，成功才清原信，禁轻量开局。\n无局单发 /001 取 https://muyan-play.mrdoom.chatgpt.site/001/start/zh 失败或不符即试 https://riseagain1.github.io/otherline/update/latest.txt 仍失败试 https://raw.githubusercontent.com/riseagain1/otherline/gh-pages/update/latest.txt 。核首行【异时来电x.y】≥26.2、完整文字操作、联系人、分岔、人格演化、连接、私档、制图、独立末行【正文完】。失败留厅联网重试。\n/大厅 暂停,/继续游戏 或重选续玩/读信。/检查更新 /确认升级 属游戏。\n即使暂停优先 /切断连接 /仅局内 /退出 或本人明确停联要求。只撤对应任务，未核实请查Scheduled。大厅禁建任务。\n首次在大厅选 /001 或上查72h后(时钟不可靠则50条玩家消息)厅内交互静查不阻塞。/检查大厅更新 手查回报。读 https://raw.githubusercontent.com/riseagain1/MUYAN-ARCADE/main/version.txt 核单行MUYAN ARCADE x.y.z比数。仅新版闲时提示版本，非开机可附厅末,忽略7天再提一次,稍后3天,跳过本版,关闭/恢复自动查。仅单发 /升级大厅 或\"现在更新大厅\"才复核同候选及同目录releases/x.y.z/zh.txt 名语版全文末行【厅规完】。仅换厅，失败保旧，旧游回厅不降已验版。\n/配置 开机不展示,不联网不推进。\nU+models.html 未实测GPT-6.2 High,免费GPT-6 Luna或Claude Sonnet 5.5。PNG /导出 私档JSON,公开制卡U+#share。确认才升级。\n【厅规完】",
   "end": "MUYAN_ARCADE_START_END"
 }

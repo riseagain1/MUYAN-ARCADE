@@ -1,5 +1,13 @@
 # MUYAN ARCADE · Release notes
 
+## v0.3.9　2026-12-29　像熟人一样聊天 · Texting like old friends
+
+游戏 001 载入《异时来电》v26.2。聊天时只加粗发言人的昵称。有人一句话就回完，有人会接着补一句。熟悉的打字习惯会随各自的经历慢慢变化，群里的人也会互相接话。旧启动卡、私人存档和来信继续可用。
+
+遊戲 001 載入《異時來電》v26.2。傾偈時只會加粗發言者嘅暱稱。有人一句就覆完，有人會再補多句。大家打字嘅習慣會隨住各自嘅經歷慢慢改變，喺群組亦會互相接話。舊啟動卡、私人存檔同來信仍然適用。
+
+Game 001 opens OTHERLINE v26.2. Only speaker names appear in bold in chats. Some contacts send a single word, others follow up with another message, and people in group chats can reply to each other. The way each person texts can change with experience. Older launchers, saves and letters still work.
+
 ## v0.3.8　2026-12-28
 
 长期留在同一个对话里，大厅会在你回来操作时尝试检查更新。你可以立即更新、稍后再看或跳过本版。只有你确认且核验成功才换大厅。从旧游戏返回时保留已核验的较新大厅。游戏 001 支持《异时来电》v26.1、新旧存档与来信。

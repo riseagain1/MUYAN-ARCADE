@@ -1,5 +1,5 @@
-import edition from './edition.mjs?v=0.3.8'
-import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog, gameCommand} from './core.mjs?v=0.3.8'
+import edition from './edition.mjs?v=0.3.9'
+import {readVersion, compare, fetchText, verifiedUpdate, validateCatalog, gameCommand} from './core.mjs?v=0.3.9'
 
 const $ = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
@@ -142,7 +142,7 @@ const onUnavailable = () => {
 }
 const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)')
 if(!motion || motion.matches) onUnavailable()
-else import('./boot.mjs?v=0.3.8').then(({startBoot})=>{
+else import('./boot.mjs?v=0.3.9').then(({startBoot})=>{
   const showReplay=()=>visible('replay',true)
   function play(manual) {
     visible('replay',false)
