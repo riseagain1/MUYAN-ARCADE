@@ -1,5 +1,13 @@
 # MUYAN Arcade · Release notes
 
+## v0.4.8　2026-12-31　MUYAN Arcade
+
+[简体中文](https://riseagain1.github.io/otherline/update/history.html#v27-1) · 001 接入《异时来电》27.1。「帮我留着」只记位置，「想发给朋友」先看匿名预览。旧启动卡和存档继续可用。
+
+[香港繁體](https://riseagain1.github.io/otherline/update/hk/#share) · 001 支援《異時來電》27.1。可以留低一段群組對話，睇過預覽先決定做唔做分享圖。舊卡及存檔仍可沿用。
+
+[English](https://riseagain1.github.io/otherline/update/en/history.html#v27-1) · 001 opens OTHERLINE 27.1. Bookmark privately or ask to share for an anonymous preview. Existing passes and saves are supported.
+
 ## v0.4.7　2026-12-31　MUYAN Arcade
 
 [简体中文](https://muyanlabs.com/play/arcade/) · 新局和存档支持《异时来电》27.0。旧卡和旧存档可继续使用。

@@ -1,10 +1,10 @@
 {
   "protocol": 1,
-  "version": "0.4.7",
-  "catalog": "5488452d9dfb50bbf05f01bec3ba6d457ce9d1ea03b5f2e4cbb6109541818689",
+  "version": "0.4.8",
+  "catalog": "651d06efe6b5b9d731e6b484f8a90fbfabfa1ff17c6225aa35d6985792f2ae68",
   "prompts": {
-    "zh": "f6c8297452616afb5cadde7f501c1d7beca389ca98e9bad17bb5a07f7b3bb8b2",
-    "en": "26367b9db4daaf44c3e1d9e72dc8a037d347ba79843158bd1c44f734f9ed7b15"
+    "zh": "df82a5fd41881043aebae09ccdd04ef7bb0132b6805557d1376e115755bf5a94",
+    "en": "95680f613da99776865c5fbb632b46cf1c6b39f0ddccab5838aaa98c09f3f4fc"
   },
   "cards": {
     "zh": "99cbb53eaa8f4026007bce34054f3a7e593da1a6924549361d552818d452f34b",
