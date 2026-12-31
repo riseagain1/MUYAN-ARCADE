@@ -1,5 +1,5 @@
-import edition from './edition.mjs?v=0.4.8'
-import {readVersion, compare, fetchText, lobbyOffer, confirmLobby, validateCatalog, gameCommand} from './core.mjs?v=0.4.8'
+import edition from './edition.mjs?v=0.4.9'
+import {readVersion, compare, fetchText, lobbyOffer, confirmLobby, validateCatalog, gameCommand} from './core.mjs?v=0.4.9'
 
 const $ = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
@@ -40,7 +40,7 @@ const modelLink=$('models-'+lang)
 $('models').href=modelLink.href
 set('models',modelLink.textContent)
 $('modelTip').replaceChildren(...Array.from($('tip-'+lang).childNodes, node=>node.cloneNode(true)))
-set('version','v'+edition.version)
+set('version','v'+edition.publicVersion.replace(/\.0$/, ''))
 $('home').href=tr('./','?lang=en')
 $('lang').lang=tr('en','zh')
 $('passLang').lang=$('lang').lang
@@ -154,7 +154,7 @@ const onUnavailable = () => {
 }
 const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)')
 if(!motion || motion.matches) onUnavailable()
-else import('./boot.mjs?v=0.4.8').then(({startBoot})=>{
+else import('./boot.mjs?v=0.4.9').then(({startBoot})=>{
   const showReplay=()=>visible('replay',true)
   function play(manual) {
     visible('replay',false)
@@ -181,7 +181,7 @@ async function check(manual=false) {
     const relation=compare(v,edition.version)
     if(relation>0) {
       if(manual) offered=await lobbyOffer(edition.version,v,lang)
-      const change='Arcade v'+edition.version+' → v'+v
+      const change=lang==='zh'?'Arcade 有更新':'Arcade update available'
       set('noticeText',change+tr(manual?'。升级会刷新网页，AI 对话不受影响。':'。请点击「检查更新」核对版本。',
                                 manual?'. This reloads the page and leaves AI chats alone.':'. Select “Check for updates” to verify.'))
       visible('notice',true)

@@ -1,0 +1,15 @@
+{
+  "protocol": 1,
+  "version": "0.4.9",
+  "build": "0.4.9",
+  "publicVersion": "1.0.0",
+  "catalog": "98cb851d5f61bfeb05877ec1e042662fed48e2247b18c9a5f08efe3482f4a603",
+  "prompts": {
+    "zh": "8e8f1625e81cc4f61b4905c094180a743ee00c0009ce2d43deb1af449916c4b4",
+    "en": "22c8debc81524dfbcd33781b4420886db8c6a278d7e896c06b2e1cd573d85e2a"
+  },
+  "cards": {
+    "zh": "99cbb53eaa8f4026007bce34054f3a7e593da1a6924549361d552818d452f34b",
+    "en": "51eb6d493e4069bbe4019daf8cf9a691f598c1fe81b98029f72d369ff49fc424"
+  }
+}
