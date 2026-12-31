@@ -1,5 +1,13 @@
 # MUYAN Arcade · Release notes
 
+## v0.4.7　2026-12-31　MUYAN Arcade
+
+[简体中文](https://muyanlabs.com/play/arcade/) · 新局和存档支持《异时来电》27.0。旧卡和旧存档可继续使用。
+
+[香港繁體](https://muyanlabs.com/hk/play/arcade/) · 新遊戲及存檔支援《異時來電》27.0。舊卡及存檔仍可沿用。
+
+[English](https://muyanlabs.com/en/play/arcade/) · Start OTHERLINE 27.0 or restore a saved group. Existing saves and printed passes remain usable.
+
 ## v0.4.6　2026-12-29　MUYAN Arcade
 
 [简体中文](https://muyanlabs.com/play/arcade/) · 在线大厅新局按版本读取《异时来电》26.2。无法访问、版本不符或缺少正文时，自动尝试下一个固定来源。旧卡、来信和存档保持原样。

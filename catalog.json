@@ -5,7 +5,7 @@
     "art": "assets/otherline.svg",
     "base": "https://riseagain1.github.io/otherline/update/",
     "product": "OTHERLINE",
-    "known": "26.2",
+    "known": "27.0",
     "zh": {
       "name": "异时来电",
       "pitch": "明年的你发来一条消息。你会回什么？",
@@ -14,7 +14,7 @@
       "start": "异时来电",
       "end": "【正文完】",
       "sections": ["文字操作", "联系人", "分岔", "人格演化", "连接", "【来信台标】", "私档", "制图"],
-      "sha256": "e6342ae6e56078a63812ad43af9468190c0b3cb8ed9eba951805c8b75343d106"
+      "sha256": "18b40bfde939e10fe35d38b14b3d151ba709428a090fb7a957838b4fcd8485d8"
     },
     "en": {
       "name": "OTHERLINE",
@@ -24,7 +24,7 @@
       "start": "OTHERLINE ",
       "end": "【END】",
       "sections": ["TEXT", "CONTACTS", "CHOICES", "IDENTITY", "CONNECTIONS", "【READER ID】", "PRIVATE SAVES", "CARDS"],
-      "sha256": "c13be15b3c4fa22893558cffb3f0d9ca62fc2241019a1eae1756ee502897aba6"
+      "sha256": "08a5e962752c573f73529365373dc178643b8a96b076ffb20f6432713248c199"
     }
   }
 ]
