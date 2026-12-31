@@ -4,7 +4,7 @@
 
 把启动卡发给 AI，在同一段对话里接起《异时来电》。
 
-[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.4.8)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
+[**获取中文启动卡**](https://riseagain1.github.io/MUYAN-ARCADE/#pass)　·　[下载 PNG 原图](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-zh.png?v=0.4.9)　·　[开机动画](https://riseagain1.github.io/MUYAN-ARCADE/inline/)
 
 ## 新对话里直接打开
 
@@ -20,7 +20,7 @@
 2. 新开一个能联网、读二维码的 [AI 对话](https://riseagain1.github.io/otherline/update/models.html)，单独发这张图。如果 AI 只描述了图片，请它用工具读取 PNG 的 `MA_LOBBY` 字段或解码二维码。
 3. 看到大厅后，单独发 `/001` 加载《异时来电》。载入不完整时请联网重试。
 
-**网页对话读到旧版怎么办？** 在线大厅 0.4.8 会依次尝试三个固定来源，读完整份 27.1 后才开新局。如果都读不到，请把大厅给出的备用链接单独发回同一对话重试。旧 PNG 的内容不会改变，可以在大厅检查并确认升级。
+**网页对话读到旧版怎么办？** 在线大厅 0.4.9 会依次尝试三个固定来源，读完整份 27.2 后才开新局。如果都读不到，请把大厅给出的备用链接单独发回同一对话重试。旧 PNG 的内容不会改变，可以在大厅检查并确认升级。
 
 **收到《异时来电》的短片？** 把最后四秒的启动卡截清楚，单独发给能联网读码的 AI。看到大厅后再发 `/001`。视频用的是短网址码，读不出时可换上面的启动卡原图。片尾只开新局，若要问片中人物，请朋友另发互动卡原图。
 
@@ -58,7 +58,7 @@
 
 Send the launcher PNG to your AI and play OTHERLINE in the same chat.
 
-[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.4.8) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
+[**Get the English launcher**](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) · [Download PNG](https://riseagain1.github.io/MUYAN-ARCADE/assets/pass-en.png?v=0.4.9) · [Watch the intro](https://riseagain1.github.io/MUYAN-ARCADE/inline/?lang=en) · [Muyan Labs](https://muyanlabs.com/en/products/arcade/)
 
 ### Open Arcade in a new chat
 
@@ -74,7 +74,7 @@ Smart suggestions look up a small catalog first. After you choose a game, Arcade
 2. Send just the image in a new [AI chat](https://riseagain1.github.io/otherline/update/en/models.html) with QR recognition and web access. If your AI only describes the image, ask it to use a tool to read the PNG’s `MA_LOBBY` field or decode the QR.
 3. When the lobby appears, send `/001` by itself to load OTHERLINE. Retry online if the game fails to load.
 
-**Seeing an old edition in web chat?** Online lobby 0.4.8 tries three fixed sources in order and starts a new game only with a complete copy of 27.1. If all fail, send the fallback link from the lobby in the same chat to retry. Existing PNGs keep their original rules. You can check for an update and confirm it in the lobby.
+**Seeing an old edition in web chat?** Online lobby 0.4.9 tries three fixed sources in order and starts a new game only with a complete copy of 27.2. If all fail, send the fallback link from the lobby in the same chat to retry. Existing PNGs keep their original rules. You can check for an update and confirm it in the lobby.
 
 **Got an OTHERLINE film?** Send a clear screenshot of the final four seconds to a QR-capable AI with web access. Type `/001` once the lobby appears. The video uses a short QR link. If the code is unclear, use the original launcher PNG above. To ask a character a question, ask for the separate playable card.
 
@@ -105,3 +105,7 @@ Reply to call invitations in your own words. Pausing keeps scheduled reminders a
 **Saves and letters** Send the original private save PNG alone, including older saves. For backups, send the complete JSON and launcher PNG in one message. Saves are unencrypted. Keep them private. Send a story card alone to read it, or pair an older card with the current launcher. [Save tools](https://riseagain1.github.io/otherline/update/en/#pick) · [Letter help](https://riseagain1.github.io/otherline/update/en/#receive)
 
 **Anonymous counts** Web visits, download clicks and manual update checks respect DNT and GPC. The site can count separate reads of the shortcut, the catalog and the entry after selection. The shortcut uses a GitHub fallback on opt-out. A read alone cannot confirm a successful launch. The text lobby opens offline. Selecting a game may register a request for its rules. With permission, compatible hosts may also report shortcut offers, choices, save results, launches, suggestions, selections, confirmed starts and settings changes. Play works without reports. These counts cannot tell us how many people played. Analytics store no chats, saves, IP addresses or player IDs.
+
+## Arcade v1.0.0 · Build 0.4.9
+
+大厅显示短版本。检查更新仍按构建号逐段比较，旧卡和存档继续有效。香港繁體沿用 /檢查更新 及 /確認升級。The lobby shows a shorter release label. Saved games, original passes and pinned URLs keep their build identity.
